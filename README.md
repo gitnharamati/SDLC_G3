@@ -218,9 +218,9 @@ rather than a mutable development database.
 
 | Check | Recorded result for this branch |
 | --- | --- |
-| Automated API, database, access and storefront rules | 120 passed; no failures or TODOs |
-| PostgreSQL integration | 38 passed; no failures or TODOs |
-| Browser checks | 10 staff/checkout scenarios and 25 storefront regressions passed; desktop, tablet and phones |
+| Automated API, database, access and storefront rules | 124 passed; no failures or TODOs |
+| PostgreSQL integration | 40 passed; no failures or TODOs |
+| Browser checks | 52 scenarios passed; reproducible scripts and saved results included |
 | Angular production build | Passed |
 | Production dependency audit | No reported findings |
 | Full dependency audit | 16 moderate findings remain in development tooling |
@@ -253,3 +253,19 @@ path still require team verification. Moderate tooling audit findings remain.
 
 Products, prices, materials and stock are course demonstration content.
 The application places test orders only. It does not move money.
+
+## PR 12 Review Follow Up
+
+Category browsing links are available inside Filter & sort. The category-link
+acceptance case has been restored. Migration version 5 adds persisted checkout
+quotas: five accepted new orders per client network per fixed fifteen-minute
+window. A separate forty-request-per-minute burst guard covers checkout and
+recovery. Saved-order retries do not reserve stock twice. Both limits report
+HTTP 429 and Retry-After; trusted proxy configuration still needs hosted QA.
+
+Staff see when automatic payment checks have been exhausted and can request a
+manual recheck. Unpaid orders keep stock reduced under the current BA rule;
+stock-release policy, email/SMS and two-admin contests remain unresolved scope.
+
+See [PR 12 review response](docs/PR12_QA_Response.md) for scope, acceptance-test
+change rationale, validation evidence and exact QA reproduction commands.

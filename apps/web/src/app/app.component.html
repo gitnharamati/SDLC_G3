@@ -113,6 +113,7 @@
       @if (filterCount() && !filtersOpen()) { <button class="toolbar-clear" type="button" (click)="clearFilters()">Clear filters</button> }
     </div>
     <section id="catalogue-filters" class="catalogue-filters" [hidden]="!filtersOpen()" aria-label="Filter and sort products">
+      <nav class="category-shortcuts" aria-label="Browse by category">@for (item of categories(); track item.id) { <a [href]="categoryLink(item.name)">{{ item.name }} <span aria-hidden="true">↗</span></a> }</nav>
       <fieldset class="filter-choices"><legend>Category</legend>@for (item of categories(); track item.id) { <label><input type="checkbox" [checked]="category().includes(item.name)" (change)="toggleFilter('category',item.name)">{{ item.name }}</label> }</fieldset>
       <fieldset class="filter-choices"><legend>Room</legend>@for (value of rooms(); track value) { <label><input type="checkbox" [checked]="room().includes(value)" (change)="toggleFilter('room',value)">{{ value }}</label> }</fieldset>
       <label>Sort by<select [ngModel]="sort()" (ngModelChange)="sort.set($event); updateUrl()"><option value="relevance">Relevance</option><option value="price-asc">Price low to high</option><option value="price-desc">Price high to low</option></select></label>
