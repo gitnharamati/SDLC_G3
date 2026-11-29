@@ -3,13 +3,13 @@
 **Tester:** Romit Tejani (0476882), QA / Tester
 **Project:** Team 3 Home Decor E-Commerce Website
 **Build tested:** `main` as received for Week 4 (storefront search, filters and product page; admin product add, edit, delete and photos)
-**Report date:** 22 November 2026
+**Report date:** 22 November 2026 (re-issued 29 November 2026 so that it covers Week 4 work only; the cart tests are in the Week 5 report)
 **Hours spent:** ____ (fill in)
 **Test environment:** Automated checks run on Node 22 against the repository code and a copy of the demo database. Express, Angular and browser checks are listed in section 7 and still need to be run on Node 24.
 
 ## 1. Summary
 
-The Week 4 storefront works for the core cases: search by name, description and material, category, room and price filters, the product page, and stock per size and colour. 32 of 70 test cases pass, 16 fail (4 older bugs still open, 9 gaps against Nir's Increment 2 spec, 3 observations), 12 are blocked because the cart is not built, and 10 need a browser.
+The Week 4 storefront works for the core cases: search by name, description and material, category, room and price filters, the product page, and stock per size and colour. 32 of 58 test cases pass, 16 fail (4 older bugs still open, 9 gaps against Nir's Increment 2 spec, 3 observations) and 10 need a browser. The cart was not part of the Week 4 build, so its test cases are reported in Week 5.
 
 Week 3 retest: BUG-07, BUG-01, BUG-02 and OBS-07 are fixed. OBS-09 is fixed in the code and needs one browser check. BUG-03 is only partly fixed. BUG-08, BUG-04 and OBS-10 are still open.
 
@@ -17,15 +17,15 @@ No new blocking bug was found. Recommendation: accept the storefront for Week 4 
 
 ## 2. Scope and method
 
-Following the proposal's QA plan (slide 8) and Nir's "QA expectations week 4": retest the Week 3 findings, test browsing, search, filters and the product page (CUS-01 to 06, CUS-10 to 11), write the Increment 2 cart tests (CUS-13 to 15), and run an Increment 1 regression.
+Following the proposal's QA plan (slide 8) and Nir's "QA expectations week 4": retest the Week 3 findings, test browsing, search, filters and the product page (CUS-01 to 06, CUS-10 to 11), and run an Increment 1 regression. Cart tests (CUS-12 to 15) belong to the Week 5 build and are in the Week 5 report.
 
 - Read Nir's Increment 2 specification, his clarifications C1 to C16, the Bug 08 Resolution, and the Dev expectations.
 - Read the code: `admin.js`, `app.js`, `catalogue.js`, `product-editor.js`, `update-product.js`, `delete-product.js`, the schema and migrations, and the Angular storefront and admin components.
 - Wrote `apps/api/test/qa-week4.test.js` (50 tests). Results are checked against independent SQL queries where possible. Tests for known open items are marked `todo`, so `npm test` stays green and they turn into normal tests once fixed.
 - The Angular filter rules cannot run without a browser, so the test file holds a copy of them and a guard test fails if `app.component.ts` changes.
-- Wrote 70 test cases in `QA_Test_Plan_and_Results_Increment2.xlsx` (TC-55 to TC-124), each with the matrix ID Nir asked for.
+- Wrote 58 test cases in `QA_Test_Plan_and_Results_Increment2.xlsx` (TC-55 to TC-124, without the cart cases TC-92 and TC-104 to TC-114, which moved to Week 5), each with the matrix ID Nir asked for.
 
-Automated results: `qa-week4.test.js` 50 tests, 33 pass, 0 fail, 17 `todo` (the open items in sections 3 and 5). `qa-regression.test.js` 9 of 9 pass. The developer's Express-based suites (admin, product editor, delete workflow, startup, foundation API) and the photo tests were not run in this review: see section 7.
+Automated results: `qa-week4.test.js` 50 tests, 33 pass, 0 fail, 17 `todo` (the open items in sections 3 and 5; one of the 17, the Add to cart control TC-CUS-12-01, is a Week 5 item). `qa-regression.test.js` 9 of 9 pass. The developer's Express-based suites (admin, product editor, delete workflow, startup, foundation API) and the photo tests were not run in this review: see section 7.
 
 ## 3. Retest of Week 3 findings
 
@@ -99,7 +99,6 @@ Automated results: `qa-week4.test.js` 50 tests, 33 pass, 0 fail, 17 `todo` (the 
 | Browser cases TC-115 to TC-124 in the workbook (phone width, keyboard, sign-in, add product with Available on and off, expired session, edit, delete, photos, live site) | |
 | AP-14 and AP-15 (hidden product, from Week 3) | |
 
-The Increment 2 cart tests (TC-104 to TC-114) are written and wait for the cart.
 
 ## 8. Check against the proposal's completion checks (slide 8)
 
@@ -114,6 +113,6 @@ The Increment 2 cart tests (TC-104 to TC-114) are written and wait for the cart.
 | File | Purpose |
 |---|---|
 | `QA_Week4_Report.pdf` | This report (the file to submit) |
-| `QA_Test_Plan_and_Results_Increment2.xlsx` | 70 test cases with matrix IDs and results |
+| `QA_Test_Plan_and_Results_Increment2.xlsx` | 58 test cases with matrix IDs and results |
 | `Bug_Log.md` | Open and closed issues |
 | `apps/api/test/qa-week4.test.js` | New automated tests (run with `npm test`) |

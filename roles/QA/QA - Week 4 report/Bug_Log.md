@@ -1,6 +1,6 @@
 # Bug Log - Increment 2 (Week 4 build)
 
-Tester: Romit Tejani. Status key: Open / Partly fixed / Closed. "Spec gap" = differs from the Increment 2 specification; Nir to confirm.
+Tester: Romit Tejani. State of the Week 4 build (re-issued 29 November 2026; later fixes are in the Week 5 bug log). Status key: Open / Partly fixed / Closed. "Spec gap" = differs from the Increment 2 specification; Nir to confirm.
 
 ## Closed this week
 
