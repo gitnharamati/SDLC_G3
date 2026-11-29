@@ -40,3 +40,5 @@ yarn-error.log*
 # Local backups and downloaded update archives
 /home-decor-backup-*.sqlite*
 /Team_3_*Update.zip
+
+/test-results/

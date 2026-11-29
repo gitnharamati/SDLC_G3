@@ -36,6 +36,10 @@ function migrateDatabase(db) {
       db.exec(readFileSync(new URL('./migrations/004-orders.sql', import.meta.url), 'utf8'));
       db.exec('PRAGMA user_version = 4');
     }
+    if (db.prepare('PRAGMA user_version').get().user_version < 5) {
+      db.exec(readFileSync(new URL('./migrations/005-checkout-limits.sql', import.meta.url), 'utf8'));
+      db.exec('PRAGMA user_version = 5');
+    }
     db.exec('COMMIT');
   } catch (error) {
     db.exec('ROLLBACK');

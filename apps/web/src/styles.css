@@ -431,3 +431,6 @@ a.view-button { display: block; text-align: center; border: 1px solid var(--gree
 app-staff-workspace { display: block; }
 .skip-link { top: 10px; transform: translateY(calc(-100% - 20px)); clip-path: inset(50%); }
 .skip-link:focus-visible { transform: none; clip-path: none; }
+
+.category-shortcuts { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.category-shortcuts a { border: 1px solid var(--line); background: #faf6ee; }

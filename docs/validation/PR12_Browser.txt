@@ -1,0 +1,69 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sdlc-g3-home-decor@0.1.0 test:browser
+> node scripts/run-browser-tests.mjs
+
+
+storefront
+PASS home header has one search and no repeated category or room navigation
+PASS category selection uses the filter panel
+PASS multiple category and room filters combine correctly
+PASS filter query survives reload
+PASS clear filters keeps the search query
+PASS no-results shows query and category recovery links
+PASS sort prices and relevance places sold-out products last
+PASS inclusive price limits and invalid range
+PASS options are buttons and add waits for both selections
+PASS stock names combination and invalid quantity is refused
+PASS adding updates item count and reports named item/options
+PASS same combination merges and another combination creates a new line
+PASS cart checks prices again and shows integer totals, delivery and checkout entry
+PASS quantity caps at current stock and remove updates totals
+PASS invalid cart quantity restores the last saved value
+PASS failed cart update restores quantity and item count
+PASS browser storage contains only IDs/quantity and survives a new tab
+PASS unavailable product remains removable and excluded from total
+PASS single option values preselect and sold-out values disable
+PASS mobile product, collection and cart fit 390px
+PASS same placement blocks creation and opens the existing product for editing with focus
+PASS same name in a free placement warns, preserves draft and saves only after confirmation
+PASS admin photo upload, edit save and cancel/delete work
+PASS admin list network failure has a working retry
+PASS home, collection, product, cart and signed-in admin fit desktop, tablet and small phones
+TOTAL 25 browser scenarios passed
+
+staff
+PASS footer provides visible staff entry and protected sign-in
+PASS guest checkout validates fields together and keeps focus on first error
+PASS checkout rejects a changed price and retains customer input for review
+PASS test payment saves the order, shows confirmation and clears the cart
+PASS overview metrics come from the live local database
+PASS inventory filters and stock adjustment save an audit reason
+PASS inventory adjustment focuses the form and returns after save or cancel
+PASS failed stock saves retain the form and filters while reduced motion returns focus
+PASS orders show customer, snapshots, payment reference and only the next shipping event
+PASS payment screen labels simulated results clearly
+PASS products remain editable and ordered-product deletion is refused
+PASS exhausted payment checks show manual review and can recover
+PASS staff panels and checkout fit tablet and phones
+TOTAL 13 staff browser scenarios passed
+
+footer
+PASS footer entry remains unobstructed at 1280px
+PASS footer entry remains unobstructed at 390px
+PASS footer entry remains unobstructed at 320px
+PASS Top still returns to page start
+
+popup
+PASS automatic dismissal at five seconds
+PASS repeat submissions reset the timer
+PASS scroll dismisses without stealing focus at 1280px
+PASS scroll dismisses without stealing focus at 390px
+PASS typing dismissal and valid search retained
+
+scroll
+PASS smooth product scroll, focus, button appearance and return to top at 1280px
+PASS smooth product scroll, focus, button appearance and return to top at 390px
+PASS keyboard operation and reduced motion for both controls
+PASS back to top preserves applied filters
+PASS filter panel remains usable

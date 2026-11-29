@@ -53,6 +53,10 @@ export async function openPostgres(connectionString) {
         await client.query(readFileSync(new URL('./004-orders.sql', import.meta.url), 'utf8'));
         await client.query('INSERT INTO schema_migrations VALUES(4)');
       }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version = 5')).rowCount) {
+        await client.query(readFileSync(new URL('./005-checkout-limits.sql', import.meta.url), 'utf8'));
+        await client.query('INSERT INTO schema_migrations VALUES(5)');
+      }
       const seeded = (await client.query('SELECT 1 FROM seed_versions WHERE version = 1')).rowCount;
       if (!seeded) {
         const occupied = (await client.query('SELECT 1 FROM departments LIMIT 1')).rowCount;

@@ -21,3 +21,19 @@ export async function staffWorkflow(t,db){
  await t.test('twenty competing orders sell exactly five units without negative stock',async()=>{await q('UPDATE product_variants SET stock=5 WHERE id=1');const results=await Promise.allSettled(Array.from({length:20},()=>placeOrder(db,payload())));assert.equal(results.filter(r=>r.status==='fulfilled').length,5);assert.equal(results.filter(r=>r.status==='rejected'&&r.reason.code==='CART_CHANGED').length,15);assert.equal((await q('SELECT stock FROM product_variants WHERE id=1'))[0].stock,0);});
  await t.test('five concurrent copies of one checkout attempt make only one order',async()=>{await q('UPDATE product_variants SET stock=10 WHERE id=1');const body=payload();const orders=await Promise.all(Array.from({length:5},()=>placeOrder(db,body)));assert.equal(new Set(orders.map(o=>o.id)).size,1);assert.equal((await q('SELECT stock FROM product_variants WHERE id=1'))[0].stock,9);assert.equal((await orderDetail(db,orders[0].id)).payments.length,1);});
 }
+export async function pr12Workflow(t,db){
+ const q=reader(db);
+ await t.test('new-order quota is atomic, shared in the database, and exempts saved attempt retries',async()=>{
+  await q('UPDATE product_variants SET stock=20 WHERE id=1');const bodies=Array.from({length:12},()=>payload());
+  const results=await Promise.allSettled(bodies.map(body=>placeOrder(db,body,'always_paid','qa-shared-network')));
+  assert.equal(results.filter(r=>r.status==='fulfilled').length,5);assert.equal(results.filter(r=>r.status==='rejected'&&r.reason.code==='CHECKOUT_RATE_LIMIT').length,7);
+  const index=results.findIndex(r=>r.status==='fulfilled');const again=await placeOrder(db,bodies[index],'always_paid','qa-shared-network');assert.equal(again.id,results[index].value.id);
+  await placeOrder(db,payload(),'always_paid','qa-other-network');assert.equal((await q('SELECT stock FROM product_variants WHERE id=1'))[0].stock,14);
+ });
+ await t.test('exhausted automatic retries are visible and manual recheck can recover',async()=>{
+  const order=await placeOrder(db,payload(),'error');for(let i=0;i<3;i++){await q('UPDATE orders SET next_payment_at=? WHERE id=?',['2000-01-01T00:00:00.000Z',order.id]);await settlePayment(db,order.id,'error');}
+  const detail=await orderDetail(db,order.id);assert.equal(detail.paymentRetryExhausted,true);assert.equal(detail.paymentAttempts,4);assert.equal(detail.status,'Received');
+  await settlePayment(db,order.id,'error');assert.equal((await orderDetail(db,order.id)).paymentAttempts,4);
+  await settlePayment(db,order.id,'always_paid',true);assert.equal((await orderDetail(db,order.id)).status,'Paid');assert.equal((await orderDetail(db,order.id)).paymentRetryExhausted,false);
+ });
+}

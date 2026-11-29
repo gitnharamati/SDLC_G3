@@ -37,9 +37,11 @@ export async function orderDetail(db,id,publicView=false) {
   if(!order)throw new OrderError('Order not found.','NOT_FOUND',404);
   const customer=JSON.parse(order.customer_json);
   const lines=(await q('SELECT product_id,variant_id,name,options_json,quantity,price_cents FROM order_lines WHERE order_id=? ORDER BY id',[id])).map(l=>({productId:l.product_id,variantId:l.variant_id,name:l.name,options:JSON.parse(l.options_json),qty:l.quantity,priceCents:l.price_cents,lineCents:l.quantity*l.price_cents}));
-  const base={id:order.id,orderNumber:order.order_number,status:order.status,paymentFlag:order.payment_flag,totalCents:order.total_cents,createdAt:order.created_at,lines,testOrder:true};
+  const attempts=await q('SELECT attempt_no,amount_cents,result,reference,created_at FROM payment_attempts WHERE order_id=? ORDER BY id',[id]);
+  const paymentRetryExhausted=order.payment_flag==='Payment check pending' && !order.next_payment_at && attempts.length>=4;
+  const base={paymentRetryExhausted,paymentAttempts:attempts.length,nextPaymentAt:order.next_payment_at,id:order.id,orderNumber:order.order_number,status:order.status,paymentFlag:order.payment_flag,totalCents:order.total_cents,createdAt:order.created_at,lines,testOrder:true};
   if(publicView) return {...base,contact:customer.email ? customer.email[0]+'•••@'+customer.email.split('@')[1]:'Number ending in '+customer.mobile.slice(-3),notification:'Email and SMS delivery are not connected in this preview. Please keep your order number.'};
-  return {...base,customer,history:await q('SELECT event,old_status,new_status,actor,note,created_at FROM order_history WHERE order_id=? ORDER BY id',[id]),payments:await q('SELECT attempt_no,amount_cents,result,reference,created_at FROM payment_attempts WHERE order_id=? ORDER BY id',[id]),nextEvent:order.status==='Received'||order.status===statuses.at(-1)?null:'E'+(statuses.indexOf(order.status)+2)};
+  return {...base,customer,history:await q('SELECT event,old_status,new_status,actor,note,created_at FROM order_history WHERE order_id=? ORDER BY id',[id]),payments:attempts,nextEvent:order.status==='Received'||order.status===statuses.at(-1)?null:'E'+(statuses.indexOf(order.status)+2)};
 }
 export async function recoverOrder(db,attemptId) {
   if(typeof attemptId!=='string'||!/^[a-f0-9-]{36}$/i.test(attemptId))throw new OrderError('Invalid checkout attempt.');
@@ -47,12 +49,19 @@ export async function recoverOrder(db,attemptId) {
   if(!row)throw new OrderError('No saved order for this attempt.','NOT_FOUND',404);
   return orderDetail(db,row.id,true);
 }
-export async function placeOrder(db,raw,mode='always_paid') {
+export async function placeOrder(db,raw,mode='always_paid',clientKey='') {
   const input=checkoutInput(raw),digest=createHash('sha256').update(JSON.stringify(input)).digest('hex');
   const id=await atomic(db,async(q,lock)=>{
     if(db.kind==='postgres') await q('SELECT pg_advisory_xact_lock(hashtext(?))',[input.attemptId]);
     const [existing]=await q('SELECT id,request_hash FROM orders WHERE attempt_id=?',[input.attemptId]);
     if(existing){if(existing.request_hash!==digest)throw new OrderError('This checkout attempt already belongs to another order.','ATTEMPT_REUSED',409);return existing.id;}
+    if(clientKey) {
+      const windowMs=15*60*1000, end=(Math.floor(Date.now()/windowMs)+1)*windowMs;
+      const key=createHash('sha256').update(clientKey).digest('hex')+':'+Math.floor(Date.now()/windowMs);
+      await q('DELETE FROM checkout_limits WHERE expires_at<?',[now()]);
+      const admitted=await q('INSERT INTO checkout_limits(client_window,accepted_orders,expires_at) VALUES(?,1,?) ON CONFLICT(client_window) DO UPDATE SET accepted_orders=checkout_limits.accepted_orders+1 WHERE checkout_limits.accepted_orders<5 RETURNING accepted_orders',[key,new Date(end).toISOString()]);
+      if(!admitted.length)throw new OrderError('Too many new test orders from this network. Please try again later.','CHECKOUT_RATE_LIMIT',429,{retryAfter:Math.max(1,Math.ceil((end-Date.now())/1000))});
+    }
     const productIds=[...new Set(input.lines.map(l=>l.productId))].sort((a,b)=>a-b);
     for(const productId of productIds)await q('SELECT id FROM products WHERE id=?'+lock,[productId]);
     const validated=[],lineErrors=[];let total=0;
@@ -83,8 +92,8 @@ export async function placeOrder(db,raw,mode='always_paid') {
   return orderDetail(db,id,true);
 }
 export async function listOrders(db) {
-  const rows=await reader(db)('SELECT id,order_number,customer_json,total_cents,status,payment_flag,created_at FROM orders ORDER BY id DESC');
-  return rows.map(o=>({id:o.id,orderNumber:o.order_number,customer:JSON.parse(o.customer_json),totalCents:o.total_cents,status:o.status,paymentFlag:o.payment_flag,createdAt:o.created_at}));
+  const rows=await reader(db)('SELECT id,order_number,customer_json,total_cents,status,payment_flag,next_payment_at,created_at,(SELECT COUNT(*) FROM payment_attempts WHERE order_id=orders.id) AS attempt_count FROM orders ORDER BY id DESC');
+  return rows.map(o=>({paymentRetryExhausted:o.payment_flag==='Payment check pending'&&!o.next_payment_at&&Number(o.attempt_count)>=4,id:o.id,orderNumber:o.order_number,customer:JSON.parse(o.customer_json),totalCents:o.total_cents,status:o.status,paymentFlag:o.payment_flag,createdAt:o.created_at}));
 }
 export async function recordEvent(db,id,input,actor) {
   if(!Object.hasOwn(eventNames,input?.event))throw new OrderError('This step is recorded by the system.','SYSTEM_EVENT',409);

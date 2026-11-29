@@ -1,10 +1,17 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal, afterNextRender, ElementRef, Injector } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 @Component({selector:'app-staff-workspace',standalone:true,imports:[FormsModule,CurrencyPipe,DatePipe],templateUrl:'./staff-workspace.component.html'})
 export class StaffWorkspaceComponent {
   private http=inject(HttpClient);
+  private host:ElementRef<HTMLElement>=inject(ElementRef);
+  private injector=inject(Injector);
+  private adjustmentOrigin:{variantId:number;x:number;y:number}|null=null;
+  private motion():ScrollBehavior{return window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';}
+  private showAdjustment(){afterNextRender(()=>{if(this.panel()!=='inventory'||!this.adjustment())return;const field=this.host.nativeElement.querySelector<HTMLInputElement>('[name="adjustedStock"]');field?.focus({preventScroll:true});field?.scrollIntoView({behavior:this.motion(),block:'center'});},{injector:this.injector});}
+  private returnToInventory(){const origin=this.adjustmentOrigin;this.adjustmentOrigin=null;afterNextRender(()=>{if(!origin||this.panel()!=='inventory')return;const row=this.host.nativeElement.querySelector<HTMLButtonElement>('[data-adjust-variant="'+origin.variantId+'"]');const target=row??this.host.nativeElement.querySelector<HTMLElement>('[aria-label="Inventory table"]');target?.focus({preventScroll:true});window.scrollTo({left:origin.x,top:origin.y,behavior:this.motion()});},{injector:this.injector});}
+  cancelAdjustment(){if(this.busy())return;this.adjustment.set(null);this.error.set('');this.returnToInventory();}
   readonly canSave=input.required<boolean>(); readonly panel=input('overview');readonly refreshToken=input(0);
   readonly busyChanged=output<boolean>();readonly panelChanged=output<string>();readonly sessionEnded=output<void>();
   readonly data=signal<any>(null);readonly loading=signal(false);readonly busy=signal(false);readonly error=signal('');readonly message=signal('');
@@ -18,9 +25,9 @@ export class StaffWorkspaceComponent {
   constructor(){effect(()=>this.busyChanged.emit(this.busy()));effect(()=>{this.refreshToken();const p=this.panel();if(this.canSave()&&p!=='products')this.load();});}
   choose(panel:string){this.query.set('');this.detail.set(null);this.adjustment.set(null);this.error.set('');this.message.set('');this.panelChanged.emit(panel);}
   metric(panel:string,filter='all'){this.inventoryFilter.set(filter);this.choose(panel);}
-  load(){if(!this.canSave())return;this.loading.set(true);this.error.set('');this.http.get('/api/admin/workspace').subscribe({next:r=>{this.data.set(r);this.loading.set(false)},error:e=>{this.fail(e);this.loading.set(false)}});}
-  adjust(row:any){this.adjustment.set({...row});this.quantity=row.stock;this.reason='';this.error.set('');this.message.set('');}
-  saveStock(){const row=this.adjustment();if(!row||this.busy()||!this.canSave())return;if(!Number.isSafeInteger(this.quantity)||this.quantity===null||this.quantity<0||this.quantity>999999||this.reason.trim().length<3){this.error.set('Enter whole stock and a reason of at least 3 characters.');return;}this.busy.set(true);this.http.post('/api/admin/inventory/'+row.variantId,{quantity:this.quantity,expectedStock:row.stock,reason:this.reason},{headers:{'X-Admin-Request':'1'}}).subscribe({next:()=>{this.busy.set(false);this.adjustment.set(null);this.message.set('Stock updated and the adjustment recorded.');this.load()},error:e=>{this.busy.set(false);this.fail(e)}});}
+  load(afterLoad?:()=>void){if(!this.canSave())return;this.loading.set(true);this.error.set('');this.http.get('/api/admin/workspace').subscribe({next:r=>{this.data.set(r);this.loading.set(false);afterLoad?.()},error:e=>{this.fail(e);this.loading.set(false);afterLoad?.()}});}
+  adjust(row:any){if(this.busy()||!this.canSave())return;this.adjustmentOrigin={variantId:row.variantId,x:window.scrollX,y:window.scrollY};this.adjustment.set({...row});this.quantity=row.stock;this.reason='';this.error.set('');this.message.set('');this.showAdjustment();}
+  saveStock(){const row=this.adjustment();if(!row||this.busy()||!this.canSave())return;if(!Number.isSafeInteger(this.quantity)||this.quantity===null||this.quantity<0||this.quantity>999999||this.reason.trim().length<3){this.error.set('Enter whole stock and a reason of at least 3 characters.');return;}this.busy.set(true);this.http.post('/api/admin/inventory/'+row.variantId,{quantity:this.quantity,expectedStock:row.stock,reason:this.reason},{headers:{'X-Admin-Request':'1'}}).subscribe({next:()=>{this.busy.set(false);this.adjustment.set(null);this.message.set('Stock updated and the adjustment recorded.');this.load(()=>this.returnToInventory())},error:e=>{this.busy.set(false);this.fail(e)}});}
   openOrder(id:number){this.error.set('');this.http.get<any>('/api/admin/orders/'+id).subscribe({next:r=>{this.detail.set(r.order);this.eventNote='';},error:e=>this.fail(e)});}
   event(){const o=this.detail();if(!o||this.busy()||!this.canSave())return;this.busy.set(true);this.http.post<any>('/api/admin/orders/'+o.id+'/events',{event:o.nextEvent,expectedStatus:o.status,note:this.eventNote},{headers:{'X-Admin-Request':'1'}}).subscribe({next:r=>{this.detail.set(r.order);this.eventNote='';this.busy.set(false);this.message.set('Order event recorded.');this.load()},error:e=>{this.busy.set(false);this.fail(e);if(e.status===409)this.openOrder(o.id)}});}
   checkPayment(){const o=this.detail();if(!o||this.busy()||!this.canSave())return;this.busy.set(true);this.http.post<any>('/api/admin/orders/'+o.id+'/payment',{}, {headers:{'X-Admin-Request':'1'}}).subscribe({next:r=>{this.detail.set(r.order);this.busy.set(false);this.load()},error:e=>{this.busy.set(false);this.fail(e)}});}
