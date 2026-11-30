@@ -1,3 +1,4 @@
+import { confirmProduct } from '../product-confirmation.js';
 import { duplicateDecision, ProductConflictError, logDuplicate } from '../product-duplicates.js';
 import { insertPostgresPhotos } from '../photos.js';
 import { transaction } from './database.js';
@@ -12,7 +13,8 @@ export async function postgresAddProduct(db, product, photos = []) {
     if (!placement.rowCount) throw new ProductInputError('Choose a department, category and room that go together.');
     const { rows: existing } = await client.query(`SELECT p.id, p.name, p.subcategory_id AS "roomId", d.name AS department, c.name AS category, s.name AS room
       FROM products p JOIN subcategories s ON s.id=p.subcategory_id JOIN categories c ON c.id=s.category_id JOIN departments d ON d.id=c.department_id ORDER BY p.id`);
-    const matches = duplicateDecision(existing, product);
+    confirmProduct(product, {products:existing,placementValid:true});
+    const matches = [];
     const { rows: [{ id }] } = await client.query(`INSERT INTO products
       (subcategory_id, name, description, material, price_cents, available)
       VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`, [roomId, name, description, material, priceCents, Number(available)]);

@@ -37,7 +37,7 @@ when the reviewed branch is merged and deployed.
 | Orders | Customer and delivery details, saved line snapshots, seven statuses and recorded shipping events |
 | Test payments | Server-controlled simulator, payment attempts, pending-work retries and no real charges |
 | Admin | Username and password sign-in, sessions, product creation, editing, photo management and confirmed deletion |
-| Duplicate products | Same placement blocked; same name elsewhere requires confirmation; duplicate cases recorded |
+| Duplicate products | Name plus department, category and room defines a duplicate; review before saving |
 | Storage | SQLite locally; PostgreSQL for hosted storage; uploaded photos stored in the database |
 
 ## Customer Pages
@@ -128,17 +128,9 @@ values, with stock stored separately for each combination. Database rules reject
 missing options, duplicate combinations, invalid references and invalid stock.
 Product creation saves details, options, stock and photos together.
 
-The BA's BUG-08 rule defines duplicates by placement rather than name. A new
-product cannot be added to an occupied placement. The response identifies all
-matching products and offers the admin an Update existing product action.
-The existing product is changed only when its edit form is saved. A duplicate
-name in a different placement produces a warning with an explicit option to
-keep that name. Warnings, blocked additions and confirmed duplicate names are
-recorded in `product_audit`.
+The updated BA rule uses name + department + category + room. Names are trimmed and compared without case differences. Different names may share a placement; the same name may exist in another placement. Exact duplicates are rejected on creation and editing. Internal product and variant IDs remain stable after renaming.
 
-Existing inventory is preserved, including any older products that share a
-placement. This update does not merge or delete them automatically. Existing
-product editing retains its placement and option definitions.
+Review product runs the shared confirmProduct eligibility interface, including valid fields, placement, options, stock and image validation. Confirm product and save inserts the record only after the admin confirms. Save repeats the checks inside its transaction, using a shared PostgreSQL advisory lock for creates and renames; an earlier successful preview is not permission to bypass them. Additional eligibility checks can be added through the confirmation check list. Existing stock and photos are preserved. Manual entry remains available; scanning, variant SKU mapping and POS synchronisation are future improvements, not implemented integrations.
 
 ## Photographs and Deletion
 
@@ -218,9 +210,9 @@ rather than a mutable development database.
 
 | Check | Recorded result for this branch |
 | --- | --- |
-| Automated API, database, access and storefront rules | 124 passed; no failures or TODOs |
+| Automated API, database, access and storefront rules | 147 passed; no failures or TODOs |
 | PostgreSQL integration | 40 passed; no failures or TODOs |
-| Browser checks | 52 scenarios passed; reproducible scripts and saved results included |
+| Browser checks | 25 storefront scenarios rerun for product confirmation; prior full-suite results retained separately |
 | Angular production build | Passed |
 | Production dependency audit | No reported findings |
 | Full dependency audit | 16 moderate findings remain in development tooling |

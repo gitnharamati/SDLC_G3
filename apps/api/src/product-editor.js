@@ -1,3 +1,4 @@
+import { confirmProduct } from './product-confirmation.js';
 import { getProducts } from './catalogue.js';
 import { duplicateDecision, ProductConflictError, logDuplicate } from './product-duplicates.js';
 import { insertSqlitePhotos } from './photos.js';
@@ -53,7 +54,8 @@ export function addProduct(db, input, photos = []) {
   }
   db.exec('BEGIN IMMEDIATE');
   try {
-    const matches = duplicateDecision(getProducts(db, true), { ...input, name });
+    confirmProduct(input, {products:getProducts(db,true),placementValid:true});
+    const matches = [];
     const nextId = kind => db.prepare('SELECT COALESCE(MAX(id), 0) + 1 AS id FROM issued_ids WHERE kind = ?').get(kind).id;
     const id = nextId('product');
     db.prepare(`INSERT INTO products(id, subcategory_id, name, description, material, price_cents, available)

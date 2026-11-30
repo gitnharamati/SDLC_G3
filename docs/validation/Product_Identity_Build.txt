@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sdlc-g3-home-decor@0.1.0 build
+> npm run build --workspace apps/web
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @home-decor/web@0.1.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-GXT5EGU5.js    | main          | 328.06 kB |                84.80 kB
+styles-N3XKWLU5.css | styles        |  29.63 kB |                 5.92 kB
+
+                    | Initial total | 357.69 kB |                90.72 kB
+
+Application bundle generation complete. [5.101 seconds] - 2026-11-29T23:05:50.637Z
+
+Output location: <workspace>/dev_work/qa-ba-followup/apps/web/dist/home-decor
+

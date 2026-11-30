@@ -1,3 +1,5 @@
+import { confirmProduct } from './product-confirmation.js';
+import { getProducts } from './catalogue.js';
 import { OrderError } from './order-store.js';
 import { transaction } from './postgres/database.js';
 import { ProductInputError } from './product-editor.js';
@@ -31,7 +33,11 @@ function checkVariantIds(current, stock, ordered = false) {
 export async function updateProduct(db, id, input, actor = 'admin') {
   const { name, description, material, priceCents, available, stock } = validEdit(input);
   if (db.kind === 'postgres') return transaction(db.pool, async client => {
-    if (!(await client.query('SELECT id FROM products WHERE id = $1 FOR UPDATE', [id])).rowCount) return false;
+    await client.query('SELECT pg_advisory_xact_lock(210313)');
+    const record=(await client.query('SELECT subcategory_id FROM products WHERE id=$1 FOR UPDATE',[id])).rows[0];
+    if(!record)return false;
+    const existing=(await client.query('SELECT id,name,subcategory_id AS "roomId" FROM products')).rows;
+    confirmProduct({name,roomId:record.subcategory_id},{edit:true,excludeId:id,products:existing,placementValid:true});
     const current = (await client.query('SELECT id,stock FROM product_variants WHERE product_id = $1 ORDER BY id FOR UPDATE', [id])).rows;
     checkVariantIds(current, stock, (await client.query('SELECT 1 FROM order_lines WHERE product_id=$1 LIMIT 1',[id])).rowCount > 0);
     await client.query('UPDATE products SET name=$1, description=$2, material=$3, price_cents=$4, available=$5 WHERE id=$6',
@@ -46,6 +52,8 @@ export async function updateProduct(db, id, input, actor = 'admin') {
   db.exec('BEGIN IMMEDIATE');
   try {
     if (!db.prepare('SELECT id FROM products WHERE id=?').get(id)) { db.exec('ROLLBACK'); return false; }
+    const record=db.prepare('SELECT subcategory_id FROM products WHERE id=?').get(id);
+    confirmProduct({name,roomId:record.subcategory_id},{edit:true,excludeId:id,products:getProducts(db,true),placementValid:true});
     const current=db.prepare('SELECT id,stock FROM product_variants WHERE product_id=?').all(id);
     checkVariantIds(current, stock, !!db.prepare('SELECT 1 FROM order_lines WHERE product_id=? LIMIT 1').get(id));
     db.prepare('UPDATE products SET name=?, description=?, material=?, price_cents=?, available=? WHERE id=?')

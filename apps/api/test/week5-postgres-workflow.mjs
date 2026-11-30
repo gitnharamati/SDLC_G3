@@ -20,16 +20,16 @@ export async function week5Postgres(db, t) {
    assert.equal((await checked.json()).totalCents,4998);
    assert.equal((await db.pool.query('SELECT stock FROM product_variants WHERE id=$1',[id])).rows[0].stock,3);
   });
-  await t.test('PostgreSQL same-placement collisions and duplicate-name acknowledgement are audited',async()=>{
-   const blocked=await post('/admin/products',{...item,name:'Another name'},cookie);assert.equal(blocked.status,409);assert.equal((await blocked.json()).code,'PLACEMENT_EXISTS');
-   const warned=await post('/admin/products',{...item,roomId:2},cookie);assert.equal(warned.status,409);assert.equal((await warned.json()).code,'DUPLICATE_NAME');
-   const accepted=await post('/admin/products',{...item,roomId:2,confirmDuplicateName:true},cookie);assert.equal(accepted.status,201);
-   assert.deepEqual((await db.pool.query('SELECT event FROM product_audit ORDER BY id')).rows.map(r=>r.event),['PLACEMENT_EXISTS','DUPLICATE_NAME','NAME_WARNING_IGNORED']);
+  await t.test('PostgreSQL confirmation is read-only and identity includes the name',async()=>{
+   assert.equal((await post('/admin/products/confirm',{...item,name:'Another name'},cookie)).status,200);
+   const blocked=await post('/admin/products',item,cookie);assert.equal(blocked.status,409);assert.equal((await blocked.json()).code,'PRODUCT_EXISTS');
+   assert.equal((await post('/admin/products',{...item,name:'Another name'},cookie)).status,201);
+   assert.equal((await post('/admin/products',{...item,roomId:2},cookie)).status,201);
   });
   await t.test('concurrent PostgreSQL requests create only one product in a free placement',async()=>{
    const attempts=await Promise.allSettled(Array.from({length:4},()=>addProduct(db,{...item,name:'Concurrent product',roomId:3})));
    assert.equal(attempts.filter(r=>r.status==='fulfilled').length,1);
-   assert.equal(attempts.filter(r=>r.status==='rejected' && r.reason.code==='PLACEMENT_EXISTS').length,3);
+   assert.equal(attempts.filter(r=>r.status==='rejected' && r.reason.code==='PRODUCT_EXISTS').length,3);
    assert.equal((await db.pool.query('SELECT count(*)::int n FROM products WHERE subcategory_id=3')).rows[0].n,1);
   });
   await t.test('PostgreSQL deleted product and variant ids are not reused and old cart lines stay unavailable',async()=>{

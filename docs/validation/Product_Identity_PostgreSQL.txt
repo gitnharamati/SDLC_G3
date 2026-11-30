@@ -1,0 +1,59 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sdlc-g3-home-decor@0.1.0 test:postgres
+> node scripts/run-postgres-tests.mjs
+
+▶ PostgreSQL persistence, imports and admin API
+  ✔ fresh PostgreSQL schema and sample data match SQLite (19.197676ms)
+  ✔ incomplete and cross-product variants are rejected at the database level (6.655997ms)
+  ✔ SQLite import preserves products, stock and IDs, and supports a safe repeat (68.983133ms)
+  ✔ startup and seed are repeatable without resetting imported stock (18.666483ms)
+  ✔ admin saves to PostgreSQL, hidden products stay hidden, bad data is rejected (198.884801ms)
+  ✔ an import cannot replace data already added to PostgreSQL (19.044938ms)
+  ✔ app restart keeps newly added products and stock (13.969462ms)
+  ✔ invalid SQLite snapshot rolls back completely in an empty test target (160.048847ms)
+  ▶ Week 5 PostgreSQL cart, duplicate protection and identifiers
+    ✔ PostgreSQL cart uses authoritative prices and does not change stock (7.106506ms)
+    ✔ PostgreSQL confirmation is read-only and identity includes the name (22.18723ms)
+    ✔ concurrent PostgreSQL requests create only one product in a free placement (15.439779ms)
+    ✔ PostgreSQL deleted product and variant ids are not reused and old cart lines stay unavailable (25.580648ms)
+  ✔ Week 5 PostgreSQL cart, duplicate protection and identifiers (286.929451ms)
+  ▶ PostgreSQL product deletion and atomic rollback
+    ✔ deletion requires a session, request header and explicit matching confirmation (47.151965ms)
+    ✔ invalid IDs and missing products return clear errors (3.780766ms)
+test block
+    ✔ a failed delete rolls back photos, stock and option records (15.965273ms)
+    ✔ confirmed deletion removes only that product and all its dependent records (12.994134ms)
+    ✔ signing out prevents further deletes (3.000894ms)
+  ✔ PostgreSQL product deletion and atomic rollback (252.384541ms)
+  ▶ PostgreSQL product photo uploads, editing, visibility and persistence
+    ✔ photo and inventory endpoints require an admin session and request header (46.097481ms)
+    ✔ creating a product stores photos and returns actual JPEGs to the shop (26.542582ms)
+    ✔ invalid images, too many files, oversized files and bad stock do not save products (92.445149ms)
+    ✔ existing products support photo reordering, removal and adding replacements (24.139187ms)
+    ✔ existing product edits change details and stock without changing its options or ID (25.87804ms)
+    ✔ photos and edited stock survive application and database reconnection (54.114781ms)
+  ✔ PostgreSQL product photo uploads, editing, visibility and persistence (414.592829ms)
+✔ PostgreSQL persistence, imports and admin API (1730.451058ms)
+▶ PostgreSQL staff inventory and test checkout
+  ✔ checkout validates customer fields and prices before changing stock (7.962469ms)
+  ✔ a paid test order saves line snapshots, E1 and E2, then reduces stock once (24.276032ms)
+  ✔ one attempt is safe to repeat and rejects a different payload (16.30119ms)
+  ✔ order events cannot skip, repeat, or impersonate system events (7.110122ms)
+  ✔ products with orders cannot be deleted and saved order snapshots survive editing (13.691438ms)
+  ✔ manual adjustments compare loaded stock and keep the reason (4.927645ms)
+  ✔ failed and unavailable payments retain committed orders and stock; repeat does not repeat payment (17.678928ms)
+  ✔ forced order-line failure rolls back every line and stock change (11.69864ms)
+  ✔ twenty competing orders sell exactly five units without negative stock (62.101906ms)
+  ✔ five concurrent copies of one checkout attempt make only one order (18.511458ms)
+  ✔ new-order quota is atomic, shared in the database, and exempts saved attempt retries (41.793478ms)
+  ✔ exhausted automatic retries are visible and manual recheck can recover (23.144362ms)
+✔ PostgreSQL staff inventory and test checkout (492.3929ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2031.810327

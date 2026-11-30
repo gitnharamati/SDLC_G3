@@ -1,0 +1,26 @@
+PASS home header has one search and no repeated category or room navigation
+PASS category selection uses the filter panel
+PASS multiple category and room filters combine correctly
+PASS filter query survives reload
+PASS clear filters keeps the search query
+PASS no-results shows query and category recovery links
+PASS sort prices and relevance places sold-out products last
+PASS inclusive price limits and invalid range
+PASS options are buttons and add waits for both selections
+PASS stock names combination and invalid quantity is refused
+PASS adding updates item count and reports named item/options
+PASS same combination merges and another combination creates a new line
+PASS cart checks prices again and shows integer totals, delivery and checkout entry
+PASS quantity caps at current stock and remove updates totals
+PASS invalid cart quantity restores the last saved value
+PASS failed cart update restores quantity and item count
+PASS browser storage contains only IDs/quantity and survives a new tab
+PASS unavailable product remains removable and excluded from total
+PASS single option values preselect and sold-out values disable
+PASS mobile product, collection and cart fit 390px
+PASS exact identity is blocked and keeps the draft
+PASS different name in occupied placement needs confirmation before insertion
+PASS admin photo upload, edit save and cancel/delete work
+PASS admin list network failure has a working retry
+PASS home, collection, product, cart and signed-in admin fit desktop, tablet and small phones
+TOTAL 25 browser scenarios passed

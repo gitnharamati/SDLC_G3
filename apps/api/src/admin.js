@@ -1,3 +1,4 @@
+import { previewProduct } from './product-confirmation.js';
 import { orderResponse } from './checkout.js';
 import { listOrders, orderDetail, recordEvent, adjustStock, settlePayment, processDuePayments, paymentMode } from './orders.js';
 import { reader, OrderError } from './order-store.js';
@@ -112,6 +113,7 @@ export function adminRouter(db, { password, username = 'admin', secure = false, 
   router.post('/inventory/:id', requireSession, async(req,res,next)=>{try{return res.json(await adjustStock(db,staffId(req),req.body,username));}catch(error){return orderResponse(error,res,next);}});
   router.get('/products', requireSession, async (_req, res) => res.json({ products: await getProducts(db, true) }));
   router.get('/photos/:id', requireSession, photoResponse(db, true));
+  router.post('/products/confirm', requireSession, receivePhotos, async(req,res,next)=>{try{await preparePhotos(req.files);return res.json(await previewProduct(db,input(req)));}catch(error){return handleInputError(error,res,next);}});
   router.post('/products', requireSession, receivePhotos, async (req, res, next) => {
     try {
       const photos = await preparePhotos(req.files);

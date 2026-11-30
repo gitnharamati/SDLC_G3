@@ -14,6 +14,7 @@ import { cartRouter } from '../src/cart.js';
 import { deleteProduct } from '../src/delete-product.js';
 import { filterProducts } from '../../web/src/app/storefront-rules.ts';
 import { qaCatalogue } from './fixtures/qa-catalogue.mjs';
+import { execFileSync } from 'node:child_process';
 
 const root = new URL('../../../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
@@ -23,9 +24,11 @@ const page = read('apps/web/src/app/app.component.html');
 // Call POST /cart/check without starting a server (reads the handler out of the Express router).
 async function check(db, body) {
   const handler = cartRouter(db).stack[0].route.stack[0].handle;
-  const res = { code: 200, headers: {}, body: undefined,
+  const res = {
+    code: 200, headers: {}, body: undefined,
     set(k, v) { this.headers[k] = v; return this; }, status(c) { this.code = c; return this; },
-    json(b) { this.body = b; return this; } };
+    json(b) { this.body = b; return this; }
+  };
   await handler({ body }, res);
   return res;
 }
@@ -126,7 +129,13 @@ test('TC-CART-02 a client price in the request is ignored: the server price is u
 test('TC-REPO-01 BUG-04 and OBS-10: SQLite files are ignored and the stray files are gone', () => {
   assert.match(read('.gitignore'), /^\/apps\/api\/data\/\*\.sqlite\*$/m);
   for (const f of ['apps/api/src/app_.js', 'apps/api/src/server_.js', 'deploy-changes.patch']) assert.equal(existsSync(new URL(f, root)), false, f);
-  assert.equal(existsSync(new URL('apps/api/data/home-decor.sqlite', root)), false);
+  const tracked = execFileSync(
+    'git',
+    ['ls-files', '--', 'apps/api/data/home-decor.sqlite'],
+    { cwd: root, encoding: 'utf8' }
+  ).trim();
+
+  assert.equal(tracked, '', 'Local SQLite data must not be tracked by Git');
 });
 
 // ---- Stronger checks for the nine storefront gaps (SG-01 to SG-09) --------------------------
@@ -193,7 +202,9 @@ test('TC-W5-OBS12 a deleted product id and its variant ids are not reused (resta
   await deleteProduct(db, before);
   const { addProduct } = await import('../src/product-editor.js');
   const free = db.prepare('SELECT id FROM subcategories WHERE id NOT IN (SELECT subcategory_id FROM products) LIMIT 1').get().id;
-  const added = addProduct(db, { name: 'Reuse check', description: 'd', material: 'm', departmentId: 1, categoryId: 1, roomId: free,
-    priceCents: 1000, available: true, sizes: ['One'], colours: ['Plain'], stock: [1] });
+  const added = addProduct(db, {
+    name: 'Reuse check', description: 'd', material: 'm', departmentId: 1, categoryId: 1, roomId: free,
+    priceCents: 1000, available: true, sizes: ['One'], colours: ['Plain'], stock: [1]
+  });
   assert.ok(added.id > before, `new id ${added.id} reuses or precedes ${before}`);
 });
