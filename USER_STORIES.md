@@ -16,7 +16,8 @@ Business owner: Nir Haramati (BA). Implementation owner: Omkumar Patel (DEV). Ve
 
 ## Source documents
 
-- [original stories](roles/BA/BA%20-%20Week%201%20report/User_Stories.docx)
+- [User stories v.1](roles/BA/BA%20-%20Week%201%20report/User_Stories.docx)
+- [User stories v.2](roles/BA/BA%20-%20Week%206%20report/User_Stories.docx)
 - [requirements baseline](roles/BA/BA%20-%20Week%201%20report/Requirements_List.docx)
 - [delivery plan](roles/BA/BA%20-%20Week%201%20report/Home%20D%C3%A9cor%20Store%20Delivery%20Plan.html)
 - [Increment 2 specification](roles/BA/BA%20-%20Week%203%20report/Increment%202%20Specification%20Storefront%20%26%20Cart.docx)
