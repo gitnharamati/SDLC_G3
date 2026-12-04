@@ -71,7 +71,8 @@ export class ProductEditorComponent implements OnInit {
   chooseCategory(id: number) { this.categoryId.set(id); this.roomId.set(0); }
   updateStock(key: string, value: number | null) { this.stock.update(stock => ({ ...stock, [key]: value })); }
 
-  save(form: NgForm, confirmName = false) {
+  readonly review=signal<{key:string;name:string;price:string}|null>(null);
+  save(form: NgForm, confirmed = false) {
     if (this.saving() || !this.canSave()) return;
     this.error.set('');
     this.saved.set(null);
@@ -93,11 +94,20 @@ export class ProductEditorComponent implements OnInit {
     }
     const { name, description, material, available } = this.details;
     const payload = { name, description, material, available, priceCents, departmentId: this.departmentId(),
-      categoryId: this.categoryId(), roomId: this.roomId(), sizes: this.sizes(), colours: this.colours(), stock, confirmDuplicateName: confirmName && this.duplicate()?.key === this.duplicateKey() };
+      categoryId: this.categoryId(), roomId: this.roomId(), sizes: this.sizes(), colours: this.colours(), stock, confirmDuplicateName: false };
     const formData = new FormData();
     formData.append('product', JSON.stringify(payload));
     this.photoFiles().forEach(file => formData.append('photos', file));
     this.setSaving(true);
+    const key=JSON.stringify(payload);
+    if(!confirmed || this.review()?.key!==key){
+      this.review.set(null);
+      this.http.post('/api/admin/products/confirm',formData,{headers:{'X-Admin-Request':'1'}}).subscribe({
+        next:()=>{this.review.set({key,name,price:this.details.price});this.setSaving(false);},
+        error:(err:HttpErrorResponse)=>{if(err.status===401)this.sessionEnded.emit();this.error.set(err.error?.error||'Could not confirm this product. Try again.');this.setSaving(false);}
+      });return;
+    }
+    this.review.set(null);
     this.http.post<{ product: SavedProduct }>('/api/admin/products', formData, {
       headers: { 'X-Admin-Request': '1' }
     }).subscribe({

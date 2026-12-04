@@ -105,8 +105,9 @@
             <p class="editor-note">Your draft stays here. Existing products are only changed when you save their edit form.</p>
           </section>
         }
+        @if(review(); as item){<section class="admin-status" aria-label="Confirm new product"><h3>Confirm product</h3><p>{{ item.name }} · CAD {{ item.price }}</p><p>The eligibility checks passed. Confirm to save this product, its options, stock and photos.</p><button type="button" (click)="save(productForm,true)">Confirm product and save</button><button type="button" class="secondary-button" (click)="review.set(null)">Back to editing</button></section>}
         @if (error()) { <p class="admin-error" role="alert">{{ error() }}</p> }
-        <button type="submit" [disabled]="loading() || !!catalogueError()">{{ saving() ? 'Saving…' : 'Save product' }}</button>
+        <button type="submit" [disabled]="loading() || !!catalogueError()">{{ saving() ? 'Checking…' : 'Review product' }}</button>
       </aside>
     </fieldset>
   </form>

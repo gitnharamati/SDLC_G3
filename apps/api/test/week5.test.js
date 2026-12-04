@@ -52,18 +52,30 @@ test('cart rejects malformed, repeated, excessive and fractional quantities; wro
   const wrong=await (await post('/cart/check',[{productId:2,variantId:1,qty:1}])).json();assert.equal(wrong.totalCents,0);assert.equal(wrong.lines[0].available,false);
   assert.equal((await (await post('/cart/check',[])).json()).totalCents,0);
 });
-test('placement collisions are blocked regardless of name; duplicate names require confirmation and every case is logged',async t=>{
-  const {db,post}=await start(t);
-  assert.equal((await post('/admin/products',input)).status,401);
-  const login=await post('/admin/login',{password});const Cookie=login.headers.get('set-cookie').split(';')[0];
-  const conflict=await post('/admin/products',{...input,roomId:4},{Cookie});assert.equal(conflict.status,409);
-  const detail=await conflict.json();assert.equal(detail.code,'PLACEMENT_EXISTS');assert.equal(detail.matches[0].id,1);assert.equal(detail.matches[0].room,'Living room');
-  const named={...input,name:' linen SQUARE cushion '};
-  const warning=await post('/admin/products',named,{Cookie});assert.equal(warning.status,409);assert.equal((await warning.json()).code,'DUPLICATE_NAME');
-  const accepted=await post('/admin/products',{...named,confirmDuplicateName:true},{Cookie});assert.equal(accepted.status,201);
-  const events=db.prepare('SELECT event FROM product_audit ORDER BY id').all().map(x=>x.event);
-  assert.deepEqual(events,['PLACEMENT_EXISTS','DUPLICATE_NAME','NAME_WARNING_IGNORED']);
-  assert.equal(getProducts(db,true).length,4);
+test('BA identity uses name and placement; confirmation has no writes and save rechecks',async t=>{
+ const {db,post}=await start(t);
+ assert.equal((await post('/admin/products/confirm',input)).status,401);
+ const login=await post('/admin/login',{password});const Cookie=login.headers.get('set-cookie').split(';')[0];
+ const count=()=>getProducts(db,true).length;
+ assert.equal((await post('/admin/products/confirm',input,{Cookie})).status,200);assert.equal(count(),3);
+ assert.equal((await post('/admin/products',input,{Cookie})).status,201);
+ assert.equal((await post('/admin/products',{...input,name:' new CUSHION '},{Cookie})).status,409);
+ assert.equal((await post('/admin/products',{...input,name:'Different cushion'},{Cookie})).status,201);
+ assert.equal((await post('/admin/products',{...input,roomId:2},{Cookie})).status,201);
+ assert.equal((await post('/admin/products/confirm',{...input,stock:[-1]},{Cookie})).status,400);
+ assert.equal((await post('/admin/products/confirm',{...input,categoryId:2},{Cookie})).status,400);
+ assert.equal(count(),6);
+});
+test('editing enforces identity and preserves ID, options and photos',async()=>{
+ const db=openDatabase(':memory:');try{
+ const {updateProduct}=await import('../src/update-product.js');
+ const one=addProduct(db,input);const two=addProduct(db,{...input,name:'Another cushion'});
+ const product=getProducts(db,true).find(p=>p.id===two.id);const stock=product.variants.map(v=>({id:v.id,quantity:v.stock}));
+ const edit={name:input.name,description:'Updated',material:'Cotton',priceCents:2499,available:true,stock};
+ await assert.rejects(updateProduct(db,two.id,edit),e=>e.code==='PRODUCT_EXISTS');
+ assert.equal(await updateProduct(db,two.id,{...edit,name:'Renamed cushion'}),true);
+ const after=getProducts(db,true).find(p=>p.id===two.id);assert.equal(after.id,two.id);assert.deepEqual(after.variants,product.variants);
+ }finally{db.close()}
 });
 test('product and variant identifiers survive deletion and SQLite reconnection without reuse',async()=>{
   const folder=mkdtempSync(join(tmpdir(),'identity-'));const path=join(folder,'test.sqlite');let db=openDatabase(path);
