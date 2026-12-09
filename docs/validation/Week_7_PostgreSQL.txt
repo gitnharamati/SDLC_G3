@@ -1,0 +1,78 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sdlc-g3-home-decor@0.1.0 test:postgres
+> node scripts/run-postgres-tests.mjs
+
+▶ PostgreSQL persistence, imports and admin API
+  ✔ fresh PostgreSQL schema and sample data match SQLite (16.69038ms)
+  ✔ incomplete and cross-product variants are rejected at the database level (6.592186ms)
+  ✔ SQLite import preserves products, stock and IDs, and supports a safe repeat (52.032455ms)
+  ✔ startup and seed are repeatable without resetting imported stock (15.414235ms)
+  ✔ admin saves to PostgreSQL, hidden products stay hidden, bad data is rejected (212.134989ms)
+  ✔ an import cannot replace data already added to PostgreSQL (24.464298ms)
+  ✔ app restart keeps newly added products and stock (9.298847ms)
+  ✔ invalid SQLite snapshot rolls back completely in an empty test target (189.586292ms)
+  ▶ Week 5 PostgreSQL cart, duplicate protection and identifiers
+    ✔ PostgreSQL cart uses authoritative prices and does not change stock (6.766077ms)
+    ✔ PostgreSQL confirmation is read-only and identity includes the name (18.055113ms)
+    ✔ concurrent PostgreSQL requests create only one product in a free placement (12.135203ms)
+    ✔ PostgreSQL deleted product and variant ids are not reused and old cart lines stay unavailable (17.171158ms)
+  ✔ Week 5 PostgreSQL cart, duplicate protection and identifiers (268.829968ms)
+  ▶ PostgreSQL product deletion and atomic rollback
+    ✔ deletion requires a session, request header and explicit matching confirmation (45.523845ms)
+    ✔ invalid IDs and missing products return clear errors (2.675674ms)
+test block
+    ✔ a failed delete rolls back photos, stock and option records (8.576716ms)
+    ✔ confirmed deletion removes only that product and all its dependent records (13.270351ms)
+    ✔ signing out prevents further deletes (3.258831ms)
+  ✔ PostgreSQL product deletion and atomic rollback (254.909008ms)
+  ▶ PostgreSQL product photo uploads, editing, visibility and persistence
+    ✔ photo and inventory endpoints require an admin session and request header (51.980306ms)
+    ✔ creating a product stores photos and returns actual JPEGs to the shop (30.348018ms)
+    ✔ invalid images, too many files, oversized files and bad stock do not save products (50.708143ms)
+    ✔ existing products support photo reordering, removal and adding replacements (23.847411ms)
+    ✔ existing product edits change details and stock without changing its options or ID (23.724485ms)
+    ✔ photos and edited stock survive application and database reconnection (81.612187ms)
+  ✔ PostgreSQL product photo uploads, editing, visibility and persistence (493.396084ms)
+✔ PostgreSQL persistence, imports and admin API (1705.966874ms)
+▶ PostgreSQL staff inventory and test checkout
+  ✔ checkout validates customer fields and prices before changing stock (7.83139ms)
+  ✔ a paid test order saves line snapshots, E1 and E2, then reduces stock once (37.235948ms)
+  ✔ one attempt is safe to repeat and rejects a different payload (18.091853ms)
+  ✔ order events cannot skip, repeat, or impersonate system events (6.1299ms)
+  ✔ products with orders cannot be deleted and saved order snapshots survive editing (13.460496ms)
+  ✔ manual adjustments compare loaded stock and keep the reason (4.531025ms)
+  ✔ failed and unavailable payments retain committed orders and stock; repeat does not repeat payment (35.251554ms)
+  ✔ forced order-line failure rolls back every line and stock change (5.95671ms)
+  ✔ twenty competing orders sell exactly five units without negative stock (47.22835ms)
+  ✔ five concurrent copies of one checkout attempt make only one order (16.886701ms)
+  ✔ new-order quota is atomic, shared in the database, and exempts saved attempt retries (41.502135ms)
+  ✔ exhausted automatic retries are visible and manual recheck can recover (15.317665ms)
+  ✔ public confirmation hides internal status and durable notification is queued after commit (9.384536ms)
+  ✔ open contest freezes events and cannot be self reviewed or duplicated (4.253709ms)
+  ✔ simultaneous reviews save one correction, preserve stock/payment and retain all records (7.21004ms)
+  ✔ reject and withdraw enforce reason, ownership and immutable closed contests (11.964921ms)
+  ✔ approval clears payment flags without fabricating payment records and payments pause during contests (14.754614ms)
+  ✔ notification retry is claimed once, retains intended address and provider payload has no delivery address (2.660602ms)
+  ✔ failed sends stop after four attempts and leave the order committed (13.396941ms)
+  ✔ catalogue add and rename retain product links and reject case-insensitive sibling duplicates (7.141562ms)
+  ✔ ADM-16/17/18: seven statuses and exactly E1-E7 in order, with named actors (41.041783ms)
+  ✔ ADM-17/18: wrong/system events and oversized notes preserve state and history (12.541414ms)
+  ✔ ADM-17: simultaneous events advance once and reject the stale admin (13.447527ms)
+  ✔ ADM-20: stale contest, same status and short reasons are refused (12.314813ms)
+  ✔ ADM-20: rejection keeps status; withdrawal restores next event; closed records remain (19.27277ms)
+  ✔ ADM-20: delivered orders can reopen only through another admin approval (34.498948ms)
+  ✔ ADM-20: failed approval transaction rolls back order, contest and history (21.048099ms)
+  ✔ CUS-24: both contacts queue email only, with all line totals and no delivery address (11.965128ms)
+  ✔ CUS-24: mobile-only notification is one SMS under 160 characters (17.048194ms)
+  ✔ CUS-24: retries schedule 1, 5 and 15 minutes; final failure preserves the paid order (14.599029ms)
+  ✔ BC-4/13: bad mobile rejected; public order does not reveal internal workflow (8.935345ms)
+✔ PostgreSQL staff inventory and test checkout (672.215521ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1943.601442

@@ -1,0 +1,1483 @@
+{
+  "name": "Team 3 Complete Week 7 Project with Updated User Stories",
+  "prepared": "2026-12-09",
+  "base_commit": "7fcae7f5fed619b613bc354d8bd2b8139287f1b8",
+  "code_verified_against": "70cd2c2 application code; 7fcae7f adds BA documents only",
+  "branch": "feat/week-7-order-workflow",
+  "contains": "Full current project source, tests, documentation and role files, with Week 7 changes applied. Week 8 work remains planned.",
+  "not_included": [
+    "Git history",
+    "node_modules",
+    "build output",
+    "databases",
+    "environment files/credentials"
+  ],
+  "omitted_repository_files": {
+    "roles/QA/Test screenshots/TC1_local_npm-run-dev.png": "Contains a visible local password; original repository file not altered."
+  },
+  "verification": {
+    "API_SQLite": 173,
+    "PostgreSQL": 59,
+    "Chromium_scenarios": 58,
+    "Angular_build": "passed",
+    "provider_delivery": "not verified; mocks used",
+    "independent_QA": "pending"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "1fe7fff0c0affdc79a78197adac2ff90f2e256f9fdb4599ab9bf49ba393f1ec9"
+    },
+    {
+      "path": ".nvmrc",
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d848b8f753b4431b8ddfe6b8775cda491a506673ee61fa3e4c3ced4d6009b3d2"
+    },
+    {
+      "path": "USER_STORIES.md",
+      "sha256": "cfff68a536fcd09199863acd4b7a661e1842e906c3c51593bf0fbfadf84883b9"
+    },
+    {
+      "path": "apps/api/package.json",
+      "sha256": "7b9244c7337ca2b9dee877a834e87fd7a32542074e40f54b6ccfdeee53a800c7"
+    },
+    {
+      "path": "apps/api/src/admin.js",
+      "sha256": "7031ae4d1434f67d3e34834debba0b9c985b8ae6ebc065e6c1d4c5f25bf14b5b"
+    },
+    {
+      "path": "apps/api/src/app.js",
+      "sha256": "c2d1d11bc61e94b5b5ac31106c86c6d6ba77b81d66abcfe45cb0d5532d6e4b99"
+    },
+    {
+      "path": "apps/api/src/cart.js",
+      "sha256": "91cd546b22339233e5586fb67c0c1e65edac630d7e1fb71efca0250a0768bcb3"
+    },
+    {
+      "path": "apps/api/src/catalogue.js",
+      "sha256": "46ed9a43d6b27c3cc610dfeca2efcd409a2a4c2c8e20f8a06548ff6947b04919"
+    },
+    {
+      "path": "apps/api/src/checkout-rules.js",
+      "sha256": "30af16a8fdf37169cc32ca847e717b9075b0b3c6b55632e03c61276f8c1fe9fc"
+    },
+    {
+      "path": "apps/api/src/checkout.js",
+      "sha256": "88019b015f93f6e587535892b9278aa1f0777c21dbb1f072f3fa94d1b29eb790"
+    },
+    {
+      "path": "apps/api/src/contests.js",
+      "sha256": "b05f75e4da38edfcae8f9a23177cd6d9cb1786b406935b29ccdc4c0bb1890678"
+    },
+    {
+      "path": "apps/api/src/database.js",
+      "sha256": "a79414f42de0b7e4ae806003cf31b8a5f785b548d4402303ac4dd77d8441d417"
+    },
+    {
+      "path": "apps/api/src/delete-product.js",
+      "sha256": "5c1541f373af703c21e868a7690e8ddf74cff2d62d717a5548f133a74f992d95"
+    },
+    {
+      "path": "apps/api/src/hierarchy.js",
+      "sha256": "a5ad4b2d80112270b542cf573e0c590bc9a321e802cb453bcfb95893d4d7a417"
+    },
+    {
+      "path": "apps/api/src/migrations/001-variant-combinations.sql",
+      "sha256": "5ab2608c2fb1aa887b17eea8580fa680595210ad40b330ba2490872fa275015c"
+    },
+    {
+      "path": "apps/api/src/migrations/002-product-photos.sql",
+      "sha256": "fedc5d41f65b92f3462c09924c7ea847bac06baeaf6748e9549b01f2033ef267"
+    },
+    {
+      "path": "apps/api/src/migrations/003-identity-audit.sql",
+      "sha256": "7ffc2eb3ab1bbbfd4e134f4d37b1c69460deff457a5e609a08312024260ddedb"
+    },
+    {
+      "path": "apps/api/src/migrations/004-orders.sql",
+      "sha256": "ab278933d3c9d4ed00e94cf9497ff7790ed2bc8a6ab25b26d43f4ab5fcf41cd4"
+    },
+    {
+      "path": "apps/api/src/migrations/005-checkout-limits.sql",
+      "sha256": "3edd8a4b3707d41c22e40b3598888905c7f0c8b52926f6f242a72874638dfb97"
+    },
+    {
+      "path": "apps/api/src/migrations/006-release-completion.sql",
+      "sha256": "7aa4b0c21a7a9ad596b901387535bd52eef1571e34868ec0c9aa84cd8c94a98f"
+    },
+    {
+      "path": "apps/api/src/notifications.js",
+      "sha256": "766aa3675801d5293beca4f8dd93e8d568efcb64d347e8be0669a934f928822a"
+    },
+    {
+      "path": "apps/api/src/order-store.js",
+      "sha256": "464f279f13ac9f98c2ac31cd2ade7086fde17d3be87fcb88b599088b0eb5e0e4"
+    },
+    {
+      "path": "apps/api/src/orders.js",
+      "sha256": "67d43f6b15aad95377b88256f029ce1229253d461c960faddf5ed6780b3bff9a"
+    },
+    {
+      "path": "apps/api/src/photos.js",
+      "sha256": "b2b72edeef5460c34db562aaf090233fa4807d19dcc9a97439e2e1a80d4395ea"
+    },
+    {
+      "path": "apps/api/src/postgres/001-schema.sql",
+      "sha256": "e6e0f2dcfb182e6e203048391627251f01de52289bce9d1f4a34eb89add9f239"
+    },
+    {
+      "path": "apps/api/src/postgres/002-product-photos.sql",
+      "sha256": "55cac2fffe4cee4ab3be191ce5ded830d3c832347b648d77411b1b6dfbf8870d"
+    },
+    {
+      "path": "apps/api/src/postgres/003-product-audit.sql",
+      "sha256": "5ef2d4e9786770645a8c0f132ababc27f304b2c40131cb6401478e752b8af4b7"
+    },
+    {
+      "path": "apps/api/src/postgres/004-orders.sql",
+      "sha256": "5de2bcd1580e37f248f6569d6c8bd7e94840178e5cc8e7e109df6e6feea251d1"
+    },
+    {
+      "path": "apps/api/src/postgres/005-checkout-limits.sql",
+      "sha256": "3edd8a4b3707d41c22e40b3598888905c7f0c8b52926f6f242a72874638dfb97"
+    },
+    {
+      "path": "apps/api/src/postgres/006-release-completion.sql",
+      "sha256": "19f418aa94a74a0ac3662ca28f57062bf57df78eacc33c94dfe6f2bbaaefef82"
+    },
+    {
+      "path": "apps/api/src/postgres/catalogue.js",
+      "sha256": "04b631ae81b65ad76c239cec87431a83b3dc87b1644150576b9111527bec748c"
+    },
+    {
+      "path": "apps/api/src/postgres/database.js",
+      "sha256": "7f5cf457bd623d5cb5715f02c86ee5d7cb3ef82b5afdcc0d662efa11d155aa38"
+    },
+    {
+      "path": "apps/api/src/postgres/import-sqlite.js",
+      "sha256": "4457df8ddfc1d08a18c1143c90e9e338961987ec6e1a30ea01ce185730560511"
+    },
+    {
+      "path": "apps/api/src/postgres/product-editor.js",
+      "sha256": "badbc2357eb4d0dab0e43da52d29621010c875668edcd3ce3f6834ca20e91e2a"
+    },
+    {
+      "path": "apps/api/src/postgres/snapshot.js",
+      "sha256": "31fc11473833e71ffdf51851f965cf854dcdf95c28909b940eadf7fe4dc17504"
+    },
+    {
+      "path": "apps/api/src/product-confirmation.js",
+      "sha256": "bdf75305cf62c64ebacddc14a02280b4acc6782d28e30473355385a44c15b514"
+    },
+    {
+      "path": "apps/api/src/product-duplicates.js",
+      "sha256": "31b9b99fe8c5c89e94ae7c3eab0e10ac235f50438c9a2d292fc42f12b09bb6f5"
+    },
+    {
+      "path": "apps/api/src/product-editor.js",
+      "sha256": "14501d5b4d6e46323078a57c36c943827e8a672db7d650e6781e9cb2603043cb"
+    },
+    {
+      "path": "apps/api/src/schema.sql",
+      "sha256": "5e1d6002aad2ac40da48e4335be914a23496e77d61577bbe7d76fa2aa6cd8556"
+    },
+    {
+      "path": "apps/api/src/server.js",
+      "sha256": "b9324ac6444567c2d35c41e47d323fcfd44a8cfcc611f70cceb777ed8b783a51"
+    },
+    {
+      "path": "apps/api/src/update-product.js",
+      "sha256": "4afc492048e66ca8d5d98d0bdddf3a369d4b217a3382414bf59f93287edecd74"
+    },
+    {
+      "path": "apps/api/test/admin.test.js",
+      "sha256": "89811619da211103f415d4125f2bea4d9120927ae10ae47d5895fd4957a49d10"
+    },
+    {
+      "path": "apps/api/test/checkout-limits.test.js",
+      "sha256": "be88a13536773f4f37bc370283302e26be76a9f8abdb991557fe42ae1d712d68"
+    },
+    {
+      "path": "apps/api/test/delete-product.test.js",
+      "sha256": "76d09ef07b9d5e09a957c8ff5334acfced6c6b3cd931ca285528e73a82f5412a"
+    },
+    {
+      "path": "apps/api/test/delete-workflow.mjs",
+      "sha256": "7a69862fabff293e315e2482e5ceb35898ac02d35b2ebc49bb5d1476135538b3"
+    },
+    {
+      "path": "apps/api/test/fixtures/qa-catalogue.json",
+      "sha256": "f816dca932bd4f9506de0c9aaddcf0bc5f8e0487d9c21257fa73a3c8d54526f5"
+    },
+    {
+      "path": "apps/api/test/fixtures/qa-catalogue.mjs",
+      "sha256": "c825c869cc59c533d4657c59abea7131dd244230eadb41f5547f61c60baefd58"
+    },
+    {
+      "path": "apps/api/test/foundation.test.js",
+      "sha256": "98d110bcb4328b93a83537ecf96138c21bb870e566791f47db4403b1e14f0673"
+    },
+    {
+      "path": "apps/api/test/photo-workflow.mjs",
+      "sha256": "16d4488d7e8dc843467170ba6fe4f5db7a1c6774164744086edd84728b313cfb"
+    },
+    {
+      "path": "apps/api/test/photos.test.js",
+      "sha256": "484a8827be2be7def889616fee70861cb1ecd788df0f105b8f23fe302d1310dc"
+    },
+    {
+      "path": "apps/api/test/postgres.integration.mjs",
+      "sha256": "53c626366045d50319d9c475a0375a3570840f6b418686f50bb9062fc4fbf543"
+    },
+    {
+      "path": "apps/api/test/product-editor.test.js",
+      "sha256": "053db2d28a7198b59359b13c69d1f6a4d42eb599d6931ac4f8fa59ffe710232a"
+    },
+    {
+      "path": "apps/api/test/qa-admin.test.js",
+      "sha256": "84a2183845a76c38f38115de075ba6b880bc0b8d3426d9e9ec22b27a170dcda7"
+    },
+    {
+      "path": "apps/api/test/qa-regression.test.js",
+      "sha256": "d37cb35683d4be2894d77dbf3bb1b0297c4fedaaa3de4914a46b4bc303c94781"
+    },
+    {
+      "path": "apps/api/test/qa-week4.test.js",
+      "sha256": "8a9a68608d3fdd5d891949f3d77b72bf5ef520792430b8bfc33eb060b4e9631b"
+    },
+    {
+      "path": "apps/api/test/qa-week5.test.js",
+      "sha256": "17a8418652594d6e5cff670f5bbeaffb0e7e1f57b4b07861ab3a38afcb3eeab2"
+    },
+    {
+      "path": "apps/api/test/release-workflow.mjs",
+      "sha256": "74619f16f65a14e79d8e83ee0ab38da7214ee806ca224bcbf70149d8cd00a1ea"
+    },
+    {
+      "path": "apps/api/test/staff-orders.test.js",
+      "sha256": "cf571e65ac6d692457410cd4a61c92d6191d3ae847cbe2635926956c279172fe"
+    },
+    {
+      "path": "apps/api/test/staff-postgres.mjs",
+      "sha256": "58315b5408dec07804513aca489506f1f436108323e5db1b52df84387b59600a"
+    },
+    {
+      "path": "apps/api/test/staff-workflow.mjs",
+      "sha256": "514d7381817d745a1c379c788b9404f4ebb54443511281e3019ed0fb8b44a5b8"
+    },
+    {
+      "path": "apps/api/test/startup.test.js",
+      "sha256": "3d09a4098f513d901eacb2ee0a2c333ad264385394cd8fd9fce3c3aea929ec6c"
+    },
+    {
+      "path": "apps/api/test/week5-postgres-workflow.mjs",
+      "sha256": "951a839a75c07a450ac1c410a45b8004194154648c497969c025d006acb3c7ed"
+    },
+    {
+      "path": "apps/api/test/week5.test.js",
+      "sha256": "c4b5b69a7e1dfb97ed431ef645cee00283f1e8ccc08c5eabaf9b1d5b688339fa"
+    },
+    {
+      "path": "apps/api/test/week7-workflow.mjs",
+      "sha256": "eaf307cdf5355cd3b8c63a9a5b31e5b7dc15efaad1c0fed821eaedefca265c32"
+    },
+    {
+      "path": "apps/api/test/week7.test.js",
+      "sha256": "6e8b4bc021e85f1cd04abb2d7c6b757715a7128a49830210b9788fd4934f2784"
+    },
+    {
+      "path": "apps/web/angular.json",
+      "sha256": "cf8406aa5cf69de6edb610a934cb1284aa0c02a7d8100b4bd5ea7ab041e8bcc4"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "3e24681dfe14c11714db9e035e7bac1d806ca38b4e99310197a729d90915f4b1"
+    },
+    {
+      "path": "apps/web/proxy.conf.json",
+      "sha256": "9dd8d6ddea83c200962d5650f10faf9be8c93cc85efd66db8c3e30a89336736f"
+    },
+    {
+      "path": "apps/web/src/app/admin.component.ts",
+      "sha256": "260f792b385403de2ec88670743afbf9d5141e3b95153e3724b0c70a47a9b130"
+    },
+    {
+      "path": "apps/web/src/app/app.component.html",
+      "sha256": "a1d3f9d3426567d76235572a2d9f74adffbce684b36b553fcc2be09fe9e1afe4"
+    },
+    {
+      "path": "apps/web/src/app/app.component.ts",
+      "sha256": "a5b148f430228beb94d74926a83f703e6318bd1664d9422c1f36e434da9f0dd2"
+    },
+    {
+      "path": "apps/web/src/app/cart.service.ts",
+      "sha256": "18efdace0e820d668ff9abc9c3c8094348ed3202872f07cfa660a42c6a9f9db8"
+    },
+    {
+      "path": "apps/web/src/app/catalogue.service.ts",
+      "sha256": "8d2cad66aabf953b5754f29c06f904f03a3d188fc28765c23d26b4169a04d374"
+    },
+    {
+      "path": "apps/web/src/app/checkout.component.html",
+      "sha256": "17d55cd2d5baab60e0bd511ec27d4d9dc0ff983c020875eeb5af246a883dc7c8"
+    },
+    {
+      "path": "apps/web/src/app/checkout.component.ts",
+      "sha256": "f7cb86dd264bdecd6072ca5589f12d7e012640cb4c2d37e0aa5a96407da0f935"
+    },
+    {
+      "path": "apps/web/src/app/photo-picker.component.ts",
+      "sha256": "b56b46c8340c46b71ea7c1bbaef61911b7e112721f3751c0ed1f123b3bce6ca4"
+    },
+    {
+      "path": "apps/web/src/app/product-editor.component.html",
+      "sha256": "7c834e6b70e2ca2bd173b4c2669c0f672eb929852be36b955a80afb48395dd2a"
+    },
+    {
+      "path": "apps/web/src/app/product-editor.component.ts",
+      "sha256": "85f4d95d5ab6f2627d0ec53811100d359521a0e954118fb0802f8783df1d42bd"
+    },
+    {
+      "path": "apps/web/src/app/product-manager.component.html",
+      "sha256": "2800d0a4067d5cd773290c910aaff796c9a77cc66551223a28831be064229f39"
+    },
+    {
+      "path": "apps/web/src/app/product-manager.component.ts",
+      "sha256": "1e2e5f6f4a9b29aead7677ce44260a1ae9d7f71a726c7b7c4a4d29d7381e95f7"
+    },
+    {
+      "path": "apps/web/src/app/staff-workspace.component.html",
+      "sha256": "26bc6c13c6e36458dc4830ee554aef3c6462d913f24778f89f3ba9fc09459e41"
+    },
+    {
+      "path": "apps/web/src/app/staff-workspace.component.ts",
+      "sha256": "995296ff53e424f40e7624d258c197eefccb22f407d42dc08cd16a492fb10e8a"
+    },
+    {
+      "path": "apps/web/src/app/storefront-rules.ts",
+      "sha256": "ea3ee6548c8f90ed8c05c41cd41aa1d319aff91a4a098ffb8dc3be26ba72b040"
+    },
+    {
+      "path": "apps/web/src/art/bedding.svg",
+      "sha256": "506051378ed04b561ee3920bd120363340ea74ef0e29f94947488db830f88b7f"
+    },
+    {
+      "path": "apps/web/src/art/curtain.svg",
+      "sha256": "75018a5445a1585de46b7d6f24487e9159d9e544ed61e4794ff012011c19a60a"
+    },
+    {
+      "path": "apps/web/src/art/cushion.svg",
+      "sha256": "56f7effd908b69becf08120c13ba51adc33b585977f3c2d234cf4ca21d1e045a"
+    },
+    {
+      "path": "apps/web/src/art/living-room.svg",
+      "sha256": "0b175ab6df5cc409a3fd9e52f51e068bd6e000e290327e5d71e772d9c5fa5000"
+    },
+    {
+      "path": "apps/web/src/index.html",
+      "sha256": "0444a720db839f2a8ad423995d8fbf2387b25d5bdea9c9616d660b6f3ece1ef4"
+    },
+    {
+      "path": "apps/web/src/main.ts",
+      "sha256": "60c8b6c461a0c20c97f470bf28e203e9ec637b74450b50a439dadfa540c072db"
+    },
+    {
+      "path": "apps/web/src/styles.css",
+      "sha256": "b886a7b101cb37dd65cf3826442938ef515f494d8fee9320966fca2c52885de2"
+    },
+    {
+      "path": "apps/web/tsconfig.app.json",
+      "sha256": "43f290a88656f345fe64f558a25d3ea110be4694c49643678a28c99414800903"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "sha256": "e8ad61e7456c15817edf1081ef187c5c58229293bf8316208f6dbf3fbf1f4212"
+    },
+    {
+      "path": "docs/Claude 001.docx",
+      "sha256": "adda898b6807211547a6c9bca839f98d63fe6c2265fb47efa2e24ca04c3b2c08"
+    },
+    {
+      "path": "docs/Developer_Architecture.md",
+      "sha256": "80abf1f12012cd8dc8f471bbd8c97b0cf7acf404dc4aa8d56d87666d811f1a6f"
+    },
+    {
+      "path": "docs/Example 01.docx",
+      "sha256": "98bb47250ecced703cd5c6896b9b52e42ec400837b08694b63749af5e7226753"
+    },
+    {
+      "path": "docs/Final/Final Project Report — Home Décor E-Commerce Website.docx",
+      "sha256": "9863264f1c51cddda38fe39a27733fd84cf7f064fc4eccee77f55f73642e1bd6"
+    },
+    {
+      "path": "docs/Final/Final_Project_Report_Presentation.pptx",
+      "sha256": "6b9f37126745b4b4ad42e8a9e7c1c1559da40e841c56f28e30844a0ba82b3427"
+    },
+    {
+      "path": "docs/Free SQLite Online.docx",
+      "sha256": "be2cd232ce233c570a91f0f0f8822eb57a8b1286c39596497f6458c695e9da06"
+    },
+    {
+      "path": "docs/PR12_QA_Response.md",
+      "sha256": "ce139a7e362b8591ade144c7259ed1e15ba159a45608b42d1d6739643c0ca179"
+    },
+    {
+      "path": "docs/Product_Identity_Confirmation.md",
+      "sha256": "86824adbab710f99eaf5d907b37b2f0e7afb4e9b2b32694dc8e0b0b3ea8f9a02"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "5b0dc36e763b95f3c6427139e3f08dbae8eb1937a3722c2dbcd1eba729d47b6c"
+    },
+    {
+      "path": "docs/SRS for Home Décor Store.docx",
+      "sha256": "f3461659392f27d4c7a388fa29f56aff91030a3376d4c8f0462483dfe5a87c30"
+    },
+    {
+      "path": "docs/SRS for Home Décor Store.pdf",
+      "sha256": "e56e17ebec70018b77613e34d9e713fa23d98e69e6652b19b05eec0af61dc72a"
+    },
+    {
+      "path": "docs/Week_5_Validation.md",
+      "sha256": "f043b4aefb2498cba903afb9749422d707ba19d63a48d7d01d6323aa9432df90"
+    },
+    {
+      "path": "docs/Week_7_Handover.md",
+      "sha256": "3a56fa839071a5c90209fb41c6381e75b37e2e7fc334c8cb9bc165bd67d4f7c0"
+    },
+    {
+      "path": "docs/Week_7_Package_Manifest.json",
+      "sha256": "199991c252f8eb43d1d5f17b35b9cca628e5a1a2a0f7b2c644c1d3d6ca59d138"
+    },
+    {
+      "path": "docs/Week_7_Requirements_Coverage.md",
+      "sha256": "a2735b5bc1e8cc5d72eb7cd505e55040768a8da536256477a14eecd964709d66"
+    },
+    {
+      "path": "docs/user-stories/Story_Backlog.csv",
+      "sha256": "c0d24c912a5a7d0086d06f761db5f03ec35231691fc65eaa982f045a42f5015c"
+    },
+    {
+      "path": "docs/user-stories/Team_3_Weekly_User_Stories.docx",
+      "sha256": "ce66d3fe852f511b43f4a0db4613b0a41ece67545aff45779103d580e7ff1078"
+    },
+    {
+      "path": "docs/user-stories/Weekly_Progress.csv",
+      "sha256": "337381bd399e27520691815de50f5a97403e796dc1399afaaa7d048055a28980"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_01_User_Stories.md",
+      "sha256": "2b351d40fbf6bd8e13458ae0673daa71e262a92eca0d9a2b7785d19664e18440"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_02_User_Stories.md",
+      "sha256": "9a5170fae4f36bbaa1d50e097029bab63452a994548fbe3e817365bcdd7c533f"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_03_User_Stories.md",
+      "sha256": "10c571848498659bb15cfdf713d4736165cd56e1c81355135f0e01356bbc7bb6"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_04_User_Stories.md",
+      "sha256": "f0d03ef0a18f0f9d994f2594bac19a742f5fcc16152116f9c98e7f0e7b21e293"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_05_User_Stories.md",
+      "sha256": "63f85e442b611c39960cb848c5c0deb0f0d6f05dbe49bec5e96b2152debb6158"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_06_User_Stories.md",
+      "sha256": "0c50140020ee901e33579434bfcc3e30f3fc1a621793850d42ecf3239ed74c8f"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_07_User_Stories.md",
+      "sha256": "43bf2a30d78a1cd8a5441896c7c96afeab7ee5c466512ae4f1a860a167a41793"
+    },
+    {
+      "path": "docs/user-stories/weekly/Week_08_User_Stories.md",
+      "sha256": "c09ca2cece959bcfcac82307c369c4aa0edc2c502c5a733dbcfb1dc90edf08eb"
+    },
+    {
+      "path": "docs/validation/PR12_API_SQLite.txt",
+      "sha256": "2e42db7ec8c00edcb1ad2f88f4bfc241b2c1d9c48ea51f2fbd7cdf0ce1309469"
+    },
+    {
+      "path": "docs/validation/PR12_Browser.txt",
+      "sha256": "b43733067726a76deceec149369738a7706aa215b3f8cfb3af92a22813c25f59"
+    },
+    {
+      "path": "docs/validation/PR12_Build.txt",
+      "sha256": "4febe6720b66b6600b60f44592c9780e2ffc123e3e89cb50f76af6c9d88bdf78"
+    },
+    {
+      "path": "docs/validation/PR12_PostgreSQL.txt",
+      "sha256": "eb3878102c7ed21196b70fd47ee008bae0b7378df461eb2a8c69e23f9b9cb12a"
+    },
+    {
+      "path": "docs/validation/Product_Identity_API.txt",
+      "sha256": "233e066764145b42e869c1f5ae9092ced4c01b70175a8759a199af5ef1548dc8"
+    },
+    {
+      "path": "docs/validation/Product_Identity_Browser.txt",
+      "sha256": "8f56e7b9ed237a469c60522c6644963f8c01c8722e2b5652a9bcaa69083f10d5"
+    },
+    {
+      "path": "docs/validation/Product_Identity_Build.txt",
+      "sha256": "cd7db79b7c9b3cf06cd2195b3b5fcfc49738fb7fd649f2599c1172506bbb4568"
+    },
+    {
+      "path": "docs/validation/Product_Identity_PostgreSQL.txt",
+      "sha256": "2218d2cc571988655d6f04c12a8f6fa2d41d1844c30b2d70ab5908516945e130"
+    },
+    {
+      "path": "docs/validation/Week_7_API_SQLite.txt",
+      "sha256": "13e55248fc3d8a3206372ce3e5a626fb01d53aec6f440e8d7f4f3997dd5fed4d"
+    },
+    {
+      "path": "docs/validation/Week_7_Browser.txt",
+      "sha256": "bca6e9fccecaecff3035d917866c2f50313a95381910c5df0ea3e094fa0f41f1"
+    },
+    {
+      "path": "docs/validation/Week_7_Build.txt",
+      "sha256": "8c1e644ef3e80168a853ce850fceed3434d7b15be39bf1d924a7abb8c22b955a"
+    },
+    {
+      "path": "docs/validation/Week_7_PostgreSQL.txt",
+      "sha256": "509c475ab4a91311cbd71c067adb59f1f6980faf72c790380ff089e3a4c37c80"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "b8ef84bdbdd3b88ac33aff79a006933d8f5ba0f5a0abc37287cdfe7dd05e47b3"
+    },
+    {
+      "path": "package.json",
+      "sha256": "b2c55c41603003186a4ad89b43a015abbe55fbb08557b12e113df61dc23c5498"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/BA - week 1 report - Nir Haramati.zip",
+      "sha256": "c091a71b46b32dd19272f0ebf0b7867f77f7cd0ad753903355620b549bd806cd"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/Home Décor Store Delivery Plan.html",
+      "sha256": "d9f228c99cfcb45aaeb7b1f53e0ebdf3d35229f89abb4bef8ce0cd38398a85d8"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/Home Décor Store Traceability Matrix.html",
+      "sha256": "1e8dd2bc62bd32274ca61fa2654f5a11a6ba7570ed28dd294722ffffccff038c"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/Increment 1 Specification Admin Access & Catalog.docx",
+      "sha256": "8563e82a0028ba0ff8690f26f35c81b42dfcf93f1e7ec05379d4629801d83e92"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/README.md",
+      "sha256": "eff87cdcc012ef33366611e3b78de37272059824b92f6924d38c98e970f8a2e4"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/Requirements_List.docx",
+      "sha256": "0848de9d391046887c3ca74f0170e4b267ecfb9fc8d7072f8700489e6cc2b7f4"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/User_Stories.docx",
+      "sha256": "076ffb41d38409102384e41f4e8b80e73eb36ee540a9a65aff5c8fe45cb95e47"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/Week_01_User_Stories.docx",
+      "sha256": "3f8d9a73904f004f2f6e2990a99431f49e2925d0e2fdc3385a7915de27e6e4c7"
+    },
+    {
+      "path": "roles/BA/BA - Week 1 report/Week_01_User_Stories.md",
+      "sha256": "49c98406410bdea70a41b791429099bfcde3894d2e8207f61751bc6d8acb4451"
+    },
+    {
+      "path": "roles/BA/BA - Week 2 report/Home Décor Store Wireframes.html",
+      "sha256": "76da5e5033231cc78d4275b65266d8a22d6e65a9be93ec74ad3266a1204fe71a"
+    },
+    {
+      "path": "roles/BA/BA - Week 2 report/Home_Decor_Week_2_Review.pptx",
+      "sha256": "34b1552e1c6404015d0d58909ffc70328b78a53da5af3405a797ac885c5ef26a"
+    },
+    {
+      "path": "roles/BA/BA - Week 2 report/Increment 2 Draft Specification Storefront & Cart.docx",
+      "sha256": "459efcff03987386fc33e54b663770b5415eac85d31afad4740ba8fc82631a1c"
+    },
+    {
+      "path": "roles/BA/BA - Week 2 report/README.md",
+      "sha256": "cd9257f9d929b4f670fcd66296cf21c8d5ffd437766159f07dd65813405a09d5"
+    },
+    {
+      "path": "roles/BA/BA - Week 2 report/Week_02_User_Stories.docx",
+      "sha256": "447aba66e8b054c249248804eb44118c5d62472152abf3178a665a54ecd96971"
+    },
+    {
+      "path": "roles/BA/BA - Week 2 report/Week_02_User_Stories.md",
+      "sha256": "5a42195c9a31257303cc62ff19ed7a162058917eb040a20d4849ecf8b73af4ab"
+    },
+    {
+      "path": "roles/BA/BA - Week 3 report/Home Décor Store Traceability Matrix.html",
+      "sha256": "3ad5dd5a85071c519bf7dbfdc6c1b7641319959d791701dd67e5251b241e3299"
+    },
+    {
+      "path": "roles/BA/BA - Week 3 report/Home Décor Store Wireframes.pptx",
+      "sha256": "1ef669bd2e14ee3bc2556a28e52e2d9ab67442667ec7f77b5678dd5d44fd6e95"
+    },
+    {
+      "path": "roles/BA/BA - Week 3 report/Increment 2 Specification Storefront & Cart.docx",
+      "sha256": "b105d407728fb3bd48accbc3dbef46de3f0ea8b226ee16d500b81cd73db622f5"
+    },
+    {
+      "path": "roles/BA/BA - Week 3 report/Increment 3 Analysis Checkout & Order Lifecycle.docx",
+      "sha256": "377508452307c51cf88d56f3f90f557f703cf25da98ae8313cf0ad94ed1e4b63"
+    },
+    {
+      "path": "roles/BA/BA - Week 3 report/README.md",
+      "sha256": "ef27e76e3c6527baced01b67f02723735e9d6575d5fd8ecdbb757511718046e6"
+    },
+    {
+      "path": "roles/BA/BA - Week 3 report/Week_03_User_Stories.docx",
+      "sha256": "19bafcc867715828782336a973d7a7c0f1001fd1505a9157bd9bacf076db20ce"
+    },
+    {
+      "path": "roles/BA/BA - Week 3 report/Week_03_User_Stories.md",
+      "sha256": "f2a65c69b7f78114e320abbb03c82ad1e9aa16b78ceb711ccaa4bc7eb78b2db8"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/README.md",
+      "sha256": "2383208d9c91cb66b65d7eed0c1378901dbbc72a8a1c03cc674690ebbf8a5134"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/Week_04_User_Stories.docx",
+      "sha256": "110f9d49d355183af28ceb75f0753af649476ea835559da6321fe9b9d775fc24"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/Week_04_User_Stories.md",
+      "sha256": "1cfe4f4946bd885f3d2c0d0296592e92c94686a84dfc39e1fe2bd0ce04d01cfb"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/backlogs/Should-have Backlog Release 1.pdf",
+      "sha256": "f7335b944cab305bd1bffb4cb2075a57abbfbab7bc71e2ec62748109324b7e4e"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/bugs/Bug 08 Resolution.docx",
+      "sha256": "2840758b7a31ca0b720b8257b07ca342cf688136e2feb2d62508fdde238c1520"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/bugs/Bug 08 Resolution.md",
+      "sha256": "4b6ce83939187bdfda8b8fab99510402abff45ea40f7a66465123116edd29755"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/reports/Home Décor Store Traceability Matrix.html",
+      "sha256": "d342387c37b9489cf140591b83110b6b4d01ecc82781d8598a7baf3b39b02ca5"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/reports/Increment 2 Specification Storefront & Cart.pdf",
+      "sha256": "f0dd9851a0b19f9e2ce9d5494cd089be956cc7e705bf66c627408f50faf83d52"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/reports/Increment 3 Analysis Checkout & Order Lifecycle.pdf",
+      "sha256": "764d2e392078d01b3db720c9b45c5129df331e772d9ea1b3d2c83afdcbad4472"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/reports/Increment 3 Specification Order Status, Payment, Contesting & Notification.pdf",
+      "sha256": "a61c1ce8db00b6835f2ad0332f46f4148ceb58b16c092dbca7e767353fceec68"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/tasks/Dev expectations week 4.pdf",
+      "sha256": "09f079fbf358622f9a0662208822f9347ca79548136c67af3661c0fade2ab8f4"
+    },
+    {
+      "path": "roles/BA/BA - Week 4 report/tasks/QA expectations week 4.pdf",
+      "sha256": "09fe12ae3302d2e847589f9af7b9f117f6eec0c148045640fdb5a0fe0eecb0ed"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/ADM-13 & ADM-14 — Rollback and Concurrency Test Scenarios.docx",
+      "sha256": "e2cbe43abde9747af17f591a14d71a6c9cd6d7a481c253c0feb31cfe3cbe5162"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/Home Décor Store Traceability Matrix (Updated).html",
+      "sha256": "86bc0e539f4df9feb2b35a81943d17c2f6420978dc9bec437bcaf15f218d877d"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/Increment 2 Demo - Feedback Log.docx",
+      "sha256": "475614bfdf18bdd0b397c6a38646fb5e71969e5dfcca882766cbfc539f25d916"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/Increment 3 Specification Order Status, Payment, Contesting & Notification.docx",
+      "sha256": "3aaa1cd563e2cefbbfb6082bea78b526228eb7ea29a88ee9b686d61599711553"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/Increment2 Demo - Recording.mp4",
+      "sha256": "6d928f6c46d474b9be6ab0dd61482810ea507e34539ffc14500d0e2b2f365b22"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/README.md",
+      "sha256": "561bea884b970dd6583b47743fbb4bfcd9073f452391cf8d0cd3bfaf560ec390"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/Release 1 UAT Plan and Stakeholder Schedule.docx",
+      "sha256": "512a155ff4b553029133731f1b1e9ddbe3c581388f2857c3ae0145b3332e3dd9"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/Week_05_User_Stories.docx",
+      "sha256": "007fff0b9b20386605ba0c8e4dc7d4e8784128a453092d2bbebf9da8d0c4a098"
+    },
+    {
+      "path": "roles/BA/BA - Week 5 report/Week_05_User_Stories.md",
+      "sha256": "4ed64195c974b6cf3697a7a578057d118c405f7cfe9a9097a9e171f0b0793d18"
+    },
+    {
+      "path": "roles/BA/BA - Week 6 report/Increment 3 Specification Order Status, Payment, Contesting & Notification.docx",
+      "sha256": "cea8a89714eba5bc6332dafcedf9b4fed064fce2400ae59c326f2b334a2a9167"
+    },
+    {
+      "path": "roles/BA/BA - Week 6 report/Increment 4 Specification Catalogue Page, Graphics per Level & Multi-add to Cart.docx",
+      "sha256": "439d3d40e13dab08ad053d9eb64d91bae2b7e29808c36b419963804c2a4f64cc"
+    },
+    {
+      "path": "roles/BA/BA - Week 6 report/README.md",
+      "sha256": "80a1785f288d3a305e22ec6409ede96a2a1291c2036ceb083f8555da9252531a"
+    },
+    {
+      "path": "roles/BA/BA - Week 6 report/UAT Scripts End-to-end Test Order.docx",
+      "sha256": "23f2fc4816c5e7fe08be1004de614a83ae9de1beace5b25091ae77daec456e5e"
+    },
+    {
+      "path": "roles/BA/BA - Week 6 report/User Stories v2.docx",
+      "sha256": "5d3fe5c4367d4b438287b76bfd26e07ff0c0f33df71476848f5cce81463801e0"
+    },
+    {
+      "path": "roles/BA/BA - Week 6 report/Week_06_User_Stories.docx",
+      "sha256": "36d08cca6bfa39faac3eda99011648909b99e963715869724733368b976e9d40"
+    },
+    {
+      "path": "roles/BA/BA - Week 6 report/Week_06_User_Stories.md",
+      "sha256": "b219114e7cb19df1765f9aeb14e254586f60e3108a6cecbd824036782ad168c8"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/Home Décor Store Traceability Matrix (Updated).html",
+      "sha256": "205da97fd5aba9eefe870886bd091436b5bc917721183fb0e29c91218fe1deb1"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/Home Décor Store — Admin User Guide.docx",
+      "sha256": "3e7d66e2b287e01827b86307dd0488a734c59237dbb6d631cb4c3b7d65f79bac"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/Home Décor Store — Release 1 Release Notes.docx",
+      "sha256": "dc4b8e2794c2462ed129a4c81c825d13edee6421b61210e20cde8014bbef7e80"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/Increment_3_Demo_Live_Site.mp4",
+      "sha256": "f040e4c189bd3ac041d4a392e4d55ae4ea6a7f3b78cb23b0ad2b66747e875166"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/README.md",
+      "sha256": "4080f31810690fdb688ab4611d756fcaf63e928160a996a3955eb8e7d1fb6389"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/Release 1 UAT Readiness Pack.docx",
+      "sha256": "1795f3896d23cfb7a4fdc723c8d42bbc196e7071bc27f46522c867354e8df5bd"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/Week_07_User_Stories.docx",
+      "sha256": "da58ac1112bf060321f49c97d51d926e78c19afb285a22b5937f4e3c816084ae"
+    },
+    {
+      "path": "roles/BA/BA - Week 7 report/Week_07_User_Stories.md",
+      "sha256": "e0ae063468d8c0cefb6421ecc2ef37384a16884ce4353c5a614ef5b9e33e5c80"
+    },
+    {
+      "path": "roles/BA/BA - Week 8 report/README.md",
+      "sha256": "465da094c1abff47a65858142e2db4ec570fda161d0ece20bbf3369595bb4596"
+    },
+    {
+      "path": "roles/BA/BA - Week 8 report/Week_08_User_Stories.docx",
+      "sha256": "68a83e60bf0fe62ff11a3f0659fd7c2a3ee409d5311e6351dcc3ab3554babfa8"
+    },
+    {
+      "path": "roles/BA/BA - Week 8 report/Week_08_User_Stories.md",
+      "sha256": "ab0f14d27b0d6a47e9b7a7b79c36d6fc2e10a54db3443297f1e1fd208537f4ac"
+    },
+    {
+      "path": "roles/BA/README.md",
+      "sha256": "1471e8d3d98d0ee731750331cc0cb4909e8be281180e34dd2dcab52bb5bbb171"
+    },
+    {
+      "path": "roles/BA/favicon_io.zip",
+      "sha256": "5922fcc747a81d820d805ce7660ab96a31215ee0681b41a772f9a0bf66bf0c54"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 1 report/DEV - week 1 report - Omkumar.zip",
+      "sha256": "9e4d1f7fd315eeb0d8a7e51089b693c668b63ab699387a8b066bc6ef0b1c246a"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 1 report/Omkumar_0480176_DEV_Week_1_Report.docx",
+      "sha256": "523c0c368e4f90f7ed927143e47d5854f3055773baf1e13616fddd8e61e06782"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 1 report/README.md",
+      "sha256": "7200e903e53d8ca5e2b89df1a20a5f0230fde22afa63982a0dc681cebfcc5f05"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 2 report/README.md",
+      "sha256": "431bc5d8014ea35755c87b810761b9d81821312d2b64336d8ad3e1657db40a56"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 2 report/Team_3_Week_2_Developer_Report.docx",
+      "sha256": "7aca871c5a2415602b9595f558b4fddf9b71ea0756e8719aab413d4f002b9dd5"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 3 report/README.md",
+      "sha256": "6b80d4228e8adeee75488ec5546348e84f4fcff01e52cc08f6607e91af6daabf"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 3 report/Team_3_Developer_Weekly_Report.docx",
+      "sha256": "47653638d54b47a01a4034b62bb322157f00327b52ff31ad3a4a3ddb86c03ebc"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 4 report/Omkumar_DEV_Report.docx",
+      "sha256": "758f1567e14443bfb405c4d73f12019b453644acfaffe472d313783ab82d2e60"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 4 report/Omkumar_DEV_Report.pdf",
+      "sha256": "d266a50535f79b78246651655cd42a2c7947756a4e530b0433f024a572207922"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 4 report/Omkumar_DEV_Report2.docx",
+      "sha256": "a7729b9597cce9e09190a9d61cc891a6b8332a65d693275f128d111548f27d69"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 4 report/README.md",
+      "sha256": "730c649b76af2094bfc3ad21dab456337f0e0702cdeb3d4e0b7d0aef313d250c"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 5 report/Omkumar_Dev_Report.docx",
+      "sha256": "c2491ffdf6513c7d9979e3583d3362f5bcf46906fa087294020bdd8ec71b34f0"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 5 report/README.md",
+      "sha256": "22ef791ea8a846757ac655be3f09ceb4bd22ff71b787e5514b4f053731e372be"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 6 report/Omkumar_Dev_Report.docx",
+      "sha256": "7a49e90a37db7b9451e6e850908d6b4e03bf8d31c97067dc99ab61d24ad152cd"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 6 report/README.md",
+      "sha256": "43d02b716ca6939e688cf0cd34b55f126834d9ae31106dd71b7adef1d37c0937"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 7 report/Omkumar_Dev_Report.docx",
+      "sha256": "531eb4078f264fb65f1a35984da945cb26801aaf9fa2acba2c1852d1471fd155"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 7 report/Omkumar_Dev_Report.pdf",
+      "sha256": "9bc536f8ce4bc97fdafbbfbf92af89544c00edd1ae5fec92063384abe8d4b068"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 7 report/README.md",
+      "sha256": "89f1b2087621a275d0ed67b357695ecb7a365b5e79ad4e7180a863acf9611593"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 7 report/Week_7_DEV_Update.md",
+      "sha256": "3206493da63c12a882af4ef63a61b24e6c0d6fb4690faa1df2ab359667ca2206"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 8 report/README.md",
+      "sha256": "67e1dc889e8b3c41b9b1e7539baf2f9b80b8878d3b7f2852502c6eecfa262fe3"
+    },
+    {
+      "path": "roles/DEV/README.md",
+      "sha256": "f98c6c3bc1ecee4c6d55538d1537419678bf2b07fae879dcf60cff17f1146e07"
+    },
+    {
+      "path": "roles/Prof Report Files/3/Group 3 - Report 3 - report.docx",
+      "sha256": "7958baac2062d1aa17ec252dc837bb5971b746008e8174e49a4f6e87da457acf"
+    },
+    {
+      "path": "roles/Prof Report Files/3/Group 3 - Report 3 - slides.pptx",
+      "sha256": "d3d10a053ad4e963f4b1e0e1e6266beba571d9471e2bd7680dc9a814f4b246da"
+    },
+    {
+      "path": "roles/Prof Report Files/4/BA - Week 4 report.zip",
+      "sha256": "3d361fad1b5e5238f10c246aa611bd7b1cc8ddb56a5393e339f9d92cc0a03b9c"
+    },
+    {
+      "path": "roles/Prof Report Files/4/Dev - Week 4 report.zip",
+      "sha256": "2d620c6a491dba1868bb76cec7e63c2041c436b66fb30c63dda85e868469092b"
+    },
+    {
+      "path": "roles/Prof Report Files/4/QA - Week 4 report.zip",
+      "sha256": "6e7bd7782716bc296f3130b2c344974c7558d6a3f8e5f0ffc58c0363cf958303"
+    },
+    {
+      "path": "roles/Prof Report Files/4/Team 3 — Week 4 Presentation.pptx",
+      "sha256": "5985a867a4bd3abc65765843ef0b3ebab9df350acd69aa3c070a37db8fe653dd"
+    },
+    {
+      "path": "roles/Prof Report Files/4/Team 3 — Week 4 Report.docx",
+      "sha256": "e090d51eb3f5cfb7ab1de7ded82bd99d7ce648598a8cf566c1d980e38ae5bf82"
+    },
+    {
+      "path": "roles/Prof Report Files/5/BA - Week 5 report.zip",
+      "sha256": "9e99c92caea17e59354dcc281bd6dac176345b9a205443c9484a0f6cf74f724a"
+    },
+    {
+      "path": "roles/Prof Report Files/5/Dev - Week 5 report.zip",
+      "sha256": "b6e659d80353c8e08c8724158646b11a426e2c745bbb9e4620b0e62f4754cd98"
+    },
+    {
+      "path": "roles/Prof Report Files/5/QA - Week 5 report.zip",
+      "sha256": "d2718b2870294f56bfd58064025bddd20538b7acd33c18e09883fc8630b530c1"
+    },
+    {
+      "path": "roles/Prof Report Files/5/Team 3 — Week 5 Presentation.pptx",
+      "sha256": "46b4d2ae86c841aa9beac1ff8ca8d559e2e21287211fc8fee5c73f838e23d320"
+    },
+    {
+      "path": "roles/Prof Report Files/5/Team 3 — Week 5 Report.pdf",
+      "sha256": "a0770e2cdcd90845f52d80eda95b79b3435ef6b5d8a61aec4ebdaafe9f548d48"
+    },
+    {
+      "path": "roles/Prof Report Files/6/BA - Week 6 report.zip",
+      "sha256": "3b3ae23deb51516f6ad191a517006146c79878d07f643e4373853ee26529c768"
+    },
+    {
+      "path": "roles/Prof Report Files/6/Dev - Week 6 report.zip",
+      "sha256": "68cce5ccfca3ad18072fecb8968362af4f3683fe44ed2cc89c774eb2278ae1ea"
+    },
+    {
+      "path": "roles/Prof Report Files/6/QA - Week 6 report.zip",
+      "sha256": "0d9e80bafc00a54a9b2de02848a35206d9dcb09e3dfe2e7c69e69d17d001c2e5"
+    },
+    {
+      "path": "roles/Prof Report Files/6/Week 06 Presentation.pptx",
+      "sha256": "0c469e6cb5a9ed6b92f2536860fd805e2693161a2b9fad09ff395b226a3af294"
+    },
+    {
+      "path": "roles/Prof Report Files/6/Week 6 Report — Guest Checkout and Safe Order Creation.docx",
+      "sha256": "41231b650478a7a8ab57a4162e2a402d58297a419b9ceacdcb966aa54dd7d22e"
+    },
+    {
+      "path": "roles/QA/A_test_ss_Index.xlsx",
+      "sha256": "77481a2677fe228d17a44d4102bec26a81310ea31a913d184103d53c0b59480e"
+    },
+    {
+      "path": "roles/QA/QA - Week 1 report/Bug_Log.md",
+      "sha256": "0132e3520bdb526bfb02bbd3900ad2aacb5851e73213751060a6862e20639d83"
+    },
+    {
+      "path": "roles/QA/QA - Week 1 report/QA_Test_Plan_and_Results_Increment0.xlsx",
+      "sha256": "aeac1c874b2c4e6829fdb7045512a74fedd9f06f17504f9e4af36c50e2127b3b"
+    },
+    {
+      "path": "roles/QA/QA - Week 1 report/QA_Week1_Report.md",
+      "sha256": "75b252ca6bd08c2d5773869071ac320407cb8329e9a344764fd0a88291625dd6"
+    },
+    {
+      "path": "roles/QA/QA - Week 1 report/README.md",
+      "sha256": "c75aebadb37ef7e806c1652630b25dffd60cbfab7a22d45396afe6035218fdf8"
+    },
+    {
+      "path": "roles/QA/QA - Week 2 report/Bug_Log.md",
+      "sha256": "c8e0eded2f9505d338988196fe907f869534a73e712d0ec2f4e1abdf1751dc7c"
+    },
+    {
+      "path": "roles/QA/QA - Week 2 report/QA_Test_Plan_and_Results_Increment1.xlsx",
+      "sha256": "a617f08923b2d064d86b410dac7f14328221b7d983810dbcff82e2f5a833d047"
+    },
+    {
+      "path": "roles/QA/QA - Week 2 report/QA_Week2_Report.md",
+      "sha256": "5627f6c2fd532bf71cd5665b40edf4178ca7fbf1cc89864a96fb10b4cc32b164"
+    },
+    {
+      "path": "roles/QA/QA - Week 2 report/README.md",
+      "sha256": "c64881b6dc92ed9f39bf5e345bf1d2e6f2e92ab80e373847806632916af2b0f2"
+    },
+    {
+      "path": "roles/QA/QA - Week 2 report/qa-Week-2.pdf",
+      "sha256": "a06e34da247bca02c72cdbe8d482a916380e8741f9d52e79447c6e72368de85e"
+    },
+    {
+      "path": "roles/QA/QA - Week 3 report/QA_Add_Product_Test_Report.md",
+      "sha256": "ede83921ad22be13e9348dbae1622f2cbe91a0c82461f60a10b66107ba176905"
+    },
+    {
+      "path": "roles/QA/QA - Week 3 report/README.md",
+      "sha256": "9d14da02172d4626514d881f5639cfb4596669a9c4f9f5a587dadba48d8c7efc"
+    },
+    {
+      "path": "roles/QA/QA - Week 4 report/Bug_Log.md",
+      "sha256": "8a23da37b6e45fdf2ba4bf2992baa8c9f86da0510ca13f7c91bab7ee3b048ebf"
+    },
+    {
+      "path": "roles/QA/QA - Week 4 report/QA_Test_Plan_and_Results_Increment2.xlsx",
+      "sha256": "9507f05ac7755ccdec64508bf4e8fd84e69f0feff56d4f1f711c7a4a7f4cd096"
+    },
+    {
+      "path": "roles/QA/QA - Week 4 report/QA_Week4_Report.md",
+      "sha256": "c5f4de6211537221b4f9501c0741e02bfb082df2b115df7ea9a1ac30171c8b41"
+    },
+    {
+      "path": "roles/QA/QA - Week 4 report/QA_Week4_Report.pdf",
+      "sha256": "9c13ff3e687a499d1d4481199fd5463d3f8ffcec5fd916419c037bcfd897b302"
+    },
+    {
+      "path": "roles/QA/QA - Week 4 report/README.md",
+      "sha256": "15a3e832871237ce5b8f096568182e6df41974ad220e4d447eaa0255ca9fa9a4"
+    },
+    {
+      "path": "roles/QA/QA - Week 5 report/Bug_Log.md",
+      "sha256": "1b9a0be14fd523e6682ebd2b186e9ef3e1bf261bfcbe47715db9c0197342f6a3"
+    },
+    {
+      "path": "roles/QA/QA - Week 5 report/QA_Test_Plan_and_Results_Increment2_Week5.xlsx",
+      "sha256": "ee6d7fb70434bf037f54499d203d6833b247c71cd2edc1fd1b09e7f686f5ace1"
+    },
+    {
+      "path": "roles/QA/QA - Week 5 report/QA_Week5_Report.md",
+      "sha256": "6be11d8217c7496a77fed8a103102b41e53522b1add37c3ea3475fd0c5ded228"
+    },
+    {
+      "path": "roles/QA/QA - Week 5 report/QA_Week5_Report.pdf",
+      "sha256": "b1ceb27411f3469989f22110c017080ff20875d46a35bd015ed5add7e9afa9e3"
+    },
+    {
+      "path": "roles/QA/QA - Week 5 report/README.md",
+      "sha256": "9a313e79fc444ebb5f1e607afaefb6c4b8d1cf9d16eccc71bb52c4ed2292d661"
+    },
+    {
+      "path": "roles/QA/QA - Week 6 report/QA_Week6_Report.pdf",
+      "sha256": "cf1a54d2600aee45e100061d0ddb9e889710bb327d8bc0198dd5c53ec7193a60"
+    },
+    {
+      "path": "roles/QA/QA - Week 6 report/README.md",
+      "sha256": "426517bf06dc6c5cca450925b64de43497ff7d92e046801559e9c0b28c1d7cc5"
+    },
+    {
+      "path": "roles/QA/QA - Week 7 report/README.md",
+      "sha256": "7a9cbc824efab6a0ca717d95d3a8aa521339bf611eb516d11fe5d8ffbd87d038"
+    },
+    {
+      "path": "roles/QA/QA - Week 8 report/README.md",
+      "sha256": "7a9cbc824efab6a0ca717d95d3a8aa521339bf611eb516d11fe5d8ffbd87d038"
+    },
+    {
+      "path": "roles/QA/README.md",
+      "sha256": "2c27e7dab27e5c859c5a16435fa1488680de36bf0f1fb8c6a300c6221edb5b58"
+    },
+    {
+      "path": "roles/QA/screenshots/AP11_local_13-sizes-rejected.png",
+      "sha256": "a22e9614a009226974c81d7c9478e68385fc9d20511ff2066ae14fc9039dc7d9"
+    },
+    {
+      "path": "roles/QA/screenshots/AP13_local_sizes-changed.png",
+      "sha256": "077857aa38d654df1fc84f061b4bfb6f913975d0e4439d2d06b30f325ac5c57d"
+    },
+    {
+      "path": "roles/QA/screenshots/AP22_local_name-with-html-in-form.png",
+      "sha256": "b0f99c7be8fc04886559edb8af1fe8b6fa29707b7298dc9d217b0f4c9c9836ea"
+    },
+    {
+      "path": "roles/QA/screenshots/AP22_local_product-page-plain-text.png",
+      "sha256": "9913290c1b85052247cec1786e2cb2426bb9ee093fae8f9616b05b2cbb63e922"
+    },
+    {
+      "path": "roles/QA/screenshots/AP22_local_product-title-plain-text.png",
+      "sha256": "854c92eeb37c6ef435b1e6768c4c687d2ee1b9bfbd24082eb9b4c406d75ca5d8"
+    },
+    {
+      "path": "roles/QA/screenshots/AP7_local_price-24-999999-rejected.png",
+      "sha256": "3550e719af8bb5b9e7ac820054684b2852e7b69e81f3f4d381c7a32318edbc2d"
+    },
+    {
+      "path": "roles/QA/screenshots/AP7_local_price-abc-rejected.png",
+      "sha256": "3fd82342ea687e19307d3a3383d1cb1d84284aed65b79c30aabc7597a7d31c7f"
+    },
+    {
+      "path": "roles/QA/screenshots/AP7_local_price-negative-rejected.png",
+      "sha256": "d1892082bb63ae965c571415fd51cd7d3b3bff22940d2cbec7d9d8fe034a2def"
+    },
+    {
+      "path": "roles/QA/screenshots/AP9_11_local_12-sizes-accepted.png",
+      "sha256": "7270558c55193b1d37ad81d10fd884ea48061ffa2d118e9e7427183d17faf507"
+    },
+    {
+      "path": "roles/QA/screenshots/AP9_13_local_3-sizes-stock-rows.png",
+      "sha256": "a46caa9c4829df48059be57220faf385979a81d520bf21d97ed3212e0251c472"
+    },
+    {
+      "path": "roles/QA/screenshots/AUTO_qa-week4-50-pass.png",
+      "sha256": "82164c6512c339baf2b1d04125976bc9d8bf8c85bd69ce8321fdcea650e9826b"
+    },
+    {
+      "path": "roles/QA/screenshots/AUTO_qa-week4-progress.png",
+      "sha256": "a23b9cb0abe70363cb88c89949d72f9e0d12a15383b00ddb55f93da5d4d92550"
+    },
+    {
+      "path": "roles/QA/screenshots/AUTO_qa-week5-clean-clone-22-pass.png",
+      "sha256": "49904c16c4ca1a73267fb24fc7bce6509657cc37aebba006a7fc9e2137288fde"
+    },
+    {
+      "path": "roles/QA/screenshots/AUTO_qa-week5-first-run-1-fail.png",
+      "sha256": "c8ebb0dde71bd34cb720207bce9e03680f13797d9e6b4d69e0d112353d1c7685"
+    },
+    {
+      "path": "roles/QA/screenshots/AUTO_staff-orders-15-pass.png",
+      "sha256": "f8f01a620a30fd7556566e0ba0ba6cd1ea3b05d4c5d33dda940b1ca6a7e4140e"
+    },
+    {
+      "path": "roles/QA/screenshots/EXTRA1_local_admin-not-configured-503.png",
+      "sha256": "ff4af94c8b128f7dd2e7055b28bf1cefaf1ae8f9839aeba40babb74f2e463406"
+    },
+    {
+      "path": "roles/QA/screenshots/EXTRA2_local_same-placement-blocked.png",
+      "sha256": "8778e1c8e436c57972378b3418a87c12e45552e24ae1bf908834507e87be2534"
+    },
+    {
+      "path": "roles/QA/screenshots/LOCAL_add-product-form-filled.png",
+      "sha256": "b3ac891fd9d4313d926fb1d241a8ce61ca67c65dcb187e26c3596f3802033fd7"
+    },
+    {
+      "path": "roles/QA/screenshots/LOCAL_add-product-form-reset.png",
+      "sha256": "7122f4766c93deb4d424155f150e349ef68bbd854f3d3fe434720aadbcfcc007"
+    },
+    {
+      "path": "roles/QA/screenshots/LOCAL_dev-server-restart-log.png",
+      "sha256": "ee8f9c029679aa8687003d7a9663ff4f7f0c165f6c647998ac51fb6837d811f7"
+    },
+    {
+      "path": "roles/QA/screenshots/LOCAL_inventory-tab.png",
+      "sha256": "dad8df8306bad5befbce72a0fea0804d2069c3ccd069f69dd461202318d5575e"
+    },
+    {
+      "path": "roles/QA/screenshots/TC115_116_117_live_product-15.png",
+      "sha256": "ad5a048e45c77272fabea6035b2047c0ba4600f60c4d90bbaa0b3bc359e64d8d"
+    },
+    {
+      "path": "roles/QA/screenshots/TC115_live_category-cushions.png",
+      "sha256": "f332876d51453354d670c44121321f1d20cc48350471cde5b101ec881bf15d02"
+    },
+    {
+      "path": "roles/QA/screenshots/TC115_live_room-living-room.png",
+      "sha256": "4b68d15718139e754a70c7475d23c6d28176fbed1a070fe8aa390ebfe7b4b941"
+    },
+    {
+      "path": "roles/QA/screenshots/TC116_live_back-keeps-filters.png",
+      "sha256": "1b253de02cb7975fec84058a207843a3406536478ad50fd14e929fa7e72f1fe8"
+    },
+    {
+      "path": "roles/QA/screenshots/TC116_live_filters-same-url-refresh.png",
+      "sha256": "290be20421d6e2ceabbcb0415155b280d24fa0a6afc80dc2d9bd609a8f4cd8f2"
+    },
+    {
+      "path": "roles/QA/screenshots/TC116_live_search-cush.png",
+      "sha256": "f5f25f5d84597e43954502df270aa0bfa735a8c5f25a0744e17d8d6e24da6d27"
+    },
+    {
+      "path": "roles/QA/screenshots/TC116_live_search-plus-filters.png",
+      "sha256": "23bd0ec45adff50c9be8c72c359fd8ea4b6e2d66c4ff511b68f996d84b265572"
+    },
+    {
+      "path": "roles/QA/screenshots/TC117_123_live_product-2.png",
+      "sha256": "1ac9e21e68ae0ed3bbb4dba1e38ad88728a8674adb1606e66024d139b8b5c441"
+    },
+    {
+      "path": "roles/QA/screenshots/TC117_live_product-999-unavailable.png",
+      "sha256": "d9a25ade81aa291e72823c86f2e679ce316c0f1f746fb5d55890990931714afc"
+    },
+    {
+      "path": "roles/QA/screenshots/TC118_live_phone-cart-400px.png",
+      "sha256": "c204e212e7d30a4f8486b9f3f85a51cfbeaa5c96fd0e336b3db252f107700c56"
+    },
+    {
+      "path": "roles/QA/screenshots/TC118_live_phone-product-400px.png",
+      "sha256": "d6e375974d8fb685b3c1f9f974eb8b6479daecbb9400da7620a1406e00ef4bf3"
+    },
+    {
+      "path": "roles/QA/screenshots/TC11_50_local_catalogue-error-try-again.png",
+      "sha256": "0cdeab5becf425e627d60da1b09bb4d550c58497a0c2dcba689184ca0a90511b"
+    },
+    {
+      "path": "roles/QA/screenshots/TC120_123_132_AP3_live_lockout-message.png",
+      "sha256": "ab8870d5fd145ed8746b99dab0779374bf049e670840fdbbdd294f04b862630e"
+    },
+    {
+      "path": "roles/QA/screenshots/TC121_AP14_local_product-on-shop.png",
+      "sha256": "de8f62da643f10444ea54eb2cc0fa02f886daf1e0c97bc756cac9f20bd1fb97d"
+    },
+    {
+      "path": "roles/QA/screenshots/TC121_AP14_local_saved-message.png",
+      "sha256": "c0880c5a2ac51e2be7ca5a3a0b76c92131b1ce3a897e4ec038b951fafa549611"
+    },
+    {
+      "path": "roles/QA/screenshots/TC121_AP15_local_hidden-message.png",
+      "sha256": "e13c8d0025be31b1a9738250686bcd6d37ca3f40a945aaeb84d13c5f9b398b1f"
+    },
+    {
+      "path": "roles/QA/screenshots/TC121_AP15_local_hidden-product-form.png",
+      "sha256": "aefb1ff00e3fab5e8925fbabb3c1ab609f8759071e4da5916b109adb204140a7"
+    },
+    {
+      "path": "roles/QA/screenshots/TC121_AP4_local_add-product-form.png",
+      "sha256": "b266c2603b6c89fc2f5f9a4877120d0f3eadf91a5f96851d5cf957d2ca6f313b"
+    },
+    {
+      "path": "roles/QA/screenshots/TC121_AP5_local_empty-form-error.png",
+      "sha256": "5ad5485371be2c80266aa4b6de99adae84b05e5634220ed0bc842f2fd3268179"
+    },
+    {
+      "path": "roles/QA/screenshots/TC122_AP12_local_stock-negative-rejected.png",
+      "sha256": "7e102376a73445bdc267083e00e8b17bb44890ad2924911dab0135117a024b58"
+    },
+    {
+      "path": "roles/QA/screenshots/TC129_130_AUTO_week5-8-pass.png",
+      "sha256": "4824f7d26e71d09f2ebb23de1b91a89fdf2bd766e0d865cad8b8a4b64009af1f"
+    },
+    {
+      "path": "roles/QA/screenshots/TC12_50_local_retry-works.png",
+      "sha256": "858fbda75689cd537708615226b992185be299842a535957380efc6c9955bc7b"
+    },
+    {
+      "path": "roles/QA/screenshots/TC131_browser-first-run-FAILED-details.png",
+      "sha256": "e53b1d1ea071dbb4da3fe1e5507cc682ab205e72215e4c29bba8fdf26d982415"
+    },
+    {
+      "path": "roles/QA/screenshots/TC131_browser-first-run-FAILED.png",
+      "sha256": "ed8501bd16e47aada89a0e426013b364d25d4cb12712817996424b5e7f7ef880"
+    },
+    {
+      "path": "roles/QA/screenshots/TC131_browser-rerun-staff-pass.png",
+      "sha256": "fbcda1f24641e14716d8df68899373ce1c9a67a1050618048f7ca31dc2911a6f"
+    },
+    {
+      "path": "roles/QA/screenshots/TC131_browser-results-and-suites.png",
+      "sha256": "475d1e642026841c730ff8df55a33fb2982c5322082f93db35a22560d8dc0be9"
+    },
+    {
+      "path": "roles/QA/screenshots/TC131_browser-total-25-pass.png",
+      "sha256": "8c2d14dd0cb894c5f919c0220f66710273b17cf1a4c200eca1c805cf4b890dfc"
+    },
+    {
+      "path": "roles/QA/screenshots/TC131_live_add-to-cart-message.png",
+      "sha256": "1ab0026affb0bc765d4c6391a46508efd4024a93716dd93977b1d17a5aed0b22"
+    },
+    {
+      "path": "roles/QA/screenshots/TC131_live_cart-count-3.png",
+      "sha256": "cf723444896e9aa309202ae3761465f13cff17f285679e2d78114014e8069fd0"
+    },
+    {
+      "path": "roles/QA/screenshots/TC14_118_live_phone-home-400px.png",
+      "sha256": "13483a420f0798e741ee995aef6babac79c78a8e14e2c1a66163d4cb13517cc8"
+    },
+    {
+      "path": "roles/QA/screenshots/TC14_47_live_cart-375px.png",
+      "sha256": "0ae0daf38f3d45e80b8ddb60ed8eb5544f63c0214462e51b8f90423ed69b6be3"
+    },
+    {
+      "path": "roles/QA/screenshots/TC15_47_live_cart-1280px.png",
+      "sha256": "5bd5c52dfbedb4d8dddead276d8a51628ab97ce33eb45d0fabf3c9d566cfedf0"
+    },
+    {
+      "path": "roles/QA/screenshots/TC15_52_115_123_live_home.png",
+      "sha256": "a10586134c567e0b4c5bc792dd6acbeaed507711c6b76d882e3da4ce6e4b1bad"
+    },
+    {
+      "path": "roles/QA/screenshots/TC16_48_119_live_keyboard-focus-ring.png",
+      "sha256": "eafd11e3dedb3382b89e3f80d5ae3b4aeb711e8baa9bf6eca51c37c6cec41bfb"
+    },
+    {
+      "path": "roles/QA/screenshots/TC16_48_119_live_keyboard-skip-link.png",
+      "sha256": "620821fb983df2997aae5b6e5fe791e7910d099fd31aaeca57d2238929f0763f"
+    },
+    {
+      "path": "roles/QA/screenshots/TC17_live_api-health.png",
+      "sha256": "07acb65728cd2460b28ada3d9633cf276b44ebdbc4860e59124f80ee0979e35b"
+    },
+    {
+      "path": "roles/QA/screenshots/TC18_live_post-api-products-404.png",
+      "sha256": "a1c6a2860b4610c4a67bd259e01709d2233e00c6dc6c71fbc02f4db3bb19b0b0"
+    },
+    {
+      "path": "roles/QA/screenshots/TC19_live_api-missing-404.png",
+      "sha256": "1f9d07c2b74e7094abb09d56870649d2ea8f35da6098c187b6256ba2fb8765b8"
+    },
+    {
+      "path": "roles/QA/screenshots/TC1_5_9_51_local_shop-3-products.png",
+      "sha256": "60d0971b295f88a0f603947a9dfafc2d714beb01b909f9640114b33cba37516c"
+    },
+    {
+      "path": "roles/QA/screenshots/TC1_local_npm-run-dev.png",
+      "sha256": "714757a26df827ee389c500e7bcbfa34d9bf6c55ee4128079f56fccd8286d921"
+    },
+    {
+      "path": "roles/QA/screenshots/TC30_120_AP1_local_signed-out-form.png",
+      "sha256": "49a9ce862424c544d3dd0cc208c184983770fb01704fbf2b103e96d513aa748d"
+    },
+    {
+      "path": "roles/QA/screenshots/TC31_120_123_132_AP2_live_wrong-password.png",
+      "sha256": "033bf2db769911bbcf889b5c7f8a11d0fc2bbb78426999142396db9b9e090d0c"
+    },
+    {
+      "path": "roles/QA/screenshots/TC32_120_132_live_signed-in.png",
+      "sha256": "b1aed88873f2b88ba02d6359dae538cace7fb6096b30e50c0ec4ce3ac1eee219"
+    },
+    {
+      "path": "roles/QA/screenshots/TC32_120_AP4_local_signed-in-overview.png",
+      "sha256": "07adbe63bbe58b02aec823b9e60942e72046b47810ad83889e3ba148a00bc5c9"
+    },
+    {
+      "path": "roles/QA/screenshots/TC32_AP4_local_signed-in-message.png",
+      "sha256": "a855e1fdc0fcbb370d9fb230908008b9bbbe9b144f1e86a70eadcd060e5f6893"
+    },
+    {
+      "path": "roles/QA/screenshots/TC33_local_still-signed-in.png",
+      "sha256": "346dfa269fa1b0c6afa8a347f761fd9330e4342bd4436d35262f796f353e715f"
+    },
+    {
+      "path": "roles/QA/screenshots/TC34_120_local_signed-out-form.png",
+      "sha256": "e5b0b902fcb255319700de14ea59dcd0c9fd1fb8517bba44d28595f373e140da"
+    },
+    {
+      "path": "roles/QA/screenshots/TC3_25_124_131_134_BUILD_clean-clone_then-browser-rerun.png",
+      "sha256": "8f47f3a14222053a7ff4115ec800f17b919aa4884b26635b1e478fe8a3fc956e"
+    },
+    {
+      "path": "roles/QA/screenshots/TC3_25_124_134_BUILD_pass-downloads-folder.png",
+      "sha256": "282462163a65af8d1b8b1366700b87eda93ee357b067407a6bf659387357d387"
+    },
+    {
+      "path": "roles/QA/screenshots/TC42_AP21_local_dev-restart-2.png",
+      "sha256": "c355ac1e622856128d5f58f5294a90910b6174c5b81a0f6b7ec88c08755c16a9"
+    },
+    {
+      "path": "roles/QA/screenshots/TC42_AP21_local_dev-restart.png",
+      "sha256": "d84acfeff2295b8328349162a0d287f2ee4eed20d7eaf4dc80f966adb058b695"
+    },
+    {
+      "path": "roles/QA/screenshots/TC45_live_options-and-stock-2.png",
+      "sha256": "10c5158ca6c398f53495b3905abf78b4d4ecb1dfe13ad527e42bd51a76e01eee"
+    },
+    {
+      "path": "roles/QA/screenshots/TC47_live_cart-320px.png",
+      "sha256": "c4566387b219628c3415a645256241fc63fc0e5607927b80ae7b268868cda4b9"
+    },
+    {
+      "path": "roles/QA/screenshots/TC47_live_cart-768px.png",
+      "sha256": "06ab084bd75a96c0c5a518a08fe34f8859e543f3e09539640db29db643be6f72"
+    },
+    {
+      "path": "roles/QA/screenshots/TC51_local_admin-signed-in-network.png",
+      "sha256": "3571c05fd5aedf902e827ae7a8d25341f67eeed517d61178a881c35f0e49308a"
+    },
+    {
+      "path": "roles/QA/screenshots/TC52_116_live_chrome-search-filters.png",
+      "sha256": "af47a81908f4013357259c4bcd18be5e18d8321cf93f1b1f7dca79ecb0f1cce0"
+    },
+    {
+      "path": "roles/QA/screenshots/TC52_live_chrome-cart.png",
+      "sha256": "7affa57b5acd423191a112d86dd7fdc609c3ac6eafc2755b38b445ef9e8834b1"
+    },
+    {
+      "path": "roles/QA/screenshots/TC52_live_chrome-home.png",
+      "sha256": "2c0f8fc30d291125ddb939f9fc9b00adc97a008f3f2280db0a4b121bc106ed4e"
+    },
+    {
+      "path": "roles/QA/screenshots/TC52_live_chrome-product.png",
+      "sha256": "06adaa58858949ed37806650980c455a33cf219c312cee5bf4a06e7f6f3996f0"
+    },
+    {
+      "path": "roles/QA/screenshots/TC6_46_live_out-of-stock-combination.png",
+      "sha256": "ae49a7b31cb8f08f9d54e3f2d5c591b0a802f7085353d4c4e793dcd14f329844"
+    },
+    {
+      "path": "roles/QA/screenshots/TC6_46_live_stock-list-out-of-stock.png",
+      "sha256": "f221ea4ac13563701fe940556ad078b7c38d684ece20fc520e2adc3c1432a333"
+    },
+    {
+      "path": "roles/QA/screenshots/TC7_45_117_live_options-and-stock.png",
+      "sha256": "6f0a6b8345c599d7d95f47f35fbc86287a01b608643e5608942c8eb70aa434cf"
+    },
+    {
+      "path": "roles/QA/screenshots/TC7_45_live_king-blue-1-in-stock.png",
+      "sha256": "ef2a87ccf4b1614fa1f16cea9df781cf7500e823da5c166467525acf44adac4f"
+    },
+    {
+      "path": "roles/QA/screenshots/TC9_AP21_22_local_shop-after-restart.png",
+      "sha256": "e7da85923e7b4e3dfe1675bc4a71ee83498287e6f57b67d76c23cc72e64227bc"
+    },
+    {
+      "path": "roles/QA/screenshots/TCREPO1_cause-local-sqlite-file.png",
+      "sha256": "40ec702e7794e5bf82c32a63780ae1a167a58d935a5aabde786fe55021065b8e"
+    },
+    {
+      "path": "roles/QA/~$A_test_ss_Index.xlsx",
+      "sha256": "e4ba04959837c27019a2349015543802439e152ddc4baf4e8c7b9d2b483362a8"
+    },
+    {
+      "path": "scripts/check-release-settings.mjs",
+      "sha256": "0a281a513fd379e8a540067a1007024308857bac7e1c4fd96fde38e89a962d35"
+    },
+    {
+      "path": "scripts/dev.mjs",
+      "sha256": "1843cf713acde017c6a734ef36e3a1bad52bd319def828943a174dbdf202522e"
+    },
+    {
+      "path": "scripts/import-sqlite.mjs",
+      "sha256": "43d457b11f513a45c0d4b7b8e4a49280ee3b27ff1304f842cee7b1ca09afea94"
+    },
+    {
+      "path": "scripts/prepare-week5.mjs",
+      "sha256": "976bdce67776f36b37ecc482cb9ba10100b937efc8a85b66ac3b0424c24b23cf"
+    },
+    {
+      "path": "scripts/run-browser-tests.mjs",
+      "sha256": "15f7417b997b7bbc2d2813289bceef83c3b2f9b683f840b318fa680289a0c5ce"
+    },
+    {
+      "path": "scripts/run-postgres-tests.mjs",
+      "sha256": "9e9aee89547e3d22f2e59ef5a38ad6400ae2f3047db2ba7eb7ab1fd8b679c7e1"
+    },
+    {
+      "path": "tests/browser/fixtures/product.jpg",
+      "sha256": "5e17527653a04bfea3402d6b7dfa4af9bc24fc8830951ba4002df9326f2861bd"
+    },
+    {
+      "path": "tests/browser/footer.mjs",
+      "sha256": "40142d44e83dbdb50ed872d6ebe6d36ce9be0c7012fc6ced1481b1a5a6879e7a"
+    },
+    {
+      "path": "tests/browser/popup.mjs",
+      "sha256": "1dbb93ee13798c36fbccf8e262f8b0da77aac7097cf2e9a4517e0cb4966a3ab4"
+    },
+    {
+      "path": "tests/browser/scroll.mjs",
+      "sha256": "7f3c80a8b1dd52cd27edaaf6f2c1cb628f990cd4aa895844d8f2dff4425570e4"
+    },
+    {
+      "path": "tests/browser/staff.mjs",
+      "sha256": "fdca8c2b62b3836b214f9678e2d0521f2e57976080d80920eec7a966678f7784"
+    },
+    {
+      "path": "tests/browser/storefront.mjs",
+      "sha256": "9cd45805e12589abd8c7ced3a4e5f4f896daf07f06245cf97cca18257537211b"
+    },
+    {
+      "path": "tests/browser/week7.mjs",
+      "sha256": "e04c8904f432e285b23b3cf069975f3bf4ba34898e68fca45e94457279299a23"
+    }
+  ],
+  "requirements_coverage": "docs/Week_7_Requirements_Coverage.md",
+  "stories_mapped": [
+    "US-CUS-24",
+    "US-ADM-15",
+    "US-ADM-16",
+    "US-ADM-17",
+    "US-ADM-18",
+    "US-ADM-19",
+    "US-ADM-20"
+  ],
+  "acceptance_criteria_mapped": 18
+}

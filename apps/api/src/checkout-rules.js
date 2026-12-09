@@ -5,14 +5,14 @@ export function checkoutInput(input) {
   for (const [key, min, max, label] of [['fullName',2,80,'full name'],['address1',1,100,'street address'],['address2',0,100,'address line 2'],['city',1,60,'city'],['notes',0,200,'delivery notes']]) {
     const value = typeof input?.customer?.[key] === 'string' ? input.customer[key].trim() : '';
     customer[key] = value;
-    if (value.length < min || value.length > max) fields[key] = 'Enter a valid ' + label + (max ? ' (up to '+max+' characters).' : '.');
+    if (value.length < min || value.length > max) fields[key] = 'Enter your ' + label;
   }
   const email = input?.customer?.email, mobile = input?.customer?.mobile;
   customer.email = typeof email === 'string' ? email.trim() : '';
   customer.mobile = typeof mobile === 'string' ? mobile.replace(/[\s()\-]/g, '') : '';
   if (customer.email && (customer.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email))) fields.email = 'Enter an email like name@example.com.';
-  if (customer.mobile && !/^\d{10}$/.test(customer.mobile)) fields.mobile = 'Enter a 10-digit mobile number.';
-  if (!customer.email && !customer.mobile) fields.email = 'Enter an email or a 10-digit mobile number.';
+  if (customer.mobile && !/^[2-9]\d{9}$/.test(customer.mobile)) fields.mobile = 'Enter a 10-digit mobile number.';
+  if (!customer.email && !customer.mobile) {fields.email = 'Enter an email or a mobile number so we can send your order number';fields.mobile=fields.email;}
   customer.province = typeof input?.customer?.province === 'string' ? input.customer.province : '';
   if (!provinces.includes(customer.province)) fields.province = 'Choose a province or territory.';
   const postal = typeof input?.customer?.postalCode === 'string' ? input.customer.postalCode.replace(/\s/g,'').toUpperCase() : '';

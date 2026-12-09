@@ -37,3 +37,7 @@ PRs 6 and 7 were merged into main. Nir confirmed the live upload and redeploymen
 ## Project links
 
 [Live storefront](https://sdlc-g3.onrender.com/) · [Project README](../../README.md) · [BA reports](../BA/) · [QA reports](../QA/)
+
+## Week 7
+
+[Week 7 developer work](Dev%20-%20Week%207%20report/README.md) — order contests, notifications, checkout corrections and QA handover.

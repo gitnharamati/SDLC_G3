@@ -1,6 +1,6 @@
 # Week 7 — Order lifecycle, contests and notifications
 
-Prepared 2 December 2026. Baseline: main at 78e47cf. Retrospective mapping for BA/QA review; not historical approval.
+Updated 9 December 2026 against the BA Week 7 readiness pack and main at 7fcae7f. These statuses describe the supplied feature-branch package, not the deployed site or QA approval.
 
 ## Weekly goal
 
@@ -8,17 +8,17 @@ Seven-status order lifecycle, system/operational events, simulated payment, two-
 
 ## Progress recorded
 
-This is a forward plan. The reviewed Week 7 BA folder contains a README only; there is no Week 7 outcome report. Some lifecycle tools already exist in main and more functionality is prepared in the DEV completion package, but neither is evidence that Week 7 acceptance took place.
+The package implements the seven Week 7 stories. Order access, lifecycle, events, simulated payment and two-admin contests have developer test evidence. CUS-24 has queue and provider-adapter tests; actual test-provider acceptance remains pending. The BA Week 7 readiness pack, guide, release-note draft and demo are now included.
 
 ## Testing recorded
 
-Required evidence is a seven-status end-to-end run, concurrent staff-event rejection, two-admin contest review, event pause/resume, real test-provider acceptance and rollback/concurrency regression. No Week 7 independent results are recorded.
+Developer verification: 173 API/SQLite tests, 59 PostgreSQL tests, 58 Chromium scenarios and the Angular build passed. Named story tests cover E1–E7, stale events, two-admin review, pause/resume, rollback, concurrency and notification retries. Provider contracts use mocks. Independent QA and real provider evidence remain pending.
 
 ## Remaining work
 
-Configure two distinct admins and test-provider accounts. Confirm proposed policy decisions and any notification payload trade-offs. DEV mocks do not prove email/SMS delivery. The BA schedules a QA dry run for 9 December; it is a future milestone, not a completed result.
+Configure two admins and test providers on the agreed host; set CHECKOUT_ORDERS_PER_WINDOW to 50 for UAT. QA must independently run the stories and capture provider acceptance. Freeze/tag/deploy is planned for 13 December; UAT is planned for 14–17 December. Neither activity is marked complete.
 
-Week conclusion: Planned; no Week 7 sign-off recorded.
+Week conclusion: code prepared and developer checked; independent QA, hosted setup and acceptance pending.
 
 ## Evidence
 
@@ -34,11 +34,11 @@ The original planned week and this week’s recorded progress are separate. Repe
 
 Epic: EP-CUS. Requirement: CUS-24. Priority: Must. Original planned week: 7. Reporting week: 7.
 
-Status: Planned; no weekly outcome recorded
+Status: Partial verification; provider acceptance and QA pending
 
 As a shopper, I want to receive my order number on screen and by email or SMS, so that I can keep a record of the order.
 
-This week: Notification adapters are prepared. Real provider configuration and email/SMS verification remain pending.
+This week: Durable email-first/SMS-only queue, four total attempts, retry history and staff visibility are implemented and mock-tested. AC1 is developer checked. AC2 needs real provider acceptance; AC3 has developer tests but needs QA confirmation. The full story remains partially verified.
 
 Acceptance criteria:
 
@@ -54,11 +54,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-ADM. Requirement: ADM-15. Priority: Must. Original planned week: 7. Reporting week: 7.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; developer checks passed
 
 As a store admin, I want to view order numbers, items, customer details and statuses, so that I can manage and trace customer orders.
 
-This week: Some related code already exists, but the Week 7 end-to-end and independent acceptance run has not been recorded.
+This week: Implemented in the supplied package and covered by developer API/browser checks. Independent QA acceptance remains pending; see the Week 7 requirements coverage checklist for code and test references.
 
 Acceptance criteria:
 
@@ -73,11 +73,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-ADM. Requirement: ADM-16. Priority: Must. Original planned week: 7. Reporting week: 7.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; developer checks passed
 
 As a store admin, I want to track orders through the seven agreed statuses, so that I can understand each order's progress.
 
-This week: Some related code already exists, but the Week 7 end-to-end and independent acceptance run has not been recorded.
+This week: Implemented in the supplied package and covered by developer API/browser checks. Independent QA acceptance remains pending; see the Week 7 requirements coverage checklist for code and test references.
 
 Acceptance criteria:
 
@@ -92,11 +92,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-ADM. Requirement: ADM-17. Priority: Must. Original planned week: 7. Reporting week: 7.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; developer checks passed
 
 As a store admin, I want to have operational events advance orders, so that I can keep status changes linked to real actions.
 
-This week: Some related code already exists, but the Week 7 end-to-end and independent acceptance run has not been recorded.
+This week: Implemented in the supplied package and covered by developer API/browser checks. Independent QA acceptance remains pending; see the Week 7 requirements coverage checklist for code and test references.
 
 Acceptance criteria:
 
@@ -112,11 +112,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-ADM. Requirement: ADM-18. Priority: Must. Original planned week: 7. Reporting week: 7.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; developer checks passed
 
 As a store admin, I want to record operational events instead of freely editing statuses, so that I can keep order changes controlled and traceable.
 
-This week: Some related code already exists, but the Week 7 end-to-end and independent acceptance run has not been recorded.
+This week: Implemented in the supplied package and covered by developer API/browser checks. Independent QA acceptance remains pending; see the Week 7 requirements coverage checklist for code and test references.
 
 Acceptance criteria:
 
@@ -131,11 +131,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-ADM. Requirement: ADM-19. Priority: Must. Original planned week: 7. Reporting week: 7.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; developer checks passed
 
 As a store admin, I want to use a simulated payment result, so that I can test the order lifecycle without taking real money.
 
-This week: Some related code already exists, but the Week 7 end-to-end and independent acceptance run has not been recorded.
+This week: Implemented in the supplied package and covered by developer API/browser checks. Independent QA acceptance remains pending; see the Week 7 requirements coverage checklist for code and test references.
 
 Acceptance criteria:
 
@@ -151,11 +151,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-ADM. Requirement: ADM-20. Priority: Must. Original planned week: 7. Reporting week: 7.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; developer checks passed
 
 As a store admin, I want to raise and review a disputed order status, so that I can correct errors without an uncontrolled override.
 
-This week: Two-admin contest handling is prepared separately; use distinct admins and record independent QA before acceptance.
+This week: Two-admin review, self-review prevention, pause/resume, withdrawal, atomic approval and retained history are implemented. SQLite/PostgreSQL and browser checks passed. Hosted accounts and independent QA acceptance remain pending.
 
 Acceptance criteria:
 
@@ -166,3 +166,7 @@ AC3: Given a valid review by the other admin, when it is approved or rejected, t
 Dependencies: US-ADM-01, US-ADM-04
 
 BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+
+## Current verification map
+
+See [Week 7 requirements coverage](../../../docs/Week_7_Requirements_Coverage.md) for all seven story IDs, acceptance criteria, code files, test evidence and the BA readiness actions. Historical combined reports retain their original dated snapshots. No approval or deployment is implied.

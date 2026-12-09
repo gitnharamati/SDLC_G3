@@ -20,7 +20,9 @@
     "db:import": "node scripts/import-sqlite.mjs",
     "test:postgres": "node scripts/run-postgres-tests.mjs",
     "repo:prepare-week5": "node scripts/prepare-week5.mjs",
-    "test:browser": "node scripts/run-browser-tests.mjs"
+    "test:browser": "node scripts/run-browser-tests.mjs",
+    "week7:check": "node scripts/check-release-settings.mjs",
+    "test:week7": "node --test apps/api/test/week7.test.js"
   },
   "devDependencies": {
     "playwright": "1.62.1"
