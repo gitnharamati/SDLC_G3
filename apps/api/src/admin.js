@@ -1,3 +1,7 @@
+import {providerReadiness} from './notifications.js';
+import {getCatalogue} from './catalogue.js';
+import {saveLevel} from './hierarchy.js';
+import {raiseContest,resolveContest,listContests} from './contests.js';
 import { previewProduct } from './product-confirmation.js';
 import { orderResponse } from './checkout.js';
 import { listOrders, orderDetail, recordEvent, adjustStock, settlePayment, processDuePayments, paymentMode } from './orders.js';
@@ -15,12 +19,19 @@ const cookieName = 'decor_admin';
 const sessionMs = 30 * 60 * 1000;
 const failureWindowMs = 15 * 60 * 1000;
 
-export function adminRouter(db, { password, username = 'admin', secure = false, paymentMode: configuredPaymentMode } = {}) {
+export function adminRouter(db, { password, username = 'admin', secure = false, accounts = null, paymentMode: configuredPaymentMode } = {}) {
   const router = Router();
   const mode = paymentMode(configuredPaymentMode);
-  const enabled = typeof password === 'string' && password.length >= 12 && password.length <= 256;
-  const salt = randomBytes(16);
-  const hash = enabled ? scryptSync(password, salt, 32) : null;
+  let configured=accounts;
+  if(configured===null&&process.env.ADMIN_ACCOUNTS_JSON){try{configured=JSON.parse(process.env.ADMIN_ACCOUNTS_JSON);}catch{configured=[];}}
+  if(configured===null)configured=[{username,password}];
+  const users=new Map();
+  if(Array.isArray(configured)&&configured.length<=20){for(const account of configured){
+    if(typeof account?.username!=='string'||!account.username.trim()||account.username.length>64||typeof account.password!=='string'||account.password.length<12||account.password.length>256||users.has(account.username.trim())){users.clear();break;}
+    const salt=randomBytes(16);users.set(account.username.trim(),{salt,hash:scryptSync(account.password,salt,32)});
+  }}
+  const enabled=users.size>0;
+  const dummySalt=randomBytes(16),dummyHash=scryptSync('unused-dummy-password',dummySalt,32);
   const sessions = new Map();
   const cookieOptions = { httpOnly: true, sameSite: 'strict', secure, path: '/api/admin' };
   const failuresByClient = new Map();
@@ -55,31 +66,35 @@ export function adminRouter(db, { password, username = 'admin', secure = false, 
       return res.status(429).json({ error: 'Too many attempts from this device. Try again in 15 minutes.' });
     }
     const candidate = req.body?.password;
-    if (!validUsername || suppliedUsername !== username || typeof candidate !== 'string' || candidate.length > 256 ||
-        !timingSafeEqual(hash, scryptSync(candidate, salt, 32))) {
+    const account=users.get(suppliedUsername);
+    const matches=typeof candidate==='string'&&candidate.length<=256&&timingSafeEqual(account?.hash||dummyHash,scryptSync(candidate,account?.salt||dummySalt,32));
+    if (!validUsername || !account || !matches) {
       current.count++;
       if (current.count === 5) current.resetAt = now + failureWindowMs;
       failuresByClient.set(client, current);
       return res.status(401).json({ error: 'Incorrect password.' });
     }
     failuresByClient.delete(client);
-    for (const [key, expires] of sessions) if (expires <= now) sessions.delete(key);
+    for (const [key, entry] of sessions) if (entry.expires <= now) sessions.delete(key);
     sessions.delete(token(req));
     const key = randomBytes(32).toString('hex');
-    sessions.set(key, now + sessionMs);
+    sessions.set(key, {expires:now + sessionMs,username:suppliedUsername});
     res.cookie(cookieName, key, { ...cookieOptions, maxAge: sessionMs });
     return res.json({ signedIn: true });
   });
   function requireSession(req, res, next) {
     const key = token(req);
-    if ((sessions.get(key) ?? 0) <= Date.now()) {
+    if ((sessions.get(key)?.expires ?? 0) <= Date.now()) {
       sessions.delete(key);
       return res.status(401).json({ error: 'Sign in to open the admin area.' });
     }
-    req.adminUsername = username;
+    const entry=sessions.get(key);
+    // Session status polling must not keep an unattended dashboard signed in.
+    if(req.path !== '/session'){entry.expires=Date.now()+sessionMs;res.cookie(cookieName,key,{...cookieOptions,maxAge:sessionMs});}
+    req.adminUsername = entry.username;
     next();
   }
-  router.get('/session', requireSession, (req, res) => res.json({ signedIn: true, proxyHops: req.app.get('trust proxy'), clientAddress: req.ip }));
+  router.get('/session', requireSession, (req, res) => res.json({ signedIn: true, username:req.adminUsername, proxyHops: req.app.get('trust proxy'), clientAddress: req.ip }));
   const input = req => {
     if (!req.is('multipart/form-data')) return req.body;
     try { return JSON.parse(req.body.product); }
@@ -99,18 +114,22 @@ export function adminRouter(db, { password, username = 'admin', secure = false, 
     return next(error);
   };
   const staffId=req=>{const id=Number(req.params.id);if(!Number.isSafeInteger(id)||id<1)throw new OrderError('Invalid record ID.');return id;};
+  router.get('/contests',requireSession,async(req,res,next)=>{try{return res.json({contests:await listContests(db)});}catch(e){return orderResponse(e,res,next);}});
+  router.post('/orders/:id/contests',requireSession,async(req,res,next)=>{try{return res.status(201).json(await raiseContest(db,staffId(req),req.body,req.adminUsername));}catch(e){return orderResponse(e,res,next);}});
+  router.post('/contests/:id/:action',requireSession,async(req,res,next)=>{try{return res.json(await resolveContest(db,staffId(req),req.params.action,req.body,req.adminUsername));}catch(e){return orderResponse(e,res,next);}});
+  router.post('/catalogue/:level',requireSession,async(req,res,next)=>{try{return res.json(await saveLevel(db,req.params.level,req.body,req.adminUsername));}catch(e){return orderResponse(e,res,next);}});
   router.get('/workspace', requireSession, async (_req,res,next) => {
     try {
       await processDuePayments(db,mode);
       const products=await getProducts(db,true),orders=await listOrders(db);
       const inventory=products.flatMap(p=>p.variants.map(v=>({productId:p.id,variantId:v.id,name:p.name,category:p.category,room:p.room,available:p.available,sku:v.sku,stock:v.stock,options:v.options})));
-      return res.json({products,inventory,orders,adjustments:await reader(db)('SELECT * FROM stock_adjustments ORDER BY id DESC LIMIT 100'),metrics:{products:products.length,units:inventory.reduce((n,v)=>n+v.stock,0),low:inventory.filter(v=>v.stock>0&&v.stock<=5).length,out:inventory.filter(v=>v.stock===0).length,orders:orders.length,attention:orders.filter(o=>o.status!=='Delivered to customer').length,paymentProblems:orders.filter(o=>o.paymentFlag).length},paymentMode:mode});
+      return res.json({adminAccountCount:users.size,notificationProviders:providerReadiness(),products,inventory,orders,adjustments:await reader(db)('SELECT * FROM stock_adjustments ORDER BY id DESC LIMIT 100'),contests:await listContests(db),departments:await getCatalogue(db),username:_req.adminUsername,metrics:{products:products.length,units:inventory.reduce((n,v)=>n+v.stock,0),low:inventory.filter(v=>v.stock>0&&v.stock<=5).length,out:inventory.filter(v=>v.stock===0).length,orders:orders.length,attention:orders.filter(o=>o.status!=='Delivered to customer').length,paymentProblems:orders.filter(o=>o.paymentFlag).length},paymentMode:mode});
     } catch(error){return orderResponse(error,res,next);}
   });
   router.get('/orders/:id', requireSession, async(req,res,next)=>{try{return res.json({order:await orderDetail(db,staffId(req))});}catch(error){return orderResponse(error,res,next);}});
-  router.post('/orders/:id/events', requireSession, async(req,res,next)=>{try{return res.json({order:await recordEvent(db,staffId(req),req.body,username)});}catch(error){return orderResponse(error,res,next);}});
+  router.post('/orders/:id/events', requireSession, async(req,res,next)=>{try{return res.json({order:await recordEvent(db,staffId(req),req.body,req.adminUsername)});}catch(error){return orderResponse(error,res,next);}});
   router.post('/orders/:id/payment', requireSession, async(req,res,next)=>{try{await settlePayment(db,staffId(req),mode,true);return res.json({order:await orderDetail(db,staffId(req))});}catch(error){return orderResponse(error,res,next);}});
-  router.post('/inventory/:id', requireSession, async(req,res,next)=>{try{return res.json(await adjustStock(db,staffId(req),req.body,username));}catch(error){return orderResponse(error,res,next);}});
+  router.post('/inventory/:id', requireSession, async(req,res,next)=>{try{return res.json(await adjustStock(db,staffId(req),req.body,req.adminUsername));}catch(error){return orderResponse(error,res,next);}});
   router.get('/products', requireSession, async (_req, res) => res.json({ products: await getProducts(db, true) }));
   router.get('/photos/:id', requireSession, photoResponse(db, true));
   router.post('/products/confirm', requireSession, receivePhotos, async(req,res,next)=>{try{await preparePhotos(req.files);return res.json(await previewProduct(db,input(req)));}catch(error){return handleInputError(error,res,next);}});
@@ -130,7 +149,7 @@ export function adminRouter(db, { password, username = 'admin', secure = false, 
   });
   router.post('/products/:id', requireSession, async (req, res, next) => {
     try {
-      if (!await updateProduct(db, idFrom(req), req.body, username)) return res.status(404).json({ error: 'Product not found.' });
+      if (!await updateProduct(db, idFrom(req), req.body, req.adminUsername)) return res.status(404).json({ error: 'Product not found.' });
       return res.json({ saved: true });
     } catch (error) { return handleInputError(error, res, next); }
   });

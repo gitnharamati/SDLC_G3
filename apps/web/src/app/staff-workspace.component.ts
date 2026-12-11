@@ -13,10 +13,17 @@ export class StaffWorkspaceComponent {
   private returnToInventory(){const origin=this.adjustmentOrigin;this.adjustmentOrigin=null;afterNextRender(()=>{if(!origin||this.panel()!=='inventory')return;const row=this.host.nativeElement.querySelector<HTMLButtonElement>('[data-adjust-variant="'+origin.variantId+'"]');const target=row??this.host.nativeElement.querySelector<HTMLElement>('[aria-label="Inventory table"]');target?.focus({preventScroll:true});window.scrollTo({left:origin.x,top:origin.y,behavior:this.motion()});},{injector:this.injector});}
   cancelAdjustment(){if(this.busy())return;this.adjustment.set(null);this.error.set('');this.returnToInventory();}
   readonly canSave=input.required<boolean>(); readonly panel=input('overview');readonly refreshToken=input(0);
-  readonly busyChanged=output<boolean>();readonly panelChanged=output<string>();readonly sessionEnded=output<void>();
+  readonly hierarchyChanged=output<void>();readonly busyChanged=output<boolean>();readonly panelChanged=output<string>();readonly sessionEnded=output<void>();
   readonly data=signal<any>(null);readonly loading=signal(false);readonly busy=signal(false);readonly error=signal('');readonly message=signal('');
   readonly query=signal('');readonly inventoryFilter=signal('all');readonly orderFilter=signal('all');
   readonly detail=signal<any>(null);readonly adjustment=signal<any>(null);
+  openContestCount(){return (this.data()?.contests||[]).filter((c:any)=>c.state==='Open').length;}
+  requestedStatus='';contestReason='';reviewNote='';
+  level='department';levelId='';levelParent='';levelName='';
+  asyncAction(path:string,body:any,done?:()=>void){if(this.busy()||!this.canSave())return;this.busy.set(true);this.error.set('');this.http.post(path,body,{headers:{'X-Admin-Request':'1'}}).subscribe({next:()=>{this.busy.set(false);this.message.set('Saved.');done?.();this.load();},error:e=>{this.busy.set(false);this.fail(e);}});}
+  contest(){const order=this.detail();if(!order)return;this.asyncAction('/api/admin/orders/'+order.id+'/contests',{expectedStatus:order.status,requestedStatus:this.requestedStatus,reason:this.contestReason},()=>{this.contestReason='';this.openOrder(order.id);});}
+  reviewContest(id:number,action:string){this.asyncAction('/api/admin/contests/'+id+'/'+action,{note:this.reviewNote},()=>{this.reviewNote='';if(this.detail())this.openOrder(this.detail().id);});}
+  saveLevel(){this.asyncAction('/api/admin/catalogue/'+this.level,{id:this.levelId?Number(this.levelId):undefined,name:this.levelName,parentId:this.levelParent?Number(this.levelParent):undefined},()=>{this.levelName='';this.hierarchyChanged.emit();});}
   quantity:number|null=null;reason='';eventNote='';
   readonly statuses=['Received','Paid','In assembly','Ready to ship','Handed to shipper','On its way','Delivered to customer'];
   readonly eventNames:Record<string,string>={E3:'Assembly started',E4:'Moved to shipping room',E5:'Handed to carrier',E6:'In transit',E7:'Delivery confirmed'};

@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import { Component, OnInit, effect, computed, inject, input, output, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { PhotoPickerComponent } from './photo-picker.component';
 import { FormsModule, NgForm } from '@angular/forms';
@@ -22,6 +22,8 @@ const validOptions = (values: string[]) => values.length >= 1 && values.length <
 })
 export class ProductEditorComponent implements OnInit {
   private readonly http = inject(HttpClient);
+  readonly refreshToken=input(0);
+  constructor(){effect(()=>{if(this.refreshToken()>0)this.loadPlacement();});}
   readonly canSave = input.required<boolean>();
   readonly sessionEnded = output<void>();
   readonly productSaved = output<void>();

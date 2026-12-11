@@ -31,9 +31,9 @@ import { ProductEditorComponent } from './product-editor.component';
         @if (error()) { <p class="admin-error" role="alert">{{ error() }}</p> }
       </section>
       @if (editorOpened()) {
-        <app-staff-workspace [panel]="activePanel()" [canSave]="signedIn() && !busy() && !savingProduct() && !managerBusy()" [refreshToken]="productsRefresh()" (panelChanged)="changePanel($event)" (sessionEnded)="handleExpiredSession()" (busyChanged)="staffBusy.set($event)" />
+        <app-staff-workspace [panel]="activePanel()" [canSave]="signedIn() && !busy() && !savingProduct() && !managerBusy()" [refreshToken]="productsRefresh()" (hierarchyChanged)="productsRefresh.update(nextRefresh)" (panelChanged)="changePanel($event)" (sessionEnded)="handleExpiredSession()" (busyChanged)="staffBusy.set($event)" />
         <div class="staff-products" [hidden]="activePanel()!=='products'">
-        <app-product-editor [canSave]="signedIn() && !busy() && !managerBusy()"
+        <app-product-editor [refreshToken]="productsRefresh()" [canSave]="signedIn() && !busy() && !managerBusy()"
           (sessionEnded)="handleExpiredSession()" (savingChanged)="savingProduct.set($event)"
           (productSaved)="productsRefresh.update(nextRefresh)" (editRequested)="manager.openById($event)" />
         <app-product-manager #manager [canSave]="signedIn() && !busy() && !savingProduct()" [refreshToken]="productsRefresh()"

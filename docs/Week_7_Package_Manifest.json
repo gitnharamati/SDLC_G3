@@ -1,0 +1,168 @@
+{
+  "package": "Team 3 Week 7 Update",
+  "prepared": "2026-12-09",
+  "base_commit": "70cd2c241addaafe0c7bce412da0743572deae99",
+  "branch": "feat/week-7-order-workflow",
+  "verification": {
+    "api_sqlite_pass": 173,
+    "postgresql_pass": 59,
+    "chromium_scenarios_pass": 58,
+    "build": "passed",
+    "provider_network": "not exercised; mocked contracts only",
+    "independent_QA": "pending"
+  },
+  "files": [
+    {
+      "path": "apps/api/src/admin.js",
+      "sha256": "7031ae4d1434f67d3e34834debba0b9c985b8ae6ebc065e6c1d4c5f25bf14b5b"
+    },
+    {
+      "path": "apps/api/src/checkout-rules.js",
+      "sha256": "30af16a8fdf37169cc32ca847e717b9075b0b3c6b55632e03c61276f8c1fe9fc"
+    },
+    {
+      "path": "apps/api/src/contests.js",
+      "sha256": "b05f75e4da38edfcae8f9a23177cd6d9cb1786b406935b29ccdc4c0bb1890678"
+    },
+    {
+      "path": "apps/api/src/database.js",
+      "sha256": "a79414f42de0b7e4ae806003cf31b8a5f785b548d4402303ac4dd77d8441d417"
+    },
+    {
+      "path": "apps/api/src/hierarchy.js",
+      "sha256": "a5ad4b2d80112270b542cf573e0c590bc9a321e802cb453bcfb95893d4d7a417"
+    },
+    {
+      "path": "apps/api/src/migrations/006-release-completion.sql",
+      "sha256": "7aa4b0c21a7a9ad596b901387535bd52eef1571e34868ec0c9aa84cd8c94a98f"
+    },
+    {
+      "path": "apps/api/src/notifications.js",
+      "sha256": "766aa3675801d5293beca4f8dd93e8d568efcb64d347e8be0669a934f928822a"
+    },
+    {
+      "path": "apps/api/src/orders.js",
+      "sha256": "67d43f6b15aad95377b88256f029ce1229253d461c960faddf5ed6780b3bff9a"
+    },
+    {
+      "path": "apps/api/src/postgres/006-release-completion.sql",
+      "sha256": "19f418aa94a74a0ac3662ca28f57062bf57df78eacc33c94dfe6f2bbaaefef82"
+    },
+    {
+      "path": "apps/api/src/postgres/database.js",
+      "sha256": "7f5cf457bd623d5cb5715f02c86ee5d7cb3ef82b5afdcc0d662efa11d155aa38"
+    },
+    {
+      "path": "apps/api/src/server.js",
+      "sha256": "b9324ac6444567c2d35c41e47d323fcfd44a8cfcc611f70cceb777ed8b783a51"
+    },
+    {
+      "path": "apps/api/test/release-workflow.mjs",
+      "sha256": "74619f16f65a14e79d8e83ee0ab38da7214ee806ca224bcbf70149d8cd00a1ea"
+    },
+    {
+      "path": "apps/api/test/staff-orders.test.js",
+      "sha256": "cf571e65ac6d692457410cd4a61c92d6191d3ae847cbe2635926956c279172fe"
+    },
+    {
+      "path": "apps/api/test/staff-postgres.mjs",
+      "sha256": "58315b5408dec07804513aca489506f1f436108323e5db1b52df84387b59600a"
+    },
+    {
+      "path": "apps/api/test/staff-workflow.mjs",
+      "sha256": "514d7381817d745a1c379c788b9404f4ebb54443511281e3019ed0fb8b44a5b8"
+    },
+    {
+      "path": "apps/api/test/week7-workflow.mjs",
+      "sha256": "eaf307cdf5355cd3b8c63a9a5b31e5b7dc15efaad1c0fed821eaedefca265c32"
+    },
+    {
+      "path": "apps/api/test/week7.test.js",
+      "sha256": "6e8b4bc021e85f1cd04abb2d7c6b757715a7128a49830210b9788fd4934f2784"
+    },
+    {
+      "path": "apps/web/src/app/admin.component.ts",
+      "sha256": "260f792b385403de2ec88670743afbf9d5141e3b95153e3724b0c70a47a9b130"
+    },
+    {
+      "path": "apps/web/src/app/checkout.component.html",
+      "sha256": "17d55cd2d5baab60e0bd511ec27d4d9dc0ff983c020875eeb5af246a883dc7c8"
+    },
+    {
+      "path": "apps/web/src/app/checkout.component.ts",
+      "sha256": "f7cb86dd264bdecd6072ca5589f12d7e012640cb4c2d37e0aa5a96407da0f935"
+    },
+    {
+      "path": "apps/web/src/app/product-editor.component.ts",
+      "sha256": "85f4d95d5ab6f2627d0ec53811100d359521a0e954118fb0802f8783df1d42bd"
+    },
+    {
+      "path": "apps/web/src/app/staff-workspace.component.html",
+      "sha256": "26bc6c13c6e36458dc4830ee554aef3c6462d913f24778f89f3ba9fc09459e41"
+    },
+    {
+      "path": "apps/web/src/app/staff-workspace.component.ts",
+      "sha256": "995296ff53e424f40e7624d258c197eefccb22f407d42dc08cd16a492fb10e8a"
+    },
+    {
+      "path": "docs/Week_7_Handover.md",
+      "sha256": "3a56fa839071a5c90209fb41c6381e75b37e2e7fc334c8cb9bc165bd67d4f7c0"
+    },
+    {
+      "path": "docs/validation/Week_7_API_SQLite.txt",
+      "sha256": "13e55248fc3d8a3206372ce3e5a626fb01d53aec6f440e8d7f4f3997dd5fed4d"
+    },
+    {
+      "path": "docs/validation/Week_7_Browser.txt",
+      "sha256": "bca6e9fccecaecff3035d917866c2f50313a95381910c5df0ea3e094fa0f41f1"
+    },
+    {
+      "path": "docs/validation/Week_7_Build.txt",
+      "sha256": "8c1e644ef3e80168a853ce850fceed3434d7b15be39bf1d924a7abb8c22b955a"
+    },
+    {
+      "path": "docs/validation/Week_7_PostgreSQL.txt",
+      "sha256": "509c475ab4a91311cbd71c067adb59f1f6980faf72c790380ff089e3a4c37c80"
+    },
+    {
+      "path": "package.json",
+      "sha256": "b2c55c41603003186a4ad89b43a015abbe55fbb08557b12e113df61dc23c5498"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 7 report/README.md",
+      "sha256": "89f1b2087621a275d0ed67b357695ecb7a365b5e79ad4e7180a863acf9611593"
+    },
+    {
+      "path": "roles/DEV/Dev - Week 7 report/Week_7_DEV_Update.md",
+      "sha256": "3206493da63c12a882af4ef63a61b24e6c0d6fb4690faa1df2ab359667ca2206"
+    },
+    {
+      "path": "roles/DEV/README.md",
+      "sha256": "f98c6c3bc1ecee4c6d55538d1537419678bf2b07fae879dcf60cff17f1146e07"
+    },
+    {
+      "path": "scripts/check-release-settings.mjs",
+      "sha256": "0a281a513fd379e8a540067a1007024308857bac7e1c4fd96fde38e89a962d35"
+    },
+    {
+      "path": "scripts/run-browser-tests.mjs",
+      "sha256": "15f7417b997b7bbc2d2813289bceef83c3b2f9b683f840b318fa680289a0c5ce"
+    },
+    {
+      "path": "tests/browser/staff.mjs",
+      "sha256": "fdca8c2b62b3836b214f9678e2d0521f2e57976080d80920eec7a966678f7784"
+    },
+    {
+      "path": "tests/browser/week7.mjs",
+      "sha256": "e04c8904f432e285b23b3cf069975f3bf4ba34898e68fca45e94457279299a23"
+    }
+  ],
+  "documentation_base_commit": "7fcae7f",
+  "note": "Original change list; the complete archive inventory is Full_Project_Manifest.json.",
+  "requirements_coverage": "docs/Week_7_Requirements_Coverage.md",
+  "user_stories": {
+    "count": 7,
+    "acceptance_criteria": 18,
+    "status": "Six admin stories ready for independent QA; CUS-24 partially verified pending provider acceptance"
+  }
+}

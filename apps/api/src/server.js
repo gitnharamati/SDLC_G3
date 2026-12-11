@@ -1,3 +1,4 @@
+import {processNotifications} from './notifications.js';
 import { processDuePayments, paymentMode } from './orders.js';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './database.js';
@@ -32,7 +33,7 @@ const server = createApp(db, {
 });
 
 let paymentWorkerBusy=false;
-const paymentWorker=setInterval(async()=>{if(paymentWorkerBusy)return;paymentWorkerBusy=true;try{await processDuePayments(db,mode);}catch{console.error('Pending payment check will retry.');}finally{paymentWorkerBusy=false;}},15000);
+const paymentWorker=setInterval(async()=>{if(paymentWorkerBusy)return;paymentWorkerBusy=true;try{await processDuePayments(db,mode);await processNotifications(db);}catch{console.error('Pending order services will retry.');}finally{paymentWorkerBusy=false;}},15000);
 paymentWorker.unref();
 let stopping = false;
 function stop() {
