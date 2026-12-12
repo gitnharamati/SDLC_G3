@@ -1,4 +1,4 @@
-import {processNotifications} from './notifications.js';
+import {processNotifications,providerReadiness} from './notifications.js';
 import { processDuePayments, paymentMode } from './orders.js';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './database.js';
@@ -32,6 +32,7 @@ const server = createApp(db, {
   console.log(`Home Decor API listening on port ${port} using ${db.kind === 'postgres' ? 'PostgreSQL' : 'local SQLite'}.`);
 });
 
+console.log('Test notification configuration: '+JSON.stringify(providerReadiness())+'. Presence does not prove provider acceptance.');
 let paymentWorkerBusy=false;
 const paymentWorker=setInterval(async()=>{if(paymentWorkerBusy)return;paymentWorkerBusy=true;try{await processDuePayments(db,mode);await processNotifications(db);}catch{console.error('Pending order services will retry.');}finally{paymentWorkerBusy=false;}},15000);
 paymentWorker.unref();

@@ -1,0 +1,283 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sdlc-g3-home-decor@0.1.0 test
+> npm run test --workspace apps/api
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @home-decor/api@0.1.0 test
+> node --test test/*.test.js
+
+✔ admin API rejects guests and wrong passwords, accepts login, and invalidates logout (835.823754ms)
+✔ a trusted proxy gives clients separate sign-in limits (292.158629ms)
+✔ HTTP checkout rejects the sixth new order, preserves saved retries and ignores forged forwarding (344.703736ms)
+✔ request burst limit also covers malformed checkout traffic (233.010625ms)
+▶ SQLite admin product deletion
+  ✔ deletion requires a session, request header and explicit matching confirmation (103.685972ms)
+  ✔ invalid IDs and missing products return clear errors (5.855529ms)
+test block
+  ✔ a failed delete rolls back photos, stock and option records (12.809828ms)
+  ✔ confirmed deletion removes only that product and all its dependent records (19.510978ms)
+  ✔ signing out prevents further deletes (16.791737ms)
+✔ SQLite admin product deletion (378.482155ms)
+▶ Final release SQLite regression
+  ✔ DR-01: safe failure codes expose no provider body, key or customer contact (38.511808ms)
+  ✔ DR-01: retry preserves original attempts, is audited and refuses cooldown/accepted jobs (3.780417ms)
+  ✔ DR-01: unconfigured retry is refused without consuming budget or changing stock (2.502374ms)
+  ✔ catalogue API retains explicit placement IDs and excludes hidden products (2.218477ms)
+✔ Final release SQLite regression (79.083425ms)
+✔ notification retry route rejects guests and missing admin request headers (294.747724ms)
+✔ launch hierarchy contains three categories and five rooms per category (19.885201ms)
+✔ database rejects invalid stock, prices and missing hierarchy references (19.59872ms)
+✔ restart preserves changed stock and does not duplicate sample data (11.609693ms)
+✔ API reads SQLite data, returns errors for unknown routes and exposes no writes (277.178125ms)
+✔ database prevents incomplete, duplicate, and cross-product variant combinations (17.499722ms)
+▶ SQLite product photos and existing product editing
+  ✔ photo and inventory endpoints require an admin session and request header (215.514583ms)
+  ✔ creating a product stores photos and returns actual JPEGs to the shop (30.72144ms)
+  ✔ invalid images, too many files, oversized files and bad stock do not save products (70.407226ms)
+  ✔ existing products support photo reordering, removal and adding replacements (32.959837ms)
+  ✔ existing product edits change details and stock without changing its options or ID (21.684637ms)
+  ✔ photos and edited stock survive application and database reconnection (128.211553ms)
+✔ SQLite product photos and existing product editing (795.884874ms)
+✔ admin can save and publish products with stock per size and colour; hidden products stay out of the shop (490.484172ms)
+✔ admin product creation rejects bad placement, price, duplicate options and invalid stock without saving partial rows (133.726183ms)
+✔ QA-ADM-01 admin is disabled (503) when no password is configured (209.726ms)
+✔ QA-ADM-02 passwords shorter than 12 characters disable admin (103.049796ms)
+✔ QA-ADM-03 guests, forged and malformed cookies get 401 (112.490085ms)
+✔ QA-ADM-04 sign-in with bad input is rejected, never accepted (259.8858ms)
+✔ QA-ADM-05 POST without the X-Admin-Request header is blocked (403) (110.730503ms)
+✔ QA-ADM-06 cookie is HttpOnly, SameSite=Strict, scoped to /api/admin; Secure in production (283.698048ms)
+✔ QA-ADM-07 session cookie is random and the password is never echoed back (167.285467ms)
+✔ QA-ADM-08 admin responses are not cacheable (73.051473ms)
+✔ QA-ADM-09 sign-out ends the session on the server; repeat sign-out is harmless (121.894606ms)
+✔ QA-ADM-10 signing in again replaces the old session (164.813289ms)
+✔ QA-ADM-11 session expires after 30 minutes (119.680856ms)
+✔ QA-ADM-12 five wrong passwords trigger 429 with Retry-After (243.162991ms)
+✔ BUG-03 failures from one client do not block a different client (292.014847ms)
+✔ BUG-03 direct clients cannot bypass lockout by forging forwarded headers (260.679665ms)
+✔ QA-ADM-13 public catalogue works without sign-in and exposes no admin data (74.814043ms)
+✔ QA-ADM-14 there is no way to edit products or stock without admin (no write routes yet) (85.250933ms)
+✔ QA seed data: 3 products, 6/4/4 variants, stock totals 35/20/11 (10.787246ms)
+✔ QA seed data: every variant has exactly one Size and one Colour (8.002989ms)
+✔ QA: stock cannot be negative, fractional or text; price cannot be 0 (9.113018ms)
+✔ QA: duplicate SKU and invalid references are rejected (9.47356ms)
+✔ QA: last-item rule at database level - stock can never go below zero (6.480789ms)
+✔ BUG-01a: a variant with no options is rejected (9.917237ms)
+✔ BUG-01b: duplicate size+colour combination is rejected (9.352738ms)
+✔ BUG-01c: option value from another product is rejected (16.696505ms)
+✔ BUG-01d: a variant cannot have two options of the same type (8.58945ms)
+(node:148) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/55c187b70d66/dev_work/final-release/apps/web/src/app/storefront-rules.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/55c187b70d66/dev_work/final-release/apps/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-W4-00 the storefront uses the same rules exercised by these tests (1.703252ms)
+✔ RT-BUG-07 hidden product is not in the public list but is in the admin list (15.923546ms)
+✔ RT-BUG-02 a product switched to unavailable disappears from the public list (server side) (13.953709ms)
+✔ RT-BUG-02 the storefront template and logic also skip unavailable products (0.376436ms)
+✔ RT-BUG-08 same name and same placement is blocked (15.829561ms)
+✔ RT-BUG-08 same name in a different room is accepted after warning confirmation (12.835116ms)
+✔ RT-BUG-04 the SQLite file must be ignored by Git (0.428745ms)
+✔ RT-OBS-10 stray files app_.js, server_.js and deploy-changes.patch are removed (0.323797ms)
+✔ RT-BUG-03 sign-in lockout follows spec SI-8 (per username and address, 15 minutes) (0.354223ms)
+✔ RT-OBS-07 Admin navigation is limited to the admin page or a verified signed-in session (0.445079ms)
+✔ TC-CUS-01-01 the catalogue has three categories with five rooms each, shown as category links (40.291195ms)
+✔ TC-CUS-02-01 search "cush" finds the same products as an independent SQL check, any letter case (40.202662ms)
+✔ TC-CUS-02-02 search matches the material when the name does not ("tencel" finds products 6 and 9) (51.846907ms)
+✔ TC-CUS-02-03 spec example: "100% linen" material is found by "linen" although the name has no "linen" (10.766956ms)
+✔ TC-CUS-02-04 name matches are listed before material matches (BR-4, C4) (33.467621ms)
+✔ TC-CUS-02-05 search needs at least 2 characters (BR-4) (24.984391ms)
+✔ TC-CUS-03-01 the product card shows placement, name, material, CAD price, stock label and the options button (0.144568ms)
+✔ TC-CUS-04-01 Bedroom + Cushions lists only bedroom cushions (AND across groups) (30.679116ms)
+✔ TC-CUS-04-02 the price range is inclusive: products at exactly $20.00 and $40.00 are included (13.491423ms)
+✔ TC-CUS-04-03 price input: valid values accepted, invalid values refused with no results shown (24.337208ms)
+✔ TC-CUS-04-04 the price filter ignores floating point: $24.99 is 2499 cents (0.141623ms)
+✔ TC-CUS-04-05 category filter accepts several categories at once (FL-1, OR) (0.070896ms)
+✔ TC-CUS-04-06 results are sortable by price (BR-8) (0.076195ms)
+✔ TC-CUS-05-01 a search with no matches returns an empty list and the page shows a no-results message (27.940247ms)
+✔ TC-CUS-05-02 no-results message names the search term and filters, with a link per category (NR-1, NR-2) (0.097587ms)
+✔ TC-CUS-05-03 Clear filters keeps the search term (FL-5) (0.136345ms)
+✔ TC-CUS-06-01 the room filter matches an independent SQL check and there are five rooms (24.2793ms)
+✔ TC-CUS-06-02 Curtains + Bathroom finds exactly the shower curtain (category AND room) (23.705417ms)
+✔ TC-NAV-01 three-click rule: every product is reachable in 2 clicks from Home via its category link (20.350771ms)
+✔ TC-CUS-10-01 product page shows photos or category artwork, name, price (CAD), material and description (0.135043ms)
+✔ TC-CUS-10-02 product page addresses: only /products/<number> opens a product; anything else is "unavailable" (43.809482ms)
+✔ TC-CUS-10-03 a hidden product has no product page (it is not in the public list) (7.881615ms)
+✔ TC-CUS-11-01 stock per size and colour matches the spec examples (50 x 50 Sage = 3, 45 x 45 Charcoal = 0) (6.479125ms)
+✔ TC-CUS-11-02 a product with 0 stock in every option stays listed and is labelled "Out of stock" (BR-9) (6.511745ms)
+✔ TC-CUS-11-03 out-of-stock products are listed after in-stock products by relevance (BR-9, C6) (7.300612ms)
+✔ TC-CUS-11-04 option values with no stock are disabled and a single option value is pre-selected (PP-4, C7) (0.140732ms)
+✔ TC-CUS-11-05 a size and colour pair with no variant reads "Out of stock for this combination" (C8, PP-5) (0.055864ms)
+✔ TC-CUS-12-01 the product page has an Add to cart control that waits for options and stock (PP-6) (0.039549ms)
+✔ TC-ADM-09-01 an admin price and stock change is what the shop returns on the next load (PP-11) (15.612414ms)
+✔ TC-ADM-10-01 an unavailable product never appears in any search or filter result (28.957096ms)
+✔ TC-OBS-09-01 product names are shown by Angular interpolation only (no innerHTML), so markup stays plain text (7.124076ms)
+✔ TC-ADM-REG-01 adding a product saves details, options and one stock row per size x colour in one step (7.496886ms)
+✔ TC-ADM-REG-02 invalid input is refused and no partial rows are left behind (6.590984ms)
+✔ TC-ADM-REG-03 12 sizes x 12 colours (144 rows) is accepted and 13 of either is refused (11.407539ms)
+✔ TC-ADM-REG-04 editing: valid edit saves, unknown product returns false, wrong or foreign stock rows are refused (9.439839ms)
+✔ TC-ADM-REG-05 deleting removes the product and its records and nothing else; a second delete returns false (23.384254ms)
+✔ TC-ADM-REG-06 a deleted product id is not reused by the next product (6.909062ms)
+✔ TC-ADM-REG-07 the demo database file opens, migrates and keeps 15 products and 113 combinations (26.027891ms)
+✔ TC-DATA-01 demo data has a product with 0 stock in every combination and one unavailable product (C16) (22.765874ms)
+✔ TC-DATA-02 demo data is clean: no stray trailing punctuation in materials (22.374775ms)
+(node:156) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/55c187b70d66/dev_work/final-release/apps/web/src/app/storefront-rules.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/55c187b70d66/dev_work/final-release/apps/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-CUS-14-01 worked example: 2 x $24.99 + 1 x $24.99 = $74.97 in whole cents (CT-3, CT-9) (14.473972ms)
+✔ TC-CUS-14-02 changing a line to 3 gives 3 x $24.99 + 1 x $24.99 = $99.96 (CT-3) (10.036076ms)
+✔ TC-CUS-15-01 an empty cart totals $0.00 and the client removes lines from the list and storage (CT-5) (10.844833ms)
+✔ TC-CUS-15-02 a quantity above stock is capped at stock with an "Only N left" note (CT-4, C9) (13.207947ms)
+✔ TC-CUS-13-01 same combination adds to its line; a new combination makes a new line (CT-2) (0.283376ms)
+✔ TC-CUS-13-02 the cart count is the sum of quantities (C12) (0.17978ms)
+✔ TC-CUS-13-03 the browser stores only product ids, variant ids and quantities (CT-7, C11) (0.311238ms)
+✔ TC-ADM-09-02 an admin price rise after the item was added is used by the next cart check (CT-6, C14) (11.178134ms)
+✔ TC-ADM-10-02 a product made unavailable stays removable and is left out of the total (CT-6) (11.317113ms)
+✔ TC-ADM-10-03 the server refuses a deleted product, an unknown combination and malformed input (PP-8, C10) (13.09ms)
+✔ TC-CUS-12-01 and -02 Add to cart waits for a chosen combination with stock and a valid quantity (PP-6, PP-7) (0.208694ms)
+✔ TC-CART-01 checking the cart never changes stock (the cart does not reserve stock) (18.260247ms)
+✔ TC-CART-02 a client price in the request is ignored: the server price is used (10.785834ms)
+✔ TC-REPO-01 BUG-04 and OBS-10: SQLite files are ignored and the stray files are gone (6.041748ms)
+✔ TC-W5-SG01 name matches come before material matches (search "cotton") (42.067417ms)
+✔ TC-W5-SG02 one-character search is ignored; two characters filter (38.849045ms)
+✔ TC-W5-SG03 several categories and rooms together are OR within a group and AND across groups (33.031415ms)
+✔ TC-W5-SG04 price sort ascending and descending, ties by id (22.782949ms)
+✔ TC-W5-SG05/06 no-results message names the term and links every category; Clear filters keeps the search (0.300943ms)
+✔ TC-W5-SG07 sold-out products are listed after in-stock ones inside each relevance group (33.498198ms)
+✔ TC-W5-SG08/09 option buttons, disabled sold-out values, single value pre-selected, stock wording (0.306952ms)
+✔ TC-W5-OBS12 a deleted product id and its variant ids are not reused (restart safe) (61.690508ms)
+✔ TC-W6-01 (US-CUS-19) a guest places an order over HTTP with no account, cookie or password (180.046242ms)
+✔ TC-W6-02 (BC-1) delivery is Canada only: 13 provinces and territories, no country field (191.303175ms)
+✔ TC-W6-03 (US-CUS-20 AC1, AC2, BC-5) an empty form shows every message at once and saves nothing (6.333056ms)
+✔ TC-W6-04 (BC-2) province, postal code, email and mobile messages use the specified wording (5.413202ms)
+✔ TC-W6-05 (BC-2) full name, street address and city messages use the specified wording (5.494224ms) # BC-2: messages still say "Enter a valid ..." with a length hint
+✔ TC-W6-06 (US-CUS-20 AC3, BC-3) email or mobile is required; either one alone is accepted (17.954877ms)
+✔ TC-W6-07 (BC-3) the "no email or mobile" message says an order number will be sent (8.857614ms) # BC-3: wording is "Enter an email or a 10-digit mobile number."
+✔ TC-W6-08 (BC-4) mobile numbers: spaces, dashes and brackets are removed; length and characters are checked (47.437885ms)
+✔ TC-W6-09 (BC-4) the first digit of a mobile number must be 2 to 9 (12.098378ms) # BC-4: 1234567890 and 0165550123 are still accepted
+✔ TC-W6-10 field limits, spaces-only input, postal codes and emails (81.690587ms)
+✔ TC-W6-11 (CO-2, BC-5) the server repeats every check over HTTP (91.337689ms)
+✔ TC-W6-12 (US-CUS-21 AC1, BC-8) the confirmation carries an order number HD-YYMMDD-NNNN (6.067396ms)
+✔ TC-W6-13 (US-CUS-21 AC2) 25 simultaneous orders get 25 different numbers; the running number only grows (21.089682ms)
+✔ TC-W6-14 (BC-8, D18) the order date is the date in Toronto, not UTC (7.285048ms) # BC-8: the date is taken from the UTC timestamp, so orders after 7 p.m. Toronto time get the next day
+✔ TC-W6-15 (US-CUS-21 AC3, BC-9) repeating the same attempt returns the same order, one deduction, one payment (6.170762ms)
+✔ TC-W6-16 (BC-10) the same attempt with different details is refused and changes nothing (5.608596ms)
+✔ TC-W6-17 (BC-10) the reuse message says the checkout was already used (5.751081ms) # BC-10: wording still says "This checkout attempt already belongs to another order."
+✔ TC-W6-18 (US-CUS-22 AC1, AC2) the page says it is a test, and there is no card entry (0.221924ms)
+✔ TC-W6-19 (US-CUS-22 AC2, BC-16) the payment simulator is fake and refuses unsafe modes in production (5.887275ms)
+✔ TC-W6-20 (US-CUS-23 AC1, BC-7) a changed price refuses the whole order with a note, then a new attempt works (6.071312ms)
+✔ TC-W6-21 (US-CUS-23 AC2, BC-7) not enough stock or a wrong option pair: no order, no partial stock change (5.62493ms)
+✔ TC-W6-22 (US-CUS-23 AC3) a hidden or deleted product in an old cart cannot be ordered (5.324198ms)
+✔ TC-W6-23 cart tampering: client prices, quantities, duplicates and totals are checked on the server (5.679784ms)
+✔ TC-W6-24 (US-ADM-12) stock goes down by the ordered quantity for that exact combination only (6.439126ms)
+✔ TC-W6-25 (US-ADM-13 AC1) a failure while saving a line rolls back the order, the stock and the quota (6.187718ms)
+✔ TC-W6-26 (US-ADM-13 AC2) a committed order and its stock change are still there after closing and reopening the database (8.162077ms)
+✔ TC-W6-27 (US-ADM-14 AC1, AC2) two simultaneous checkouts for the last unit: one order, "Only 0 left", stock zero (5.96315ms)
+✔ TC-W6-28 (US-ADM-14) the same last-unit race over HTTP: one 201, one 409 (116.25568ms)
+✔ TC-W6-29 (US-ADM-14) larger races never oversell: 12 orders for 3 units, and quantity-2 orders for 5 units (17.189606ms)
+✔ TC-W6-30 (BC-11) the sixth new order from one network in 15 minutes gets 429 with Retry-After; others are unaffected (92.523943ms)
+✔ TC-W6-31 (BC-11) a refused order does not use up the quota (11.710675ms)
+✔ TC-W6-32 (BC-11) the 41st checkout request in a minute gets 429, even for malformed requests (115.030656ms)
+✔ TC-W6-33 (BC-11) the five-orders limit is a server setting (50 on the UAT site) (0.247212ms) # BC-11: the limit is written into orders.js as accepted_orders<5
+✔ TC-W6-34 (BC-12, D17) when payment is not completed the order stays Received and stock stays reduced; a manual check can settle it (7.716407ms)
+✔ TC-W6-35 (BC-13) the shopper confirmation does not show the order status or payment flag (6.066976ms) # BC-13: the confirmation page prints "Status: ..." and the payment flag
+✔ TC-W6-36 (BC-6, D16) the checkout summary says "Delivery: $0.00 (no delivery charge on test orders)" (0.066951ms) # BC-6: checkout still says "Delivery: Calculated at checkout."
+⚠ TC-W6-37 (BC-14) the confirmation says where the order number was sent (7.07346ms) # BC-14: email and SMS notification are not connected yet
+✔ TC-W6-38 the shopper confirmation hides the full contact details and customer record (6.16935ms)
+✔ TC-W6-39 staff order and inventory routes need a signed-in admin (75.814929ms)
+✔ TC-W6-40 (BC-17) the product editor refuses a stock save made after a sale unless it uses the stock it loaded (9.426569ms)
+✔ TC-W6-41 (BC-17) Adjust stock refuses a save when the stock changed meanwhile and keeps an audit row (6.079514ms)
+✔ TC-W6-42 (BC-18) a product with orders cannot be deleted: "This product has orders. Hide it instead." (5.909159ms)
+✔ TC-W6-43 (PR 14) a product is identified by name + department + category + room; names ignore case and outer spaces (116.562771ms)
+✔ TC-W6-44 (PR 14) Review product changes nothing, needs a session, and saving checks again (140.664986ms)
+✔ TC-W6-45 (PR 14) renaming enforces the same identity rule and keeps the product, option and stock ids (9.758057ms)
+✔ TC-W6-46 (PR 14) two admins saving the same new product at the same moment create only one (121.192094ms)
+✔ TC-W6-47 (PR 14) the review step is protected like every other admin write (105.117696ms)
+▶ SQLite staff inventory and test checkout
+  ✔ checkout validates customer fields and prices before changing stock (9.932631ms)
+  ✔ a paid test order saves line snapshots, E1 and E2, then reduces stock once (20.271072ms)
+  ✔ one attempt is safe to repeat and rejects a different payload (2.083844ms)
+  ✔ order events cannot skip, repeat, or impersonate system events (1.07716ms)
+  ✔ products with orders cannot be deleted and saved order snapshots survive editing (4.274119ms)
+  ✔ manual adjustments compare loaded stock and keep the reason (0.648585ms)
+  ✔ failed and unavailable payments retain committed orders and stock; repeat does not repeat payment (6.756303ms)
+  ✔ forced order-line failure rolls back every line and stock change (2.176814ms)
+  ✔ twenty competing orders sell exactly five units without negative stock (15.397551ms)
+  ✔ five concurrent copies of one checkout attempt make only one order (6.687049ms)
+  ✔ new-order quota is atomic, shared in the database, and exempts saved attempt retries (8.397861ms)
+  ✔ exhausted automatic retries are visible and manual recheck can recover (2.675384ms)
+✔ SQLite staff inventory and test checkout (95.751078ms)
+✔ staff APIs require admin session and write header; checkout does not expose customer details (273.263447ms)
+✔ migration upgrades existing inventory and reopening keeps saved orders (13.86785ms)
+✔ production refuses to start without hosted database configuration or fall back to SQLite (231.577925ms)
+✔ invalid hosted database settings fail without printing the credential or creating a fallback file (278.95625ms)
+(node:199) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/55c187b70d66/dev_work/final-release/apps/web/src/app/storefront-rules.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/55c187b70d66/dev_work/final-release/apps/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cart uses current server prices, integer cents and selected stock without reserving inventory (182.185295ms)
+✔ cart caps stock, preserves unavailable row identifiers and excludes hidden or deleted products (100.504281ms)
+✔ cart rejects malformed, repeated, excessive and fractional quantities; wrong product/variant pairs cannot pass (85.994231ms)
+✔ BA identity uses name and placement; confirmation has no writes and save rechecks (128.788391ms)
+✔ editing enforces identity and preserves ID, options and photos (11.503984ms)
+✔ product and variant identifiers survive deletion and SQLite reconnection without reuse (10.494837ms)
+✔ migration preserves existing products, photos and stock on repeated startups (6.144443ms)
+✔ sign-in failures are isolated by username and trusted client, and lock for fifteen minutes from the fifth failure (406.565207ms)
+✔ shared storefront rules rank names, ignore short searches, combine multiple filters and sort prices (6.683373ms)
+▶ Week 7 SQLite workflows
+  ✔ public confirmation hides internal status and durable notification is queued after commit (24.916939ms)
+  ✔ open contest freezes events and cannot be self reviewed or duplicated (1.342049ms)
+  ✔ simultaneous reviews save one correction, preserve stock/payment and retain all records (1.372885ms)
+  ✔ reject and withdraw enforce reason, ownership and immutable closed contests (0.875787ms)
+  ✔ approval clears payment flags without fabricating payment records and payments pause during contests (1.937044ms)
+  ✔ notification retry is claimed once, retains intended address and provider payload has no delivery address (0.499281ms)
+  ✔ failed sends stop after four attempts and leave the order committed (1.876823ms)
+  ✔ catalogue add and rename retain product links and reject case-insensitive sibling duplicates (0.705892ms)
+✔ Week 7 SQLite workflows (45.139368ms)
+✔ Resend redirect/idempotency and Twilio sandbox adapter use controlled mocks (0.636778ms)
+✔ two independent admin sessions, actor attribution and public confirmation boundaries (234.972962ms)
+✔ UAT order limit is configurable without weakening default validation (11.358916ms)
+✔ Toronto order dates handle winter and daylight saving offsets (0.689006ms)
+▶ Week 7 specification acceptance matrix on SQLite
+  ✔ ADM-16/17/18: seven statuses and exactly E1-E7 in order, with named actors (3.118751ms)
+  ✔ ADM-17/18: wrong/system events and oversized notes preserve state and history (1.427467ms)
+  ✔ ADM-17: simultaneous events advance once and reject the stale admin (1.57608ms)
+  ✔ ADM-20: stale contest, same status and short reasons are refused (0.972163ms)
+  ✔ ADM-20: rejection keeps status; withdrawal restores next event; closed records remain (1.974009ms)
+  ✔ ADM-20: delivered orders can reopen only through another admin approval (3.028476ms)
+  ✔ ADM-20: failed approval transaction rolls back order, contest and history (1.525194ms)
+  ✔ CUS-24: both contacts queue email only, with all line totals and no delivery address (1.472855ms)
+  ✔ CUS-24: mobile-only notification is one SMS under 160 characters (1.262178ms)
+  ✔ CUS-24: retries schedule 1, 5 and 15 minutes; final failure preserves the paid order (2.010013ms)
+  ✔ BC-4/13: bad mobile rejected; public order does not reveal internal workflow (1.21033ms)
+✔ Week 7 specification acceptance matrix on SQLite (27.183889ms)
+✔ session polling does not extend idle time; actual staff activity does (118.736862ms)
+ℹ tests 226
+ℹ suites 0
+ℹ pass 217
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 9
+ℹ duration_ms 3198.560671
+
+✖ failing tests:
+
+test at test/qa-week6.test.js:327:1
+⚠ TC-W6-37 (BC-14) the confirmation says where the order number was sent (7.07346ms) # BC-14: email and SMS notification are not connected yet
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^We sent your order number/. Input:
+  
+  "We couldn't send your order number just now and will try again. Please keep it: HD-261212-0001."
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/55c187b70d66/dev_work/final-release/apps/api/test/qa-week6.test.js:329:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "We couldn't send your order number just now and will try again. Please keep it: HD-261212-0001.",
+    expected: /^We sent your order number/,
+    operator: 'match',
+    diff: 'simple'
+  }

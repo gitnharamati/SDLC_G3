@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 export interface CartItem { productId: number; variantId: number; qty: number; }
 export interface CartLine extends CartItem {
-  available: boolean; stock: number; priceCents?: number; lineCents: number; name?: string;
+  available: boolean; stock: number; requestedQty?: number; priceCents?: number; lineCents: number; name?: string;
   category?: string; room?: string; photos?: string[]; options?: { name: string; value: string }[]; note?: string;
 }
 const key = 'home-decor-cart-v1';
@@ -16,6 +16,7 @@ export class CartService {
   readonly count = computed(() => this.items().reduce((n, line) => n + line.qty, 0));
   readonly totalCents = computed(() => this.lines().reduce((n, line) => n + line.lineCents, 0));
   private prices = new Map<number, number>();
+  private priceNotices = new Map<number,string>();
   private restore(): CartItem[] {
     try {
       const raw = JSON.parse(localStorage.getItem(key) || '[]');
@@ -28,7 +29,7 @@ export class CartService {
   private persist(lines: CartLine[]) {
     // Zero-stock and unavailable rows remain removable and are excluded from totals.
     this.items.set(lines.map(line => ({ productId: line.productId, variantId: line.variantId,
-      qty: line.qty > 0 ? line.qty : 1 })));
+      qty: line.stock===0 ? (line.requestedQty || line.qty || 1) : line.qty > 0 ? line.qty : 1 })));
     try { localStorage.setItem(key, JSON.stringify(this.items())); }
     catch { this.storageWarning.set('Your browser could not save this cart. Keep this page open to retain it.'); }
   }
@@ -39,11 +40,12 @@ export class CartService {
       if (line.priceCents !== undefined) this.prices.set(line.variantId,line.priceCents);
       const priceNote = previous !== undefined && line.priceCents !== undefined && previous !== line.priceCents
         ? `Price updated from $${(previous/100).toFixed(2)} to $${(line.priceCents/100).toFixed(2)}` : '';
-      return {...line, note:[line.note,priceNote].filter(Boolean).join('. ')};
+      if(priceNote)this.priceNotices.set(line.variantId,priceNote);
+      return {...line, note:[line.note,this.priceNotices.get(line.variantId)].filter(Boolean).join('. ')};
     });
   }
   completeOrder() {
-    this.items.set([]); this.lines.set([]); this.prices.clear(); this.error.set('');
+    this.items.set([]); this.lines.set([]); this.prices.clear();this.priceNotices.clear(); this.error.set('');
     try { localStorage.removeItem(key); } catch { this.storageWarning.set('The order is saved. Clear the old cart in this browser before shopping again.'); }
   }
   async refresh() {
@@ -81,6 +83,7 @@ export class CartService {
   }
   async remove(variantId: number) {
     if (this.busy()) return;
+    this.priceNotices.delete(variantId);
     this.items.update(items => items.filter(line => line.variantId !== variantId));
     this.lines.update(lines => lines.filter(line => line.variantId !== variantId));
     try { localStorage.setItem(key,JSON.stringify(this.items())); } catch { /* The visible cart remains usable. */ }

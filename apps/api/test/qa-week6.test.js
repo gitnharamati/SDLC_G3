@@ -306,9 +306,11 @@ test('TC-W6-33 (BC-11) the five-orders limit is a server setting (50 on the UAT 
 
 // ---------- payment, confirmation, delivery wording ----------
 test('TC-W6-34 (BC-12, D17) when payment is not completed the order stays Received and stock stays reduced; a manual check can settle it', async () => {
-  const db = openDatabase(':memory:'); const unpaid = await placeOrder(db, body(), 'always_not_paid');
+  const db = openDatabase(':memory:'); const savedUnpaid = await placeOrder(db, body(), 'always_not_paid');
+  const unpaid = await orderDetail(db, savedUnpaid.id);
   assert.equal(unpaid.status, 'Received'); assert.equal(unpaid.paymentFlag, 'Payment not completed'); assert.equal(stock(db, 1), 11);
-  const outage = await placeOrder(db, body(), 'error'); assert.equal(outage.status, 'Received'); assert.equal(outage.paymentFlag, 'Payment check pending'); assert.equal(stock(db, 1), 10);
+  const savedOutage = await placeOrder(db, body(), 'error');
+  const outage = await orderDetail(db, savedOutage.id); assert.equal(outage.status, 'Received'); assert.equal(outage.paymentFlag, 'Payment check pending'); assert.equal(stock(db, 1), 10);
   await settlePayment(db, outage.id, 'always_paid', true);
   assert.equal((await orderDetail(db, outage.id)).status, 'Paid');
 });

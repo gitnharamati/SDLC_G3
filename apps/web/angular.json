@@ -10,7 +10,7 @@
       "architect": {
         "build": {
           "builder": "@angular/build:application",
-          "options": { "browser": "src/main.ts", "tsConfig": "tsconfig.app.json", "index": "src/index.html", "styles": ["src/styles.css"], "outputPath": "dist/home-decor" },
+          "options": { "browser": "src/main.ts", "tsConfig": "tsconfig.app.json", "index": "src/index.html", "styles": ["src/styles.css"], "outputPath": "dist/home-decor", "assets": [{"glob":"*.svg","input":"src/art","output":"/art/"}] },
           "configurations": {
             "production": { "outputHashing": "all", "budgets": [{ "type": "initial", "maximumWarning": "600kB", "maximumError": "1MB" }] },
             "development": { "optimization": false, "sourceMap": true, "extractLicenses": false }
