@@ -4,5 +4,7 @@ try{const accounts=JSON.parse(process.env.ADMIN_ACCOUNTS_JSON||'[]');if(Array.is
 console.log('Valid distinct admin entries: '+count+' (at least two are needed for contests)');
 console.log('Email test settings: '+(state.email?'present':'missing RESEND_API_KEY, RESEND_FROM or NOTIFICATION_TEST_EMAIL'));
 console.log('SMS test settings: '+(state.sms?'present':'missing Twilio test SID/token or magic sender +15005550006'));
+console.log('External sending: '+(state.sendingEnabled?'enabled':'disabled by NOTIFICATION_DISABLE_SEND'));
+console.log('UAT quota: '+(process.env.CHECKOUT_ORDERS_PER_WINDOW||'5 (set 50 for UAT)'));
 console.log('Configuration presence only: provider acceptance still needs verification. No messages were sent and no secret values were printed.');
-if(!valid||count<2||!state.email||!state.sms)process.exitCode=1;
+if(!valid||count<2||!state.email||!state.sms||!state.sendingEnabled)process.exitCode=1;

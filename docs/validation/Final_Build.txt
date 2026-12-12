@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sdlc-g3-home-decor@0.1.0 build
+> npm run build --workspace apps/web
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @home-decor/web@0.1.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-FMPMU2PE.js    | main          | 350.98 kB |                89.45 kB
+styles-UF7BDDPB.css | styles        |  31.33 kB |                 6.25 kB
+
+                    | Initial total | 382.31 kB |                95.70 kB
+
+Application bundle generation complete. [3.757 seconds] - 2026-12-12T18:06:25.455Z
+
+Output location: /workspace/scratch/55c187b70d66/dev_work/final-release/apps/web/dist/home-decor
+

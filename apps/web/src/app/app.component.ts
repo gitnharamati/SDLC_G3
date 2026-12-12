@@ -1,9 +1,10 @@
+import {levelGraphic, departmentGraphic} from './catalogue-graphics';
 import { CheckoutComponent } from './checkout.component';
 import { CartService } from './cart.service';
 import { cents, filterProducts } from './storefront-rules';
-import { AfterViewInit, Component, HostListener, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, HostListener, OnDestroy, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { AdminComponent } from './admin.component';
@@ -13,7 +14,7 @@ type Filter = 'search' | 'category' | 'room' | 'minimum' | 'maximum';
 const initial = new URLSearchParams(window.location.search);
 @Component({
   selector: 'app-root', standalone: true,
-  imports: [CurrencyPipe, FormsModule, AdminComponent, CheckoutComponent], templateUrl: './app.component.html'
+  imports: [NgTemplateOutlet, CurrencyPipe, FormsModule, AdminComponent, CheckoutComponent], templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   private readonly http = inject(HttpClient);
@@ -32,6 +33,34 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   readonly quantity = signal<number | null>(1);
   readonly added = signal('');
   readonly isAdmin = ['/admin','/staff'].includes(window.location.pathname.replace(/\/$/, ''));
+  readonly isCataloguePage=window.location.pathname.replace(/\/$/,'')==='/catalogue';
+  readonly hierarchy=signal<any[]>([]);
+  readonly grouped=computed(()=>this.hierarchy().map(d=>({...d,categories:d.categories.map((c:any)=>({...c,rooms:c.subcategories.map((r:any)=>({...r,products:this.products().filter(p=>p.roomId===r.id).sort((a,b)=>Number(this.totalStock(a)===0)-Number(this.totalStock(b)===0)||a.name.localeCompare(b.name))})).filter((r:any)=>r.products.length)})).filter((c:any)=>c.rooms.length)})).filter(d=>d.categories.length));
+  graphic=levelGraphic;
+  departmentGraphic=departmentGraphic;
+  graphicFailed(event:Event){const img=event.target as HTMLImageElement;if(img.dataset['fallback'])img.hidden=true;else{img.dataset['fallback']='1';img.src=levelGraphic(0);}}
+  jumpToCategory(event:Event,id:number){event.preventDefault();const target=document.getElementById('catalogue-category-'+id);window.history.replaceState(null,'','#catalogue-category-'+id);target?.focus({preventScroll:true});target?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+  categoryCount(c:any){return c.rooms.reduce((n:number,r:any)=>n+r.products.length,0);}
+  readonly selection=signal<Record<number,{size:string;colour:string}>>({});
+  readonly selectionBusy=signal(false);readonly multiMessage=signal('');
+  private readonly selectionNoticeTimer=effect(onCleanup=>{if(this.multiMessage()){const timer=window.setTimeout(()=>this.multiMessage.set(''),7000);onCleanup(()=>window.clearTimeout(timer));}});
+  selectedCount=computed(()=>Object.keys(this.selection()).length);
+  optionsFor(p:Product,type:string){return [...new Set(p.variants.flatMap(v=>v.options.filter(o=>o.name===type).map(o=>o.value)))];}
+  toggleSelected(p:Product,event?:Event){const current={...this.selection()};if(current[p.id])delete current[p.id];else{if(this.selectedCount()>=20){if(event?.target)(event.target as HTMLInputElement).checked=false;this.multiMessage.set('You can add up to 20 items at a time.');return;}const sizes=this.optionsFor(p,'Size'),colours=this.optionsFor(p,'Colour');current[p.id]={size:sizes.length===1?sizes[0]:'',colour:colours.length===1?colours[0]:''};}this.selection.set(current);}
+  selectMultiOption(id:number,type:'size'|'colour',value:string){this.selection.update(s=>({...s,[id]:{...s[id],[type]:value}}));}
+  selectedVariant(p:Product){const s=this.selection()[p.id];return p.variants.find(v=>v.options.some(o=>o.name==='Size'&&o.value===s?.size)&&v.options.some(o=>o.name==='Colour'&&o.value===s?.colour));}
+  optionAvailable(p:Product,type:'Size'|'Colour',value:string){const s=this.selection()[p.id];return p.variants.some(v=>v.stock>0&&v.options.some(o=>o.name===type&&o.value===value)&&v.options.some(o=>o.name===(type==='Size'?'Colour':'Size')&&(!(type==='Size'?s?.colour:s?.size)||o.value===(type==='Size'?s?.colour:s?.size))));}
+  incomplete=computed(()=>this.products().filter(p=>this.selection()[p.id]&&!this.selectedVariant(p)?.stock).length);
+  async addSelected(){
+    if(this.selectionBusy()||this.incomplete()||this.cart.busy())return;
+    this.selectionBusy.set(true);this.multiMessage.set('');
+    const selected=this.products().filter(p=>this.selection()[p.id]);let count=0;const notes:string[]=[];
+    try{for(const p of selected){const v=this.selectedVariant(p);
+      if(v&&await this.cart.add(p.id,v.id,1,p.priceCents)){this.selection.update(s=>{const next={...s};delete next[p.id];return next;});count++;}
+      else notes.push(p.name+': '+this.cart.error());
+    }this.multiMessage.set(count+' items added to your cart. '+notes.join(' '));}
+    finally{this.selectionBusy.set(false);}
+  }
   readonly isCheckoutPage = window.location.pathname.replace(/\/$/, '') === '/checkout';
   readonly isProductPage = window.location.pathname.startsWith('/products/');
   private readonly productId = /^\/products\/(\d+)\/?$/.exec(window.location.pathname)?.[1];
@@ -132,7 +161,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
     this.loading.set(true); this.error.set('');
     forkJoin({ products: this.catalogue.getProducts(), catalogue: this.catalogue.getCatalogue() }).subscribe({
       next: result => {
-        this.products.set(result.products.products);
+        this.products.set(result.products.products);this.hierarchy.set(result.catalogue.departments);if(this.isCataloguePage)document.title='Catalogue | Home Décor';
         const categories = result.catalogue.departments.flatMap(d => d.categories);
         this.categories.set(categories.map(c => ({id:c.id,name:c.name})));
         this.rooms.set([...new Set(categories.flatMap(c => c.subcategories.map(r => r.name)))].sort());
@@ -229,7 +258,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
     if (item) field.value = String(item.qty);
   }
   openCart(event: Event) {
-    event.preventDefault(); this.isCartPage.set(true); this.added.set('');
+    event.preventDefault(); this.isCartPage.set(true);this.selection.set({}); this.added.set('');
     window.history.pushState(null,'','/cart'); document.title = 'Cart | Home Décor';
     window.scrollTo({top:0}); void this.cart.refresh();
   }

@@ -1,6 +1,6 @@
 # Week 8 — Catalogue, optional scope and release acceptance
 
-Prepared 2 December 2026. Baseline: main at 78e47cf. Retrospective mapping for BA/QA review; not historical approval.
+Updated 12 December 2026 against main 9799e5b, the Week 8 BA dry-run report and Increment 4 spec. Status is for the supplied branch, not a deployed release or QA approval.
 
 ## Weekly goal
 
@@ -8,17 +8,17 @@ Grouped full catalogue, graphics per level, optional multi-add, cross-browser ch
 
 ## Progress recorded
 
-This is a forward plan. The reviewed Week 8 BA folder contains a README only. The separate DEV completion package contains a grouped catalogue, fixed artwork and minimum multi-add, but delivery and independent acceptance are not confirmed. Admin graphics upload/palette is proposed for Release 2 in the BA Increment 4 document.
+The final development candidate adds the grouped catalogue, fixed artwork and minimum multi-add stretch. It also fixes DR-02/DR-03 and adds safe DR-01 diagnostics/recovery. Actual notification-provider acceptance remains pending. Admin graphics and preferred partial-add remain deferred under the BA Release 2 plan.
 
 ## Testing recorded
 
-Required evidence includes catalogue grouping/counts, minimum multi-add option gating, agreed desktop/phone browser coverage, UAT scripts and results, regression and a release decision. The BA plan lists build freeze on 13 December and UAT on 14–17 December; these are planned dates.
+Developer API, PostgreSQL and Chromium regressions are included in docs/validation/Final_*. Independent QA, other browser/physical-device checks, UAT and the release decision remain pending. The BA plan lists build freeze on 13 December and UAT on 14–17 December; no completed outcome is invented.
 
 ## Remaining work
 
 Q22 concerns deferring multi-add, Q23 covers palette instead of CSS and admin graphics deferral, and Q24 concerns fixed artwork as only partial CUS-09 coverage. Keep original graphics criteria visible until the BA approves a change. The minimum multi-add and preferred partial-add are alternatives, not two mandatory implementations.
 
-Week conclusion: Planned; optional scope decisions and final acceptance outstanding.
+Week conclusion: development candidate prepared; partial/deferred scope and final acceptance remain explicit.
 
 ## Evidence
 
@@ -35,11 +35,11 @@ The original planned week and this week’s recorded progress are separate. Repe
 
 Epic: EP-CUS. Requirement: CUS-07. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; see criterion-specific scope and evidence
 
 As a shopper, I want to browse the whole catalogue on one page, so that I can explore the complete available collection.
 
-This week: Related catalogue/multi-add code is in the prepared package. Release, independent QA and the Week 8 outcome remain unconfirmed.
+This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
 
 Acceptance criteria:
 
@@ -54,11 +54,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-CUS. Requirement: CUS-08. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; see criterion-specific scope and evidence
 
 As a shopper, I want to see the catalogue grouped by department, category and room, so that I can understand where each product belongs.
 
-This week: Related catalogue/multi-add code is in the prepared package. Release, independent QA and the Week 8 outcome remain unconfirmed.
+This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
 
 Acceptance criteria:
 
@@ -73,7 +73,7 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-CUS. Requirement: CUS-09. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Partial, fixed artwork only
 
 As a shopper, I want to see graphics assigned to each catalogue level, so that I can recognise the department, category or room visually.
 
@@ -92,11 +92,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-CUS. Requirement: CUS-16. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; see criterion-specific scope and evidence
 
 As a shopper, I want to add several selected products in one action, so that I can build my cart with fewer repeated steps.
 
-This week: Related catalogue/multi-add code is in the prepared package. Release, independent QA and the Week 8 outcome remain unconfirmed.
+This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
 
 Acceptance criteria:
 
@@ -111,11 +111,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-CUS. Requirement: CUS-17. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; see criterion-specific scope and evidence
 
 As a shopper, I want to see required options beside each selected list item, so that I can finish my choices before a multi-item add.
 
-This week: Related catalogue/multi-add code is in the prepared package. Release, independent QA and the Week 8 outcome remain unconfirmed.
+This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
 
 Acceptance criteria:
 
@@ -130,11 +130,11 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-CUS. Requirement: CUS-18. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Ready for QA; see criterion-specific scope and evidence
 
 As a shopper, I want to receive clear handling of incomplete multi-item selections, so that I can know which items still need a choice.
 
-This week: Related catalogue/multi-add code is in the prepared package. Release, independent QA and the Week 8 outcome remain unconfirmed.
+This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
 
 Acceptance criteria:
 
@@ -150,7 +150,7 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-ADM. Requirement: ADM-11. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Deferred to Release 2
 
 As a store admin, I want to assign CSS, banners and icons to catalogue levels, so that I can control the appearance of each level.
 
@@ -170,7 +170,7 @@ BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly v
 
 Epic: EP-NFR. Requirement: NFR-01. Priority: Must. Original planned week: 1–8. Reporting week: 8.
 
-Status: Planned; no weekly outcome recorded
+Status: Chromium checked; wider coverage pending
 
 As a shopper, I want to use customer flows on phone and desktop browsers, so that I can shop on my normal device.
 
@@ -185,3 +185,7 @@ AC3: Given automated Chromium checks only, when readiness is reported, then othe
 Dependencies: None beyond the shared application and test data.
 
 BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+
+## Final evidence
+
+See [all 47 baseline requirements](../../../docs/Final_Requirements_Coverage.md) and the [release closure checklist](../../../docs/Final_Release_Closure_Checklist.md). Fixed graphics are partial CUS-09; ADM-11 is deferred. Chromium checks do not establish full NFR-01 acceptance.

@@ -22,7 +22,10 @@
     "repo:prepare-week5": "node scripts/prepare-week5.mjs",
     "test:browser": "node scripts/run-browser-tests.mjs",
     "week7:check": "node scripts/check-release-settings.mjs",
-    "test:week7": "node --test apps/api/test/week7.test.js"
+    "test:week7": "node --test apps/api/test/week7.test.js",
+    "release:check": "node scripts/check-release-settings.mjs",
+    "notification:verify": "node scripts/verify-notification-providers.mjs",
+    "test:final": "node --test apps/api/test/final-release.test.js"
   },
   "devDependencies": {
     "playwright": "1.62.1"
