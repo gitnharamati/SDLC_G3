@@ -1,0 +1,3 @@
+QA Week 7 - Browser tests
+NOT RUN in the review environment: npx playwright install chromium failed (download blocked).
+The browser scenarios and the manual cases TC-W7-B01 to B18 are to be run on the local app and recorded with screenshots in Week 8.
