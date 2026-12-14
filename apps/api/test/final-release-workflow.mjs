@@ -9,7 +9,7 @@ export async function finalReleaseWorkflow(t,db){
   const order=await placeOrder(db,payload());await q('UPDATE notifications SET next_attempt_at=? WHERE order_id=?',['2000-01-01T00:00:00Z',order.id]);
   const env={RESEND_API_KEY:'private-key-do-not-print',RESEND_FROM:'team@example.com',NOTIFICATION_TEST_EMAIL:'team@example.com'};
   await deliverNotification(db,order.id,m=>sendProvider(m,env,async()=>({ok:false,status:403,json:async()=>({message:'private-key-do-not-print'})})));
-  const detail=await orderDetail(db,order.id);assert.equal(detail.notifications[0].last_result,'failed:email_credentials_or_sender');assert.ok(!JSON.stringify(detail.notifications).includes('private-key'));
+  const detail=await orderDetail(db,order.id);assert.equal(detail.notificationDiagnostics[detail.notifications[0].id],'failed:email_credentials_or_sender');assert.ok(!JSON.stringify(detail.notifications).includes('private-key'));
  });
  await t.test('DR-01: retry preserves original attempts, is audited and refuses cooldown/accepted jobs',async()=>{
   const prior={};for(const key of ['RESEND_API_KEY','RESEND_FROM','NOTIFICATION_TEST_EMAIL','NOTIFICATION_DISABLE_SEND'])prior[key]=process.env[key];

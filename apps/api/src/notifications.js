@@ -6,7 +6,7 @@ export function notificationText(order,customer,state){
  if(state==='failed')return "We couldn't send your order number. Please keep it: "+order.order_number+'. Contact the store for help.';
  return "We couldn't send your order number just now and will try again. Please keep it: "+order.order_number+'.';
 }
-class NotificationFailure extends Error { constructor(code){super(code);this.code=code;} }
+class NotificationFailure extends Error { constructor(code){super(code==='email_settings_missing'?'Email provider settings missing':code==='sms_test_settings_missing'?'Twilio test credentials and magic sender required':code);this.code=code;} }
 export async function sendProvider(message,env=process.env,request=fetch){
  if(request===fetch&&(process.env.NODE_TEST_CONTEXT||env.NOTIFICATION_DISABLE_SEND==='1'))throw new NotificationFailure('sending_disabled');
  const signal=AbortSignal.timeout(5000);
@@ -36,20 +36,20 @@ export async function deliverNotification(db,orderId,provider=sendProvider){
   return {job,orderId,notificationKey:order.attempt_id,orderNumber:order.order_number,channel:job.channel,contact:job.intended_contact,text,attempt:job.attempts+1,maxAttempts:job.max_attempts};
  });
  if(!work)return;
- let result='failed',providerId='';
- try{providerId=await provider(work);result='accepted';}catch(error){result='failed:'+ (error instanceof NotificationFailure?error.code:error?.name==='TimeoutError'?'provider_timeout':'provider_connection_failed');}
+ let result='failed',providerId='',failureCode='';
+ try{providerId=await provider(work);result='accepted';}catch(error){failureCode=(error instanceof NotificationFailure?error.code:error?.name==='TimeoutError'?'provider_timeout':'provider_connection_failed');}
  await atomic(db,async(q,lock)=>{
   const [current]=await q('SELECT * FROM notifications WHERE id=?'+lock,[work.job.id]);
   if(current.attempts!==work.attempt||current.state!=='sending')return;
   const exhausted=work.attempt>=work.maxAttempts;
-  await q('INSERT INTO notification_attempts(notification_id,attempt_no,result,provider_id,created_at) VALUES(?,?,?,?,?)',[work.job.id,work.attempt,result,providerId,now()]);
+  await q('INSERT INTO notification_attempts(notification_id,attempt_no,result,provider_id,created_at,error_code) VALUES(?,?,?,?,?,?)',[work.job.id,work.attempt,result,providerId,now(),failureCode]);
   const next=result==='accepted'||exhausted?null:new Date(Date.now()+[60000,300000,900000][(work.attempt-1)%4]).toISOString();
   await q('UPDATE notifications SET state=?,next_attempt_at=?,provider_id=? WHERE id=?',[result==='accepted'?'sent':exhausted?'failed':'pending',next,providerId,work.job.id]);
  });
 }
 export async function processNotifications(db){for(const row of await reader(db)("SELECT order_id FROM notifications WHERE state IN ('pending','sending') AND next_attempt_at<=? ORDER BY id LIMIT 20",[now()]))await deliverNotification(db,row.order_id);}
 
-export function providerReadiness(env=process.env){return {email:!!(env.RESEND_API_KEY&&env.RESEND_FROM&&env.NOTIFICATION_TEST_EMAIL),sendingEnabled:env.NOTIFICATION_DISABLE_SEND!=='1',sms:!!(/^AC[a-f0-9]{32}$/i.test(env.TWILIO_ACCOUNT_SID||'')&&env.TWILIO_AUTH_TOKEN&&env.TWILIO_FROM==='+15005550006')};}
+export function providerReadiness(env=process.env){return {email:!!(env.RESEND_API_KEY&&env.RESEND_FROM&&env.NOTIFICATION_TEST_EMAIL),sms:!!(/^AC[a-f0-9]{32}$/i.test(env.TWILIO_ACCOUNT_SID||'')&&env.TWILIO_AUTH_TOKEN&&env.TWILIO_FROM==='+15005550006')};}
 
 // Retry is explicit, authenticated and audited; never resend an accepted message.
 export async function requestNotificationRetry(db,orderId,actor){
@@ -61,7 +61,7 @@ export async function requestNotificationRetry(db,orderId,actor){
     if(job.attempts>=20)throw new OrderError('Notification retry limit reached. Check the provider log before further action.','NOTIFICATION_LIMIT',409);
     if(job.retry_requested_at && Date.now()-Date.parse(job.retry_requested_at)<60000)throw new OrderError('Wait one minute before requesting another notification retry.','NOTIFICATION_COOLDOWN',429,{retryAfter:60});
     const ready=providerReadiness();
-    if(!ready.sendingEnabled||!ready[job.channel==='email'?'email':'sms'])throw new OrderError('Configure and enable the test notification provider before retrying.','NOTIFICATION_CONFIGURATION',503);
+    if(process.env.NOTIFICATION_DISABLE_SEND==='1'||!ready[job.channel==='email'?'email':'sms'])throw new OrderError('Configure and enable the test notification provider before retrying.','NOTIFICATION_CONFIGURATION',503);
     const timestamp=now();
     await q("UPDATE notifications SET state='pending',next_attempt_at=?,max_attempts=?,retry_requested_at=?,retry_requested_by=? WHERE id=?",[timestamp,Math.min(20,job.attempts+4),timestamp,actor,job.id]);
     const [order]=await q('SELECT status FROM orders WHERE id=?',[orderId]);

@@ -5,7 +5,7 @@ if(!channels.length||channels.some(c=>!['--email','--sms'].includes(c))){console
 const state=providerReadiness();
 for(const option of new Set(channels)){
  const channel=option.slice(2);
- if(!state.sendingEnabled||!state[channel]){console.error(channel+': settings are missing or sending is disabled. Run npm.cmd run release:check.');process.exitCode=1;continue;}
+ if(!(process.env.NOTIFICATION_DISABLE_SEND!=='1')||!state[channel]){console.error(channel+': settings are missing or sending is disabled. Run npm.cmd run release:check.');process.exitCode=1;continue;}
  const label='VERIFY-'+Date.now();
  try{
   const id=await sendProvider({channel,contact:channel==='sms'?'5005550006':process.env.NOTIFICATION_TEST_EMAIL,orderId:label,orderNumber:label,text:'Home Décor sandbox configuration check '+label+'. Test message. No payment was taken.'});

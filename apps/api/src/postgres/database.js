@@ -59,6 +59,7 @@ export async function openPostgres(connectionString) {
       }
       if(!(await client.query('SELECT 1 FROM schema_migrations WHERE version=6')).rowCount){await client.query(readFileSync(new URL('./006-release-completion.sql',import.meta.url),'utf8'));await client.query('INSERT INTO schema_migrations VALUES(6)');}
       if(!(await client.query('SELECT 1 FROM schema_migrations WHERE version=7')).rowCount){await client.query(readFileSync(new URL('./007-notification-recovery.sql',import.meta.url),'utf8'));await client.query('INSERT INTO schema_migrations VALUES(7)');}
+      if(!(await client.query('SELECT 1 FROM schema_migrations WHERE version=8')).rowCount){await client.query(readFileSync(new URL('./008-notification-diagnostics.sql',import.meta.url),'utf8'));await client.query('INSERT INTO schema_migrations VALUES(8)');}
       const seeded = (await client.query('SELECT 1 FROM seed_versions WHERE version = 1')).rowCount;
       if (!seeded) {
         const occupied = (await client.query('SELECT 1 FROM departments LIMIT 1')).rowCount;

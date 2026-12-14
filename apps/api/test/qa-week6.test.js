@@ -2,6 +2,8 @@
 // Independent of the developer's tests. Uses disposable in-memory databases and loopback servers.
 // Tests marked todo describe open items from the BA build clarifications (BC-1 to BC-18); they report as TODO,
 // not as failures, and start passing when the developer changes the behaviour.
+// Week 7 maintenance by QA: the eight items fixed in the Week 7 package (BC-2, 3, 4, 6, 8, 10, 11, 13) are now ordinary tests;
+// TC-W6-34 reads status and payment flag from the staff detail because CK-07 removed them from the shopper response.
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -76,7 +78,7 @@ test('TC-W6-04 (BC-2) province, postal code, email and mobile messages use the s
   assert.equal(noPeriod(f.mobile), 'Enter a 10-digit mobile number');
 });
 
-test('TC-W6-05 (BC-2) full name, street address and city messages use the specified wording', { todo: 'BC-2: messages still say "Enter a valid ..." with a length hint' }, async () => {
+test('TC-W6-05 (BC-2) full name, street address and city messages use the specified wording', async () => {
   const f = await problems({ fullName: '', address1: '', city: '' });
   assert.equal(noPeriod(f.fullName), 'Enter your full name');
   assert.equal(noPeriod(f.address1), 'Enter your street address');
@@ -89,7 +91,7 @@ test('TC-W6-06 (US-CUS-20 AC3, BC-3) email or mobile is required; either one alo
   assert.equal(await problems({ email: '', mobile: '416 555 0123' }), null);
 });
 
-test('TC-W6-07 (BC-3) the "no email or mobile" message says an order number will be sent', { todo: 'BC-3: wording is "Enter an email or a 10-digit mobile number."' }, async () => {
+test('TC-W6-07 (BC-3) the "no email or mobile" message says an order number will be sent', async () => {
   assert.equal(noPeriod((await problems({ email: '', mobile: '' })).email), 'Enter an email or a mobile number so we can send your order number');
 });
 
@@ -98,7 +100,7 @@ test('TC-W6-08 (BC-4) mobile numbers: spaces, dashes and brackets are removed; l
   for (const mobile of ['416555012', '41655501234', '416-555-01AB', '++4165550123']) assert.ok((await problems({ mobile }))?.mobile, `${mobile} refused`);
 });
 
-test('TC-W6-09 (BC-4) the first digit of a mobile number must be 2 to 9', { todo: 'BC-4: 1234567890 and 0165550123 are still accepted' }, async () => {
+test('TC-W6-09 (BC-4) the first digit of a mobile number must be 2 to 9', async () => {
   for (const mobile of ['123 456 7890', '016 555 0123']) assert.ok((await problems({ mobile }))?.mobile, `${mobile} should be refused`);
 });
 
@@ -143,7 +145,7 @@ test('TC-W6-13 (US-CUS-21 AC2) 25 simultaneous orders get 25 different numbers; 
   assert.equal(stock(db, 1), 75);
 });
 
-test('TC-W6-14 (BC-8, D18) the order date is the date in Toronto, not UTC', { todo: 'BC-8: the date is taken from the UTC timestamp, so orders after 7 p.m. Toronto time get the next day' }, async () => {
+test('TC-W6-14 (BC-8, D18) the order date is the date in Toronto, not UTC', async () => {
   const db = openDatabase(':memory:');
   mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-15T02:30:00Z') }); // 9:30 p.m. Toronto on 14 Dec 2026
   try { assert.match((await placeOrder(db, body())).orderNumber, /^HD-261214-\d{4,}$/); } finally { mock.timers.reset(); }
@@ -164,7 +166,7 @@ test('TC-W6-16 (BC-10) the same attempt with different details is refused and ch
   assert.equal(stock(db, 1), 11); assert.equal(count(db, 'orders'), 1);
 });
 
-test('TC-W6-17 (BC-10) the reuse message says the checkout was already used', { todo: 'BC-10: wording still says "This checkout attempt already belongs to another order."' }, async () => {
+test('TC-W6-17 (BC-10) the reuse message says the checkout was already used', async () => {
   const db = openDatabase(':memory:'); const first = body(); await placeOrder(db, first);
   await assert.rejects(placeOrder(db, { ...first, lines: [line(1, 3)] }), e => e.message === 'This checkout was already used for another order. Reload the page to start again.');
 });
@@ -300,31 +302,30 @@ test('TC-W6-32 (BC-11) the 41st checkout request in a minute gets 429, even for 
   assert.equal(last.status, 429); assert.equal((await last.json()).code, 'CHECKOUT_REQUEST_LIMIT'); assert.ok(Number(last.headers.get('retry-after')) > 0);
 });
 
-test('TC-W6-33 (BC-11) the five-orders limit is a server setting (50 on the UAT site)', { todo: 'BC-11: the limit is written into orders.js as accepted_orders<5' }, () => {
+test('TC-W6-33 (BC-11) the five-orders limit is a server setting (50 on the UAT site)', () => {
   assert.ok(!/accepted_orders\s*<\s*5/.test(ordersSource), 'limit should come from a setting');
 });
 
 // ---------- payment, confirmation, delivery wording ----------
 test('TC-W6-34 (BC-12, D17) when payment is not completed the order stays Received and stock stays reduced; a manual check can settle it', async () => {
-  const db = openDatabase(':memory:'); const savedUnpaid = await placeOrder(db, body(), 'always_not_paid');
-  const unpaid = await orderDetail(db, savedUnpaid.id);
-  assert.equal(unpaid.status, 'Received'); assert.equal(unpaid.paymentFlag, 'Payment not completed'); assert.equal(stock(db, 1), 11);
-  const savedOutage = await placeOrder(db, body(), 'error');
-  const outage = await orderDetail(db, savedOutage.id); assert.equal(outage.status, 'Received'); assert.equal(outage.paymentFlag, 'Payment check pending'); assert.equal(stock(db, 1), 10);
+  const db = openDatabase(':memory:'); const unpaid = await placeOrder(db, body(), 'always_not_paid');
+  // Week 7 (CK-07): status and payment flag are no longer in the shopper response, so read them from the staff detail.
+  const u = await orderDetail(db, unpaid.id); assert.equal(u.status, 'Received'); assert.equal(u.paymentFlag, 'Payment not completed'); assert.equal(stock(db, 1), 11);
+  const outage = await placeOrder(db, body(), 'error'); const o = await orderDetail(db, outage.id); assert.equal(o.status, 'Received'); assert.equal(o.paymentFlag, 'Payment check pending'); assert.equal(stock(db, 1), 10);
   await settlePayment(db, outage.id, 'always_paid', true);
   assert.equal((await orderDetail(db, outage.id)).status, 'Paid');
 });
 
-test('TC-W6-35 (BC-13) the shopper confirmation does not show the order status or payment flag', { todo: 'BC-13: the confirmation page prints "Status: ..." and the payment flag' }, async () => {
+test('TC-W6-35 (BC-13) the shopper confirmation does not show the order status or payment flag', async () => {
   const order = await placeOrder(openDatabase(':memory:'), body());
   assert.ok(!('status' in order) && !('paymentFlag' in order)); assert.ok(!/Status:/.test(html));
 });
 
-test('TC-W6-36 (BC-6, D16) the checkout summary says "Delivery: $0.00 (no delivery charge on test orders)"', { todo: 'BC-6: checkout still says "Delivery: Calculated at checkout."' }, () => {
+test('TC-W6-36 (BC-6, D16) the checkout summary says "Delivery: $0.00 (no delivery charge on test orders)"', () => {
   assert.ok(html.includes('Delivery: $0.00'));
 });
 
-test('TC-W6-37 (BC-14) the confirmation says where the order number was sent', { todo: 'BC-14: email and SMS notification are not connected yet' }, async () => {
+test('TC-W6-37 (BC-14) the confirmation says where the order number was sent', { todo: 'BC-14/CK-08: no provider settings in this environment, so no message is accepted; needs real Resend and Twilio test evidence (Week 7 TC-W7-39 covers the wording with a mock)' }, async () => {
   const order = await placeOrder(openDatabase(':memory:'), body());
   assert.match(order.notification, /^We sent your order number/);
 });

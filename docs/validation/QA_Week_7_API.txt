@@ -1,0 +1,179 @@
+QA Week 7 - API test evidence (Romit Tejani, QA)
+Date: 2026-12-11. Environment: Linux review environment, Node v22.23.5, npm 10.9.9, packages from npm ci. Disposable in-memory SQLite databases. No external network calls.
+Build under test: Week 7 developer package (feat/week-7-order-workflow, base main 70cd2c2) as received in SDLC_G3-main zip; no .git folder, so no commit hash.
+
+## qa-week7.test.js (new)
+(node:973) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-W7-01 (US-ADM-15 AC2) every staff order, contest and catalogue request is refused without a session, and no customer data leaks (374.850078ms)
+✔ TC-W7-02 (US-ADM-15 AC1) a signed-in admin sees order number, items, customer details and status in the list and the detail (237.359988ms)
+✔ TC-W7-03 (CK-07, NT-6) the shopper response and the recovery response hold no staff data and mask the contact (222.597156ms)
+✔ TC-W7-04 (US-ADM-16 AC1, AC2; US-ADM-17 AC1, AC2; ST-1, ST-6) an order runs E1 to E7 in order, one admin event at a time, with actor and note in the history (224.858897ms)
+✔ TC-W7-05 (US-ADM-17 AC3; ST-2, ST-5) skipping a step is refused with WRONG_EVENT and nothing changes (217.36094ms)
+✔ TC-W7-06 (ST-3, US-ADM-18) E1, E2 and unknown events cannot be sent by an admin; there is no request that sets a status directly (246.481747ms)
+✔ TC-W7-07 (CP-11 / ST-7) a stale or missing expected status is refused with STATUS_CHANGED (238.939153ms)
+✔ TC-W7-08 notes: up to 200 characters kept (trimmed), 201 refused, no change on refusal (219.468102ms)
+✔ TC-W7-09 (ST-7, AC-20-8 style) two admins recording the same event at once: one is applied, the other gets STATUS_CHANGED (249.147578ms)
+✔ TC-W7-10 (ST-1) Delivered to customer is final: no next event; an event is refused and nothing changes (229.282266ms)
+✖ TC-W7-11 (ST-5 message table) refusal wording matches the specification (226.61459ms) # CK-09: ORDER_COMPLETE, CONTEST_OPEN number and STATUS_CHANGED wording differ from the specification
+✔ TC-W7-12 (US-ADM-19 AC1, PS-3) always_paid: Paid, one E2 by System with a SIM- reference, one attempt for the exact total (8.019548ms)
+✔ TC-W7-13 (US-ADM-19 AC2, PS-4, BC-12) always_not_paid: never Paid, flag "Payment not completed", stock stays reduced, a manual re-check does not mark Paid (6.607994ms)
+✔ TC-W7-14 (PS-5) error mode: flag "Payment check pending", retries 1 minute apart, 4 attempts in all, then manual check; never Paid by error (7.123438ms)
+✔ TC-W7-15 (PS-6) production refuses every mode except always_paid; the app also refuses to start with it (5.851515ms)
+✔ TC-W7-16 (US-ADM-19 AC3) no real money moves: no network call in any payment mode and no payment gateway in the order code (8.897308ms)
+✔ TC-W7-17 (AC-20-1, US-ADM-20 AC1) raising a contest saves requested status, reason, raiser and original status; the list shows it with a C- number, age and count (237.646641ms)
+✔ TC-W7-18 (CP-2, AC-20-3) refusals when raising: 9 or 501 characters, same status, unknown status, unknown order; stale status (247.348594ms)
+✔ TC-W7-19 (CP-5) one open contest per order, even from the other admin; wording names the number (217.433736ms)
+✔ TC-W7-20 (AC-20-4, US-ADM-20 AC2, CP-3) the raiser cannot approve or reject their own contest; the contest stays Open and the status is unchanged (212.223421ms)
+✔ TC-W7-21 (AC-20-5, AC-20-13, US-ADM-20 AC3, CP-8) approval by the other admin: status changes, history names contest, both admins, reason and note; stock and payment records unchanged; next event resumes (256.124952ms)
+✔ TC-W7-22 (US-ADM-20 AC3, CP-9) rejection keeps the status and the contest on record; a note is needed, an approval note is optional (229.193242ms)
+✖ TC-W7-23 (spec NOTE_REQUIRED) rejecting needs a note; the wording and the minimum length match the specification (219.971211ms) # CK-10: message says "10 to 500 characters"; the specification asks only for "a note explaining why" and gives its own wording
+✔ TC-W7-24 (AC-20-7, CP-7) only the raiser can withdraw; withdrawal keeps the status, records the history and resumes events; nobody can act on a closed contest (216.613652ms)
+✔ TC-W7-25 (AC-20-2, ST-5, CP-4) an open contest pauses events and automatic payment checks; resolving it resumes both (229.313149ms)
+✔ TC-W7-26 (AC-20-8, CP-10) two reviews of the same contest at once: one applied, the other CONTEST_CLOSED; approve and reject cannot both win (459.582415ms)
+✔ TC-W7-27 (AC-20-10, D12) a delivered order can be reopened by an approved contest and the delivery button comes back (204.136647ms)
+✔ TC-W7-28 (AC-20-11, D13, CP-13) a contest to Paid settles a "Payment not completed" order: flag cleared, attempts unchanged, history says which flag was cleared, next event E3 (216.529515ms)
+forced failure
+✔ TC-W7-29 (AC-20-12, CP-4) a failure inside approval rolls back both the contest and the order (204.658512ms)
+✔ TC-W7-30 (CP-14) open contests are listed oldest first with their age in days (215.881906ms)
+✔ TC-W7-31 (AC-20-13, ST-6) history lines are append-only: every approved, rejected and withdrawn contest stays on the order (215.88029ms)
+✖ TC-W7-32 (BC-13, D13) a contest that puts a Paid order back to Received leaves it with a way to settle payment (205.374768ms) # CK-11: after approval to Received no payment flag or retry is set, so the page offers no "Check payment again" and the order is stuck at Received
+✔ TC-W7-33 (D7) two accounts have separate sessions: names in /session, independent logout, one wrong password does not affect the other (524.361702ms)
+✔ TC-W7-34 invalid account settings disable admin access completely (fail closed): short password, duplicate names, empty list, bad JSON, too many (573.755107ms)
+✔ TC-W7-35 cookie flags and the legacy single-account setting (383.331097ms)
+(node:973) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+✔ TC-W7-36 (idle sessions, 30 minutes) polling /session never extends a session; real staff requests do (285.940847ms)
+✔ TC-W7-37 (NT-2, NT-1) one queued notification per order: email when an email is given (even with a mobile), SMS only without an email; the order is saved whatever happens (9.325232ms)
+✔ TC-W7-38 (NT-4, NT-5) with no provider configured the order is saved, the first attempt is recorded as failed, and the confirmation says it will try again (6.839909ms)
+✔ TC-W7-39 (NT-4 table) an accepted email or SMS shows the specified confirmation wording with the contact masked (7.51841ms)
+✔ TC-W7-40 (NT-5, US-CUS-24 AC3) failures are retried after 1, 5 and 15 minutes, four attempts in all, then it stops as failed; the order is never changed; not-yet-due work is not sent (7.594125ms)
+✔ TC-W7-41 (NT-6) the message holds the order number, items, total and test line, never the delivery address; SMS under 160 characters (7.198814ms)
+✔ TC-W7-42 (NT-7, D11) Resend: every email goes to the team test inbox, never the shopper; stable idempotency key; refusal and unconfirmed answers count as failures (0.696831ms)
+✔ TC-W7-43 (NT-7) Twilio: test credentials and the magic sender +15005550006 only; accepted only with a message id; body under 160 (0.606662ms)
+✔ TC-W7-44 (D11, no outside traffic from tests) the real provider function refuses to call out under the test runner or with NOTIFICATION_DISABLE_SEND=1 (0.152272ms)
+✔ TC-W7-45 (NT-5 durable) a queued notification survives a restart (file database) and the retry resumes from the saved attempt count (24.180468ms)
+✔ TC-W7-46 two workers claiming the same notification send it once (36.322903ms)
+✔ TC-W7-47 (US-CUS-24 AC3) staff see notification channel, state, attempts and provider reference, and the provider status, but never a secret (226.253029ms)
+✔ TC-W7-48 npm run week7:check exits 1 and says what is missing; with every setting present it exits 0; secrets are never printed (96.851314ms)
+✔ TC-W7-49 (CK-04, BC-8) order dates use Toronto time across midnight, daylight saving and new year (1.421749ms)
+✔ TC-W7-50 (CK-04) an order placed at 9:30 p.m. Toronto time on 14 December is numbered with 14 December (7.375641ms)
+✔ TC-W7-51 (CK-06, BC-11) five orders per network per 15 minutes by default; 50 with CHECKOUT_ORDERS_PER_WINDOW=50; other networks and saved retries are not counted (124.729246ms)
+✔ TC-W7-52 (CK-06) a wrong limit setting fails safe: no order is saved and no stock is taken; the message does not name the setting value (27.568677ms)
+✔ TC-W7-53 add and rename department, category and room: needs a session, trims names, audits the actor, refuses duplicates under the same parent only, keeps product placement (243.631966ms)
+✔ TC-W7-54 (ST-4, AC-20-2) the order page offers only the next event button; contest review buttons depend on who raised it; paused orders say why (0.355838ms)
+✔ TC-W7-55 (OBS-21) the "Check saved order" button is shown only for a lost connection or a server error, and the draft is kept in the tab only and cleared after the order (0.085782ms)
+✖ TC-W7-56 (OBS-22) a contest has one number format everywhere: C-0001, not C-1 (0.282429ms) # OBS-22: the order page prints C-{{c.id}} (C-1) while the contests list and the refusal messages use C-0001
+ℹ tests 56
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 4
+ℹ duration_ms 9359.293174
+
+✖ failing tests:
+
+test at apps/api/test/qa-week7.test.js:176:1
+✖ TC-W7-11 (ST-5 message table) refusal wording matches the specification (226.61459ms) # CK-09: ORDER_COMPLETE, CONTEST_OPEN number and STATUS_CHANGED wording differ from the specification
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'WRONG_EVENT'
+  - 'ORDER_COMPLETE'
+  
+      at TestContext.<anonymous> (file:///home/claude/SDLC_G3-main/apps/api/test/qa-week7.test.js:179:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'WRONG_EVENT',
+    expected: 'ORDER_COMPLETE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/api/test/qa-week7.test.js:286:1
+✖ TC-W7-23 (spec NOTE_REQUIRED) rejecting needs a note; the wording and the minimum length match the specification (219.971211ms) # CK-10: message says "10 to 500 characters"; the specification asks only for "a note explaining why" and gives its own wording
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Add a note of 10 to 500 characters explaining the rejection.'
+  - 'Add a note explaining why you are rejecting this contest.'
+  
+      at TestContext.<anonymous> (file:///home/claude/SDLC_G3-main/apps/api/test/qa-week7.test.js:288:144)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Add a note of 10 to 500 characters explaining the rejection.',
+    expected: 'Add a note explaining why you are rejecting this contest.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/api/test/qa-week7.test.js:362:1
+✖ TC-W7-32 (BC-13, D13) a contest that puts a Paid order back to Received leaves it with a way to settle payment (205.374768ms) # CK-11: after approval to Received no payment flag or retry is set, so the page offers no "Check payment again" and the order is stuck at Received
+  AssertionError [ERR_ASSERTION]: staff can move this order on, and the page shows how
+      at TestContext.<anonymous> (file:///home/claude/SDLC_G3-main/apps/api/test/qa-week7.test.js:365:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at apps/api/test/qa-week7.test.js:572:1
+✖ TC-W7-56 (OBS-22) a contest has one number format everywhere: C-0001, not C-1 (0.282429ms) # OBS-22: the order page prints C-{{c.id}} (C-1) while the contests list and the refusal messages use C-0001
+  AssertionError [ERR_ASSERTION]: order page uses c.number
+      at TestContext.<anonymous> (file:///home/claude/SDLC_G3-main/apps/api/test/qa-week7.test.js:573:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+## qa-week6.test.js after Week 7 maintenance
+  
+  "We couldn't send your order number just now and will try again. Please keep it: HD-261211-0001."
+  
+      at TestContext.<anonymous> (file:///home/claude/SDLC_G3-main/apps/api/test/qa-week6.test.js:330:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "We couldn't send your order number just now and will try again. Please keep it: HD-261211-0001.",
+    expected: /^We sent your order number/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+## Whole suite: npm test (apps/api/test/*.test.js)
+not ok 102 - TC-REPO-01 BUG-04 and OBS-10: SQLite files are ignored and the stray files are gone
+not ok 147 - TC-W6-37 (BC-14) the confirmation says where the order number was sent # TODO BC-14/CK-08: no provider settings in this environment, so no message is accepted; needs real Resend and Twilio test evidence (Week 7 TC-W7-39 covers the wording with a mock)
+not ok 168 - TC-W7-11 (ST-5 message table) refusal wording matches the specification # TODO CK-09: ORDER_COMPLETE, CONTEST_OPEN number and STATUS_CHANGED wording differ from the specification
+not ok 180 - TC-W7-23 (spec NOTE_REQUIRED) rejecting needs a note; the wording and the minimum length match the specification # TODO CK-10: message says "10 to 500 characters"; the specification asks only for "a note explaining why" and gives its own wording
+not ok 189 - TC-W7-32 (BC-13, D13) a contest that puts a Paid order back to Received leaves it with a way to settle payment # TODO CK-11: after approval to Received no payment flag or retry is set, so the page offers no "Check payment again" and the order is stuck at Received
+not ok 213 - TC-W7-56 (OBS-22) a contest has one number format everywhere: C-0001, not C-1 # TODO OBS-22: the order page prints C-{{c.id}} (C-1) while the contests list and the refusal messages use C-0001
+# tests 276
+# pass 270
+# fail 1
+# skipped 0
+# todo 5
+TC-REPO-01 (qa-week5.test.js) needs a Git checkout; without .git it fails. In a copy with git init it passes: 22 of 22.
