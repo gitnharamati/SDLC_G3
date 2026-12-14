@@ -1,0 +1,137 @@
+QA Week 8 - API test evidence (Romit Tejani, QA)
+Date: 2026-12-14. Environment: Linux review environment, Node v22.23.5, npm 10.9.9, packages from npm ci, web build present. Disposable in-memory SQLite databases. NOTIFICATION_DISABLE_SEND=1 for the whole run. No external network calls.
+Build under test: Week 8 final development candidate (feat/final-development-completion, base main 9799e5b) as received in the SDLC_G3-main zip; no .git folder, so no commit hash.
+
+## qa-week8.test.js (new)
+(node:1101) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TC-W8-01 the retry route needs a staff session and the admin header; an unknown order is 404 (293.107295ms)
+✔ TC-W8-02 retry is refused (and nothing changes) while settings are missing, while sending is blocked, after the provider accepted, and while an attempt runs (239.83678ms)
+✔ TC-W8-03 a retry queues a new bounded cycle, keeps earlier attempts, records the actor, and is rate limited to one a minute and 20 attempts in all (192.877964ms)
+✔ TC-W8-04 the retry cycle sends at most the new attempts, then stops as failed; an accepted answer ends it and is never resent (12.690899ms)
+✔ TC-W8-05 (DR-01 diagnostics) failure codes are safe, specific and saved per attempt: settings, rejected credentials, rate limit, provider error, timeout, connection (18.128804ms)
+✔ TC-W8-06 staff see the last result code and never a secret, a response body or the shopper contact; accepted orders show no retry control (197.092279ms)
+✔ TC-W8-07 the idempotency key is the same for every attempt of one order (safe retries), whichever cycle sends it (7.427263ms)
+✖ TC-W8-08 (CK-12) a staff retry requested after attempt 1 or 2 gets every later attempt recorded, with no error from the retry schedule (11.269931ms) # CK-12: retry cycles use (attempt-1)%4 as the delay index, so when attempts is not a multiple of 4 the 4th attempt after the retry computes an invalid date, throws, and its result is lost
+✔ TC-W8-10 migrations 007 and 008 add the recovery and diagnostic columns with safe defaults and keep existing orders, stock and notifications across a restart (6.944056ms)
+✔ TC-W8-11 release scripts: release:check exits 1 and says what is wrong (including blocked sending); notification:verify refuses without settings and prints no secret (181.930231ms)
+✖ TC-W8-12 (OBS-23) release:check also reports a wrong CHECKOUT_ORDERS_PER_WINDOW (26.401405ms) # OBS-23: the check prints the value but does not fail for 0, abc or 1001, which make every checkout return 503
+✔ TC-W8-13 (DR-02) a refused second event keeps the refusal visible while the latest order loads; success text clears; empty notes leave no stray separator (0.239294ms)
+✔ TC-W8-14 (DR-02, server side) the second of two same-event requests gets 409 with the specification message and exactly one history line is kept (195.102192ms)
+✔ TC-W8-15 (DR-03) a sold-out cart line keeps the requested quantity, pays nothing, and carries one message; a partly available line is trimmed with one message (193.737868ms)
+✔ TC-W8-16 (DR-03, server side) the order is still refused for a sold-out or over-quantity line: no order, no stock change (199.303108ms)
+✔ TC-W8-17 (DR-03) a price change is announced once per line and forgotten when the cart is emptied (0.544935ms)
+✔ TC-W8-18 (CUS-07 AC1, CUS-08 AC1, AC2) the page built from the public data lists every visible product exactly once, under its own department, category and room, sold-out last (208.696436ms)
+✔ TC-W8-19 (CUS-07 AC2) a hidden product is not in the public data the page uses, and a new empty department, category or room adds no empty heading (186.625822ms)
+✔ TC-W8-20 (CUS-08) renaming a room is shown on the page without moving its products (201.915869ms)
+✔ TC-W8-21 (CUS-07, CUS-08) the page: route, nav link, one h1, h2/h3/h4 levels, counts, jump links with focus, reduced motion, states, hidden for staff (0.436291ms)
+(node:1101) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/w8/SDLC_G3-main/apps/web/src/app/catalogue-graphics.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/claude/w8/SDLC_G3-main/apps/web/package.json.
+✔ TC-W8-22 the server serves the app for /catalogue (a direct visit or reload) when the web build exists (175.332406ms)
+✔ TC-W8-23 (CUS-09 AC1, AC2) fixed artwork per department and category, room override, a fallback for anything missing; every file exists and is a plain SVG (26.406521ms)
+✔ TC-W8-24 (CUS-09 AC2) a broken image is replaced once by the fallback and then hidden, so the page never shows a broken icon; banners have a bounded height and alt text, icons are hidden from screen readers (0.28402ms)
+✔ TC-W8-25 (ADM-11, Q23, Q24) admin graphics are deferred: no endpoint saves CSS, banners or icons, and the coverage document says so (209.594241ms)
+✔ TC-W8-26 (observation OBS-24) a department or category made with the Week 7 tools shows the living-room artwork as its banner (0.17909ms)
+✔ TC-W8-27 (CUS-16, CUS-17, CUS-18) select, per-card Size and Colour with guidance, selected values visible, Add selected disabled until complete, sold-out items cannot be selected, 20 items at most (0.194733ms)
+✔ TC-W8-28 (CUS-16 AC2, CUS-18 AC2) one unit of each chosen product is added through the normal cart check; a refused item stays selected and is named; the message goes away by itself or by the close button (0.079421ms)
+✔ TC-W8-29 (CUS-16 AC2) the server refuses a sold-out choice: it is not added and the answer names the problem (167.541997ms)
+✖ TC-W8-30 (CK-13) the result message reads correctly for one item and for none: "1 item added", not "1 items added" (0.278499ms) # CK-13: the message is built as count+" items added to your cart." with no singular form, so one item reads "1 items added to your cart."
+✔ TC-W8-31 the final coverage list has all 47 baseline requirements, each with story, status and evidence; nothing partial or deferred is shown as Done (3.812902ms)
+✔ TC-W8-32 TODO reconciliation: the markers in the API test files are exactly the open findings in the Week 7 and Week 8 bug logs (0.872099ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 3
+ℹ duration_ms 3153.777217
+
+✖ failing tests:
+
+test at apps/api/test/qa-week8.test.js:138:1
+✖ TC-W8-08 (CK-12) a staff retry requested after attempt 1 or 2 gets every later attempt recorded, with no error from the retry schedule (11.269931ms) # CK-12: retry cycles use (attempt-1)%4 as the delay index, so when attempts is not a multiple of 4 the 4th attempt after the retry computes an invalid date, throws, and its result is lost
+  AssertionError [ERR_ASSERTION]: Got unwanted rejection.
+  Actual message: "Invalid time value"
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///home/claude/w8/SDLC_G3-main/apps/api/test/qa-week8.test.js:141:42)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: RangeError: Invalid time value
+        at Date.toISOString (<anonymous>)
+        at file:///home/claude/w8/SDLC_G3-main/apps/api/src/notifications.js:46:113
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async atomic (file:///home/claude/w8/SDLC_G3-main/apps/api/src/order-store.js:24:52)
+        at async deliverNotification (file:///home/claude/w8/SDLC_G3-main/apps/api/src/notifications.js:41:2)
+        at async waitForActual (node:assert:644:5)
+        at async Function.doesNotReject (node:assert:787:33)
+        at async TestContext.<anonymous> (file:///home/claude/w8/SDLC_G3-main/apps/api/test/qa-week8.test.js:141:42)
+        at async Test.run (node:internal/test_runner/test:1054:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:744:7),
+    expected: undefined,
+    operator: 'doesNotReject',
+    diff: 'simple'
+  }
+
+test at apps/api/test/qa-week8.test.js:164:1
+✖ TC-W8-12 (OBS-23) release:check also reports a wrong CHECKOUT_ORDERS_PER_WINDOW (26.401405ms) # OBS-23: the check prints the value but does not fail for 0, abc or 1001, which make every checkout return 503
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/claude/w8/SDLC_G3-main/apps/api/test/qa-week8.test.js:166:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/api/test/qa-week8.test.js:275:1
+✖ TC-W8-30 (CK-13) the result message reads correctly for one item and for none: "1 item added", not "1 items added" (0.278499ms) # CK-13: the message is built as count+" items added to your cart." with no singular form, so one item reads "1 items added to your cart."
+  AssertionError [ERR_ASSERTION]: singular wording is handled
+      at TestContext.<anonymous> (file:///home/claude/w8/SDLC_G3-main/apps/api/test/qa-week8.test.js:276:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+## Whole suite: npm test (apps/api/test/*.test.js)
+not ok 104 - TC-REPO-01 BUG-04 and OBS-10: SQLite files are ignored and the stray files are gone
+not ok 149 - TC-W6-37 (BC-14) the confirmation says where the order number was sent # TODO BC-14/CK-08: no provider settings in this environment, so no message is accepted; needs real Resend and Twilio test evi
+not ok 170 - TC-W7-11 (ST-5 message table) refusal wording matches the specification # TODO CK-09: ORDER_COMPLETE, CONTEST_OPEN number and STATUS_CHANGED wording differ from the specification
+not ok 182 - TC-W7-23 (spec NOTE_REQUIRED) rejecting needs a note; the wording and the minimum length match the specification # TODO CK-10: message says "10 to 500 characters"; the specification asks only for "
+not ok 191 - TC-W7-32 (BC-13, D13) a contest that puts a Paid order back to Received leaves it with a way to settle payment # TODO CK-11: after approval to Received no payment flag or retry is set, so the page 
+not ok 215 - TC-W7-56 (OBS-22) a contest has one number format everywhere: C-0001, not C-1 # TODO OBS-22: the order page prints C-{{c.id}} (C-1) while the contests list and the refusal messages use C-0001
+not ok 223 - TC-W8-08 (CK-12) a staff retry requested after attempt 1 or 2 gets every later attempt recorded, with no error from the retry schedule # TODO CK-12: retry cycles use (attempt-1)%4 as the delay inde
+not ok 226 - TC-W8-12 (OBS-23) release:check also reports a wrong CHECKOUT_ORDERS_PER_WINDOW # TODO OBS-23: the check prints the value but does not fail for 0, abc or 1001, which make every checkout return 503
+not ok 244 - TC-W8-30 (CK-13) the result message reads correctly for one item and for none: "1 item added", not "1 items added" # TODO CK-13: the message is built as count+" items added to your cart." with no s
+# tests 313
+# pass 304
+# fail 1
+# skipped 0
+# todo 8
+TC-REPO-01 (qa-week5.test.js) needs a Git checkout; without .git it fails. In a copy with git init it passes:
+# pass 22
+# fail 0

@@ -1,0 +1,4 @@
+QA Week 8 - Browser tests
+NOT RUN in the review environment: npx playwright install chromium fails here (download blocked).
+The developer reports 18 final release browser scenarios passed (docs/validation/Final_Browser.txt). QA did not reproduce them.
+Browser cases TC-263 to TC-280 (carried from Week 7) and TC-331 to TC-347 are to be run on the local app with screenshots; see QA_Test_Plan_and_Results_Final_Week8.xlsx.
