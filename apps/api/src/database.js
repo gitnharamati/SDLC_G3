@@ -41,6 +41,8 @@ function migrateDatabase(db) {
       db.exec('PRAGMA user_version = 5');
     }
     if(db.prepare('PRAGMA user_version').get().user_version<6){db.exec(readFileSync(new URL('./migrations/006-release-completion.sql',import.meta.url),'utf8'));db.exec('PRAGMA user_version = 6');}
+    if(db.prepare('PRAGMA user_version').get().user_version<7){db.exec(readFileSync(new URL('./migrations/007-notification-recovery.sql',import.meta.url),'utf8'));db.exec('PRAGMA user_version = 7');}
+    if(db.prepare('PRAGMA user_version').get().user_version<8){db.exec(readFileSync(new URL('./migrations/008-notification-diagnostics.sql',import.meta.url),'utf8'));db.exec('PRAGMA user_version = 8');}
     db.exec('COMMIT');
   } catch (error) {
     db.exec('ROLLBACK');

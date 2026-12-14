@@ -41,3 +41,7 @@ PRs 6 and 7 were merged into main. Nir confirmed the live upload and redeploymen
 ## Week 7
 
 [Week 7 developer work](Dev%20-%20Week%207%20report/README.md) — order contests, notifications, checkout corrections and QA handover.
+
+## Final development candidate, 12 December
+
+[Week 8 report and handover](Dev%20-%20Week%208%20report/README.md) include catalogue work, dry-run corrections, requirement coverage and remaining release gates.

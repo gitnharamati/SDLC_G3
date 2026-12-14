@@ -2,7 +2,7 @@
 <header id="page-top" class="site-header" tabindex="-1">
   <a class="wordmark" href="/" aria-label="Home Décor home"><span class="brand-mark" aria-hidden="true">✦</span><span>Home Décor<small>EVERYDAY COMFORT</small></span></a>
   @if (!isAdmin) { <form class="header-search" (ngSubmit)="submitSearch(headerQuery.value)"><label class="visually-hidden" for="header-search">Search products</label><input #headerQuery id="header-search" name="search" type="search" minlength="2" [value]="search()" (input)="clearSearchMessage()" [attr.aria-invalid]="searchError() ? 'true' : null" [attr.aria-describedby]="searchError() ? 'search-popup-message' : null" placeholder="Search products"><button type="submit">Search</button></form> }
-  <nav aria-label="Main navigation"><a [href]="shopLink()" [attr.aria-current]="!isAdmin && !isProductPage && !isCartPage() && !isCheckoutPage ? 'page' : null">Shop</a>@if (!isAdmin) { <a href="/cart" (click)="openCart($event)" [attr.aria-current]="isCartPage() ? 'page' : null">Cart ({{ cart.count() }})</a> }@if (isAdmin || adminSignedIn()) { <a href="/admin" [attr.aria-current]="isAdmin ? 'page' : null">Admin</a> }</nav>
+  <nav aria-label="Main navigation">@if(!isAdmin){<a href="/catalogue" [attr.aria-current]="isCataloguePage ? 'page' : null">Catalogue</a>}<a [href]="shopLink()" [attr.aria-current]="!isAdmin && !isCataloguePage && !isProductPage && !isCartPage() && !isCheckoutPage ? 'page' : null">Shop</a>@if (!isAdmin) { <a href="/cart" (click)="openCart($event)" [attr.aria-current]="isCartPage() ? 'page' : null">Cart ({{ cart.count() }})</a> }@if (isAdmin || adminSignedIn()) { <a href="/admin" [attr.aria-current]="isAdmin ? 'page' : null">Admin</a> }</nav>
 </header>
 @if (searchError()) {
   <aside class="search-popup" role="alert" aria-labelledby="search-popup-title">
@@ -47,6 +47,12 @@
     }
   </section>
 } @else if (isCheckoutPage) { <app-checkout />
+} @else if (isCataloguePage) {
+<section class="collection" aria-labelledby="catalogue-title"><p class="eyebrow">The complete collection</p><h1 id="catalogue-title">Home Décor catalogue</h1><p>Every product we sell, by category and room.</p><a href="/shop">Filter and sort in the shop</a>
+@if(loading()){<p role="status">Loading catalogue…</p>}@else if(error()){<p role="alert">{{error()}}</p><button (click)="load()">Try again</button>}@else if(!grouped().length){<p>No products are available right now.</p>}
+<nav aria-label="Jump to category">@for(d of grouped();track d.id){@for(c of d.categories;track c.id){<a [href]="'#catalogue-category-'+c.id" (click)="jumpToCategory($event,c.id)">{{c.name}} ({{categoryCount(c)}})</a>}}</nav>
+@for(d of grouped();track d.id){<h2>{{d.name}}</h2><img class="level-banner" [src]="departmentGraphic(d.id)" [alt]="d.name" (error)="graphicFailed($event)">@for(c of d.categories;track c.id){<h3 tabindex="-1" [id]="'catalogue-category-'+c.id"><img class="level-icon" [src]="graphic(c.id)" alt="" aria-hidden="true" (error)="graphicFailed($event)"> {{c.name}}</h3><img class="level-banner" [src]="graphic(c.id)" [alt]="c.name" (error)="graphicFailed($event)">@for(r of c.rooms;track r.id){<h4>{{r.name}} ({{r.products.length}})</h4><div class="product-grid">@for(item of r.products;track item.id){<ng-container [ngTemplateOutlet]="productCard" [ngTemplateOutletContext]="{$implicit:item}" />}</div>}}}
+</section>
 } @else if (isProductPage) {
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a [href]="shopLink()">Collection</a><span>/</span><span>Product details</span></nav>
   @if (loading()) { <p class="state" role="status">Loading product…</p> }
@@ -126,6 +132,7 @@
     </section>
     @if (search().trim()) { <p role="status">Search: “{{ search().trim() }}”@if (search().trim().length < 2) { — Enter at least 2 characters to search. }</p> }
     @if (activeFilters()) { <p class="active-filters">Filters: {{ activeFilters() }}</p> }
+    @if(category().length===1){@for(c of categories();track c.id){@if(c.name===category()[0]){<div class="category-artwork"><img class="level-icon" [src]="graphic(c.id)" alt="" aria-hidden="true" (error)="graphicFailed($event)"><img class="level-banner" [src]="graphic(c.id)" [alt]="c.name" (error)="graphicFailed($event)"></div>}}}
     <div id="collection-products" class="collection-products" tabindex="-1" role="region" aria-label="Product results">
     @if (loading()) { <p role="status" class="state">Loading the catalogue…</p> }
     @else if (error()) { <div class="state" role="alert"><p>{{ error() }}</p><button (click)="load()">Try again</button></div> }
@@ -133,8 +140,7 @@
     @else if (!products().length) { <p class="state">There are no products to display yet.</p> }
     @else if (!filtered().length) { <div class="state" role="status"><h3>No products match@if (search().trim()) { “{{ search().trim() }}” }</h3><p>Try another search, clear filters or browse a category.</p><button type="button" (click)="clearFilters()">Clear filters</button><nav aria-label="Browse categories after no results">@for (item of categories(); track item.id) { <a [href]="categoryLink(item.name)">{{ item.name }}</a> }</nav></div> }
     @else { <div class="product-grid">@for (item of filtered(); track item.id) {
-      <article class="product"><a class="product-art product-image-link" [href]="productLink(item.id)" [attr.aria-label]="'View '+item.name" [class.curtain]="item.category === 'Curtains'" [class.bedding]="item.category === 'Bed sheets'" [class.cushion]="item.category === 'Cushions'">@if (photoFor(item); as photo) { <img [src]="photo" [alt]="item.name" loading="lazy" (error)="photoFailed(item,photo)"> }<span>{{ item.category }}</span></a>
-      <div class="product-copy"><p class="product-category">{{ item.category }} / {{ item.room }}</p><h3 [title]="item.name"><a [href]="productLink(item.id)">{{ item.name }}</a></h3><p>{{ item.material }}</p><div class="product-bottom"><strong>{{ item.priceCents / 100 | currency:'CAD':'symbol-narrow' }}</strong><span>{{ totalStock(item) ? totalStock(item)+' available across options' : 'Out of stock' }}</span></div><a class="button view-button" [href]="productLink(item.id)">View options and stock</a></div></article>
+      <ng-container [ngTemplateOutlet]="productCard" [ngTemplateOutletContext]="{$implicit:item}" />
     }</div> }
     </div>
     <p class="notice">Demo catalogue · Prices in CAD. Category artwork is used when no product photo is available. Test orders only. No money is charged.</p>
@@ -144,9 +150,19 @@
 }
 <footer><strong>✦ &nbsp; Home Décor</strong><span>Team 3 · Software Development Life Cycle course project</span>@if (!isAdmin) { <a class="staff-portal-link" href="/staff">Staff portal</a> }</footer>
 
-@if (showBackToTop()) {
+@if (showBackToTop() && !selectedCount()) {
   <button class="back-to-top" [style.--back-to-top-offset]="backToTopBottom()+'px'" type="button" aria-label="Back to top" title="Back to top" (click)="backToTop()">
     <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 6-6 6 6M12 6v13"/></svg>
     <span>Top</span>
   </button>
 }
+
+<ng-template #productCard let-item>      <article class="product"><a class="product-art product-image-link" [href]="productLink(item.id)" [attr.aria-label]="'View '+item.name" [class.curtain]="item.category === 'Curtains'" [class.bedding]="item.category === 'Bed sheets'" [class.cushion]="item.category === 'Cushions'">@if (photoFor(item); as photo) { <img [src]="photo" [alt]="item.name" loading="lazy" (error)="photoFailed(item,photo)"> }<span>{{ item.category }}</span></a>
+      <div class="product-copy"><label><input type="checkbox" [checked]="!!selection()[item.id]" [disabled]="!totalStock(item)||selectionBusy()" (change)="toggleSelected(item,$event)" [attr.aria-label]="'Select '+item.name"> Select</label>
+@if(selection()[item.id];as choice){<div class="multi-options"><p>Choose a size and colour to add this item.</p><div role="group" [attr.aria-label]="'Size for '+item.name">@for(v of optionsFor(item,'Size');track v){<button type="button" class="small-button" [disabled]="!optionAvailable(item,'Size',v)||selectionBusy()" [attr.aria-pressed]="choice.size===v" (click)="selectMultiOption(item.id,'size',v)">{{v}}</button>}</div><div role="group" [attr.aria-label]="'Colour for '+item.name">@for(v of optionsFor(item,'Colour');track v){<button type="button" class="small-button" [disabled]="!optionAvailable(item,'Colour',v)||selectionBusy()" [attr.aria-pressed]="choice.colour===v" (click)="selectMultiOption(item.id,'colour',v)">{{v}}</button>}</div></div>}
+<p class="product-category">{{ item.category }} / {{ item.room }}</p><h3 [title]="item.name"><a [href]="productLink(item.id)">{{ item.name }}</a></h3><p>{{ item.material }}</p><div class="product-bottom"><strong>{{ item.priceCents / 100 | currency:'CAD':'symbol-narrow' }}</strong><span>{{ totalStock(item) ? totalStock(item)+' available across options' : 'Out of stock' }}</span></div><a class="button view-button" [href]="productLink(item.id)">View options and stock</a></div></article></ng-template>
+
+@if(!isAdmin&&!isProductPage&&!isCheckoutPage&&!isCartPage()&&selectedCount()){
+ <aside class="multi-selection" aria-label="Selected products"><p>{{selectedCount()}} selected @if(incomplete()){· Choose options for {{incomplete()}} more item(s)}</p><button type="button" [disabled]="selectionBusy()" (click)="selection.set({})">Clear selection</button><button type="button" [disabled]="selectionBusy()||!!incomplete()||cart.busy()" (click)="addSelected()">Add selected to cart</button></aside>
+}
+@if(multiMessage()){<p class="selection-message" role="status">{{multiMessage()}} <a href="/cart">View cart</a><button type="button" (click)="multiMessage.set('')" aria-label="Dismiss selection message">×</button></p>}
