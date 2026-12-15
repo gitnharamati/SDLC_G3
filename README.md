@@ -267,3 +267,7 @@ change rationale, validation evidence and exact QA reproduction commands.
 The Week 7 source update adds separately named admin accounts, two-admin order contests, notification adapters/retries, checkout corrections and catalogue-structure maintenance. These additions supersede the earlier pending-work notes above for the code in this package. Provider credentials, actual sandbox verification, independent QA and deployment acceptance are still required.
 
 Read the [Week 7 handover](docs/Week_7_Handover.md) for application steps, local admin setup, provider settings and QA scenarios. The [Week 7 developer folder](roles/DEV/Dev%20-%20Week%207%20report/README.md) contains the report and validation links. The complete project archive is intended to be extracted into an existing Git checkout on the new feature branch; it contains no Git history, personal database or credentials. Back up local work before replacing files.
+
+## Final development candidate
+
+The 12 December candidate adds a grouped catalogue, fixed category artwork, minimum multi-add and BA dry-run corrections. See [developer handover](docs/Final_Developer_Handover.md), [47-requirement coverage](docs/Final_Requirements_Coverage.md), and [release checklist](docs/Final_Release_Closure_Checklist.md). Actual provider checks, independent QA, deployment and UAT remain pending. Earlier dated sections describe their original milestones.

@@ -1,4 +1,4 @@
-import {providerReadiness} from './notifications.js';
+import {providerReadiness,requestNotificationRetry} from './notifications.js';
 import {getCatalogue} from './catalogue.js';
 import {saveLevel} from './hierarchy.js';
 import {raiseContest,resolveContest,listContests} from './contests.js';
@@ -128,6 +128,7 @@ export function adminRouter(db, { password, username = 'admin', secure = false, 
   });
   router.get('/orders/:id', requireSession, async(req,res,next)=>{try{return res.json({order:await orderDetail(db,staffId(req))});}catch(error){return orderResponse(error,res,next);}});
   router.post('/orders/:id/events', requireSession, async(req,res,next)=>{try{return res.json({order:await recordEvent(db,staffId(req),req.body,req.adminUsername)});}catch(error){return orderResponse(error,res,next);}});
+  router.post('/orders/:id/notification/retry', requireSession, async(req,res,next)=>{try{return res.json(await requestNotificationRetry(db,staffId(req),req.adminUsername));}catch(error){return orderResponse(error,res,next);}});
   router.post('/orders/:id/payment', requireSession, async(req,res,next)=>{try{await settlePayment(db,staffId(req),mode,true);return res.json({order:await orderDetail(db,staffId(req))});}catch(error){return orderResponse(error,res,next);}});
   router.post('/inventory/:id', requireSession, async(req,res,next)=>{try{return res.json(await adjustStock(db,staffId(req),req.body,req.adminUsername));}catch(error){return orderResponse(error,res,next);}});
   router.get('/products', requireSession, async (_req, res) => res.json({ products: await getProducts(db, true) }));
