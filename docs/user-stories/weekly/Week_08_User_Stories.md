@@ -1,6 +1,6 @@
 # Week 8 — Catalogue, optional scope and release acceptance
 
-Updated 12 December 2026 against main 9799e5b, the Week 8 BA dry-run report and Increment 4 spec. Status is for the supplied branch, not a deployed release or QA approval.
+Updated 14 December 2026 against main after PR 16 (34bb8cc), the QA Week 8 report, the developer's Week 8 report, the BA UAT dry-run report of 11 December and the Increment 4 specification. QA results are at data and code level; browser checks, UAT and product-owner sign-off are still to come.
 
 ## Weekly goal
 
@@ -8,17 +8,17 @@ Grouped full catalogue, graphics per level, optional multi-add, cross-browser ch
 
 ## Progress recorded
 
-The final development candidate adds the grouped catalogue, fixed artwork and minimum multi-add stretch. It also fixes DR-02/DR-03 and adds safe DR-01 diagnostics/recovery. Actual notification-provider acceptance remains pending. Admin graphics and preferred partial-add remain deferred under the BA Release 2 plan.
+PR 16 is merged into main. It adds the grouped catalogue page, fixed artwork per category with fallbacks and the minimum multi-add (up to 20 products). It fixes DR-02 (second admin saw no message) and DR-03 (repeated cart warnings), and adds a staff Retry order notification control and a provider verification command for DR-01. No real email or SMS provider has accepted a message yet, so DR-01 stays open. Admin graphics upload (ADM-11) and the preferred partial multi-add are deferred to Release 2.
 
 ## Testing recorded
 
-Developer API, PostgreSQL and Chromium regressions are included in docs/validation/Final_*. Independent QA, other browser/physical-device checks, UAT and the release decision remain pending. The BA plan lists build freeze on 13 December and UAT on 14–17 December; no completed outcome is invented.
+QA wrote 31 new tests for Week 8: 28 pass, 0 fail, 3 to-do for open findings. The full suite is 313 tests: 304 pass, 8 to-do, and 1 that needs a Git checkout. QA accepts the catalogue page, artwork and multi-add at data and code level; no browser could be run in QA's environment, so the browser cases (TC-338 to TC-348) move to UAT. The developer's last runs passed 277 API, 63 PostgreSQL and 76 Chromium checks and the production build. New findings: CK-12 (Medium, staff retry can lose an attempt's result), CK-13 (Low, "1 items added") and OBS-24 (new levels show the living-room artwork). QA cannot yet recommend the 18 December release while DR-01 is open.
 
 ## Remaining work
 
-Q22 concerns deferring multi-add, Q23 covers palette instead of CSS and admin graphics deferral, and Q24 concerns fixed artwork as only partial CUS-09 coverage. Keep original graphics criteria visible until the BA approves a change. The minimum multi-add and preferred partial-add are alternatives, not two mandatory implementations.
+Close DR-01 with real provider evidence (TC-349, TC-350), fix or decide CK-12, decide CK-11, run the browser retests in UAT, and record which browsers and phones UAT used (NFR-01). BA decisions recorded in the Release 1 user-story compilation: the minimum multi-add is the Release 1 standard (Q22); fixed artwork is partial CUS-09 coverage and admin graphics with a colour palette move to Release 2 (Q23, Q24), pending the product owner's written confirmation. OBS-24 (fallback artwork for new levels) needs a BA decision.
 
-Week conclusion: development candidate prepared; partial/deferred scope and final acceptance remain explicit.
+Week conclusion: Week 8 scope built and merged; five Should stories pass QA at code level, CUS-09 is partial, ADM-11 is deferred, and release sign-off waits on DR-01 and UAT.
 
 ## Evidence
 
@@ -35,11 +35,11 @@ The original planned week and this week’s recorded progress are separate. Repe
 
 Epic: EP-CUS. Requirement: CUS-07. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Ready for QA; see criterion-specific scope and evidence
+Status: Passed QA at data and code level; browser check in UAT
 
 As a shopper, I want to browse the whole catalogue on one page, so that I can explore the complete available collection.
 
-This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
+This week: Built in PR 16. QA Week 8: every visible product appears once, hidden products and empty levels are left out, and /catalogue opens on a direct visit (TC-317, TC-318, TC-320, TC-321). Browser look in UAT (TC-338, TC-339).
 
 Acceptance criteria:
 
@@ -48,17 +48,17 @@ AC2: Given a hidden product, when I browse the public catalogue, then it is excl
 
 Dependencies: None beyond the shared application and test data.
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ### US-CUS-08 — See the catalogue grouped by department, category and room
 
 Epic: EP-CUS. Requirement: CUS-08. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Ready for QA; see criterion-specific scope and evidence
+Status: Passed QA at data and code level; browser check in UAT
 
 As a shopper, I want to see the catalogue grouped by department, category and room, so that I can understand where each product belongs.
 
-This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
+This week: Built in PR 16. QA Week 8: each product sits under its own department, category and room, sold-out last, and a renamed room keeps its products (TC-317, TC-319). Browser look in UAT (TC-338).
 
 Acceptance criteria:
 
@@ -67,17 +67,17 @@ AC2: Given products in different rooms, when I view the groups, then each produc
 
 Dependencies: None beyond the shared application and test data.
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ### US-CUS-09 — See graphics assigned to each catalogue level
 
 Epic: EP-CUS. Requirement: CUS-09. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Partial, fixed artwork only
+Status: Partly met: fixed artwork only (BA decision, Q24)
 
 As a shopper, I want to see graphics assigned to each catalogue level, so that I can recognise the department, category or room visually.
 
-This week: Fixed artwork only partially covers the original graphics scope. Q23/Q24 and any Release 2 deferral require BA confirmation.
+This week: Fixed artwork for the department and categories, room override and fallback built in PR 16 and passed by QA (TC-322, TC-323, TC-325); the SVG files hold no scripts or outside links. AC1 for admin-assigned graphics depends on US-ADM-11, deferred. OBS-24: new levels show the living-room picture.
 
 Acceptance criteria:
 
@@ -86,17 +86,17 @@ AC2: Given a missing graphic, when the page loads, then the content remains usab
 
 Dependencies: None beyond the shared application and test data.
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ### US-CUS-16 — Add several selected products in one action
 
 Epic: EP-CUS. Requirement: CUS-16. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Ready for QA; see criterion-specific scope and evidence
+Status: Passed QA at code and server level; browser check in UAT
 
 As a shopper, I want to add several selected products in one action, so that I can build my cart with fewer repeated steps.
 
-This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
+This week: Minimum multi-add built in PR 16: one unit each through the normal cart check; a refused item is named and stays selected (TC-327, TC-328). CK-13 (Low): one item reads "1 items added to your cart." Browser look in UAT (TC-341, TC-344).
 
 Acceptance criteria:
 
@@ -105,17 +105,17 @@ AC2: Given an item that is no longer available, when I submit, then it is not ad
 
 Dependencies: US-CUS-11
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ### US-CUS-17 — See required options beside each selected list item
 
 Epic: EP-CUS. Requirement: CUS-17. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Ready for QA; see criterion-specific scope and evidence
+Status: Passed QA at code level; browser check in UAT
 
 As a shopper, I want to see required options beside each selected list item, so that I can finish my choices before a multi-item add.
 
-This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
+This week: Built in PR 16: guidance and Size and Colour choices on each selected card; chosen values stay pressed and a single option is preselected (TC-326).
 
 Acceptance criteria:
 
@@ -124,27 +124,27 @@ AC2: Given all options chosen, when I inspect the selection, then the selected v
 
 Dependencies: US-CUS-11
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ### US-CUS-18 — Receive clear handling of incomplete multi-item selections
 
 Epic: EP-CUS. Requirement: CUS-18. Priority: Should. Original planned week: 8. Reporting week: 8.
 
-Status: Ready for QA; see criterion-specific scope and evidence
+Status: Passed QA at code level (minimum behaviour); preferred partial add deferred
 
 As a shopper, I want to receive clear handling of incomplete multi-item selections, so that I can know which items still need a choice.
 
-This week: Implemented in the final candidate with developer browser checks. Minimum multi-add waits for all options; the preferred partial-add alternative is deferred. Reviewed merge, deployment and independent acceptance remain pending.
+This week: Add selected stays disabled until every selected item is complete (TC-326, TC-329). AC3, the preferred partial add, is not built; the BA accepts the minimum behaviour for Release 1 (Q22).
 
 Acceptance criteria:
 
 AC1: Given any selected item has missing options, when the minimum multi-add flow is used, then Add selected remains disabled.
 AC2: Given all selected items have valid options, when I use Add selected, then all valid selected items are added.
-AC3: Given the preferred partial-add alternative is chosen instead, when only some selections are complete, then complete items are added and remaining items are listed. The BA must approve which alternative is accepted.
+AC3: Given Release 1, then the minimum behaviour (AC1) is the accepted one; the preferred partial add is a Release 2 option (Q22).
 
 Dependencies: US-CUS-11
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ### US-ADM-11 — Assign CSS, banners and icons to catalogue levels
 
@@ -154,27 +154,27 @@ Status: Deferred to Release 2
 
 As a store admin, I want to assign CSS, banners and icons to catalogue levels, so that I can control the appearance of each level.
 
-This week: Fixed artwork only partially covers the original graphics scope. Q23/Q24 and any Release 2 deferral require BA confirmation.
+This week: Not built, as agreed: QA Week 8 confirms there is no endpoint and extra fields are ignored (TC-324). Release 2 replaces the CSS file with a palette of 8 accent colours (Q23, awaiting the product owner).
 
 Acceptance criteria:
 
 AC1: Given a selected department, category or room, when I save permitted graphics, then its CSS, banners and icon are retained.
 AC2: Given assigned graphics, when a customer visits that level, then the graphics are displayed.
-AC3: Given a proposed palette or fixed-art replacement, when that alternative is chosen, then the BA records the approved scope change rather than treating it as full original coverage.
+AC3: Given the risk of an uploaded stylesheet, then the CSS file is replaced by a palette of 8 accent colours; fixed artwork counts as partial coverage only (Q23, Q24).
 
 Dependencies: US-ADM-01, US-ADM-04
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ### US-NFR-01 — Use customer flows on phone and desktop browsers
 
 Epic: EP-NFR. Requirement: NFR-01. Priority: Must. Original planned week: 1–8. Reporting week: 8.
 
-Status: Chromium checked; wider coverage pending
+Status: Partly verified: not accepted by QA; Chromium only
 
 As a shopper, I want to use customer flows on phone and desktop browsers, so that I can shop on my normal device.
 
-This week: Developer Chromium checks do not establish the full agreed desktop, phone and browser coverage; final UAT remains planned.
+This week: Developer Chromium checks at desktop, tablet, 375 and 360 px only. Other browsers and physical phones are checked in UAT (TC-346, TC-348, TC-351), and UAT records which ones were used.
 
 Acceptance criteria:
 
@@ -184,8 +184,8 @@ AC3: Given automated Chromium checks only, when readiness is reported, then othe
 
 Dependencies: None beyond the shared application and test data.
 
-BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: see weekly verification; no approval added by this reconstruction.
+BA: Nir Haramati. DEV: Omkumar Patel. QA: Romit Tejani. Acceptance: QA Week 8 results above; product-owner sign-off pending UAT.
 
 ## Final evidence
 
-See [all 47 baseline requirements](../../Final_Requirements_Coverage.md) and the [release closure checklist](../../Final_Release_Closure_Checklist.md). Fixed graphics are partial CUS-09; ADM-11 is deferred. Chromium checks do not establish full NFR-01 acceptance.
+See [all 47 baseline requirements](../../Final_Requirements_Coverage.md) and the [release closure checklist](../../Final_Release_Closure_Checklist.md). QA's position per requirement is in the QA Week 8 workbook (sheet Requirement position) and the BA traceability matrix of 14 December. Fixed graphics are partial CUS-09; ADM-11 is deferred; Chromium checks do not establish full NFR-01 acceptance.
